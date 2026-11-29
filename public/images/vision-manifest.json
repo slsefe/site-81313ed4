@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-29T03:59:23.597Z",
+  "assets": {
+    "/images/archive-notebook.jpg": {
+      "path": "/images/archive-notebook.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#070603",
+        "#141714",
+        "#606464",
+        "#637178",
+        "#252927"
+      ],
+      "contentDescription": "Row of blue labeled ring binders with handwritten date labels and barcodes standing on a dark shelf.",
+      "subjectTags": [
+        "binders",
+        "archive",
+        "shelf",
+        "labels",
+        "records"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T03:59:23.597Z",
+      "sourceEtag": "5d45ea56eab086e75be5a77a78be938d"
+    },
+    "/images/contact-writing.jpg": {
+      "path": "/images/contact-writing.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#08060a",
+        "#0b0a12",
+        "#1c1416",
+        "#130d12",
+        "#2d262f"
+      ],
+      "contentDescription": "昏暗侧光下，一只手持红色笔在方格笔记本上写西语笔记，页面写满手写文字，背景为深色教室桌面与椅子，画面边缘较暗。",
+      "subjectTags": [
+        "writing",
+        "notebook",
+        "hand",
+        "pen",
+        "notes",
+        "dim-lighting"
+      ],
+      "composition": "full-scene",
+      "textDensity": "heavy",
+      "qualityScore": 65,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T03:59:23.597Z",
+      "sourceEtag": "38d872150515f7e7f713b62fdeba6976"
+    },
+    "/images/hero-desk-review.jpg": {
+      "path": "/images/hero-desk-review.jpg",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#020c13",
+        "#071319",
+        "#bbb6b9",
+        "#b3acaa",
+        "#232b32"
+      ],
+      "contentDescription": "Dark desk with an open business magazine, a laptop keyboard, eyeglasses, a coffee cup, and a smartphone displaying a BTC-USD price chart.",
+      "subjectTags": [
+        "desk",
+        "newspaper",
+        "smartphone",
+        "coffee",
+        "finance",
+        "chart"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T03:59:23.597Z",
+      "sourceEtag": "b10558d3084e2ee32235c1920f6a3dbb"
+    },
+    "/images/howto-newspaper.jpg": {
+      "path": "/images/howto-newspaper.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#484848",
+        "#a4a4a4",
+        "#171717",
+        "#6c6c6c",
+        "#272727"
+      ],
+      "contentDescription": "Black-and-white photo of a person's hand holding an open newspaper with printed text and photos, sitting on a woven mat with small objects nearby.",
+      "subjectTags": [
+        "newspaper",
+        "hands",
+        "reading",
+        "black-and-white",
+        "street"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T03:59:23.597Z",
+      "sourceEtag": "108781a9ba52b546121a2007efb8e2f1"
+    },
+    "/images/pricing-planning.jpg": {
+      "path": "/images/pricing-planning.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#b89986",
+        "#e6e2dd",
+        "#ebe8e3",
+        "#cac5bc",
+        "#c7a586"
+      ],
+      "contentDescription": "俯视角度，一双手正在打开的笔记本上写字，左页画有手写的2024年9月日历并高亮'September'，右页放着写有'September 2024 To Do List'的迷你线圈便签本，背景为木桌。",
+      "subjectTags": [
+        "planning",
+        "calendar",
+        "notebook",
+        "handwriting",
+        "budgeting",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "hero-subject",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T03:59:23.597Z",
+      "sourceEtag": "116cee504a4c104ce79f6266e9af5a28"
+    },
+    "/images/source-calculator.jpg": {
+      "path": "/images/source-calculator.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#c4ac97",
+        "#cbb7a7",
+        "#d9e4ec",
+        "#daedf5",
+        "#e2eef6"
+      ],
+      "contentDescription": "Calculator resting on a light wooden table beside printed chart documents titled with sales and product trend text and an orange folder.",
+      "subjectTags": [
+        "calculator",
+        "documents",
+        "charts",
+        "desk",
+        "data"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T03:59:23.597Z",
+      "sourceEtag": "f0c89c072dc4d7f9deca1e2acdcf42e9"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-29T03:59:23.597Z"
+  }
+}
