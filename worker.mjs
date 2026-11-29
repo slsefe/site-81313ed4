@@ -1,3 +1,8 @@
+// The site's own API (backend/api.mjs) — auth, favorites, entitlements,
+// contact, events and the payment placeholder routes of the plan's backend
+// contract. Served by this Worker before the asset layer.
+import { handleApi } from "./backend/api.mjs";
+
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -113,7 +118,20 @@ export function cacheControlFor(pathname, status) {
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (secureUrl) {
+      const redirectHeaders = { Location: secureUrl, "Cache-Control": "public, max-age=3600" };
+      // preview_noindex: on a preview host even the http->https redirect says
+      // noindex, so no insecure URL ever lands in an index.
+      if (env.SHIPSITE_ENVIRONMENT === "preview") redirectHeaders["X-Robots-Tag"] = "noindex, nofollow";
+      return new Response(null, { status: httpsRedirectStatus(request.method), headers: redirectHeaders });
+    }
+    // The site's own /api routes (the plan's backend contract) answer before
+    // the asset layer; they are never redirected to a slash form and never
+    // treated as build assets.
+    if (new URL(request.url).pathname.startsWith("/api/")) {
+      const apiResponse = await handleApi(request, env);
+      if (apiResponse) return apiResponse;
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -127,6 +145,9 @@ export default {
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+    // preview_noindex: every page on a preview host carries the noindex
+    // header; production says neither (search contract).
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");

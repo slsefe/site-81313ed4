@@ -1,6 +1,6 @@
 {
   "title": "指数估值工具会员价格｜宽基指数基金数据网站",
-  "description": "宽基指数估值百分位工具的免费版与专业版价格：免费版即可看 10 只指数、切换全部历史百分位窗口；专业版每月 $2.80，解锁导出、估值提醒与更多自选。",
+  "description": "宽基指数估值百分位工具的免费版与专业版价格：免费版即可看 10 只指数、切换全部历史百分位窗口；专业版每月 $2.80，年付 $27.80（折合每月约 $2.32），解锁导出、估值提醒与更多自选。",
   "h1": "会员价格：免费版与专业版",
   "heroText": "",
   "ctas": [
@@ -12,18 +12,12 @@
     {
       "label": "开通专业版",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "primary": true
     },
     {
       "label": "开通年付专业版",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro_yearly",
-      "provider": "stripe"
+      "primary": true
     }
   ],
   "sections": [
@@ -49,10 +43,11 @@
     {
       "id": "comparison",
       "title": "两个版本的差别",
-      "body": "下面这些是两个版本真正不同的地方；相同的内容（每日更新的估值数据）两边都有。",
+      "body": "下面这些是两个版本真正不同的地方；相同的内容（每周核验更新的估值数据）两边都有。",
       "table": {
         "caption": "免费版与专业版差异",
         "columns": [
+          "能做什么",
           "免费版",
           "专业版 / 专业版（年付）"
         ],
@@ -60,7 +55,8 @@
           {
             "cells": [
               "可查看的指数",
-              "常用宽基指数"
+              "常用宽基指数（10 只）",
+              "常用宽基指数（10 只）"
             ],
             "status": "working",
             "recordKey": "tier-indices",
@@ -69,7 +65,8 @@
           {
             "cells": [
               "历史百分位窗口",
-              "近期窗口"
+              "近1/3/5/10年与上市以来",
+              "近1/3/5/10年与上市以来"
             ],
             "status": "working",
             "recordKey": "tier-history-windows",
@@ -77,8 +74,9 @@
           },
           {
             "cells": [
-              "收藏指数",
-              "不支持"
+              "收藏自选",
+              "本地收藏（免登录）；登录云同步 5 只",
+              "登录云同步 50 只"
             ],
             "status": "working",
             "recordKey": "tier-favorites",
@@ -86,8 +84,9 @@
           },
           {
             "cells": [
-              "估值提醒",
-              "不支持"
+              "分位变动提醒",
+              "不支持",
+              "10 条"
             ],
             "status": "working",
             "recordKey": "tier-alerts",
@@ -95,8 +94,29 @@
           },
           {
             "cells": [
+              "数据导出 CSV",
+              "不支持",
+              "每月 30 次"
+            ],
+            "status": "working",
+            "recordKey": "tier-export",
+            "observedAt": "2026-11-28T16:18:44.981Z"
+          },
+          {
+            "cells": [
+              "同屏对比",
+              "3 只",
+              "5 只"
+            ],
+            "status": "working",
+            "recordKey": "tier-compare",
+            "observedAt": "2026-11-28T16:18:44.981Z"
+          },
+          {
+            "cells": [
               "价格",
-              "$0"
+              "$0",
+              "$2.80/月 或 $27.80/年"
             ],
             "status": "working",
             "recordKey": "tier-price",
@@ -115,7 +135,7 @@
   "faq": [
     {
       "question": "支持哪些付款方式？",
-      "answer": "通过 Stripe 收款，支持主流信用卡。支付页面在 Stripe 的安全环境中完成，本站不保存你的银行卡信息。"
+      "answer": "专业版计划通过支付宝收款。支付通道接入前，本站不提供付款入口，也不会收取任何费用。"
     },
     {
       "question": "如何取消自动续费？",
@@ -131,7 +151,7 @@
     },
     {
       "question": "年付版和月付版有什么不同？",
-      "answer": "内容与额度完全相同，只有结算周期不同：年付一次结算 $27.80，折合每月更便宜。适合确定会长期使用的人。"
+      "answer": "内容与额度完全相同，只有结算周期不同；折合每月更便宜。适合确定会长期使用的人。"
     }
   ],
   "schema": {
