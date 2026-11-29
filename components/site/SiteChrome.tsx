@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import type { SiteConfig } from "@/lib/site-config";
-import { uiStringsFor } from "@/lib/ui-strings";
+import type { SiteConfig } from "../../lib/site-config";
+import { uiStringsFor } from "../../lib/ui-strings";
 
-type ChromeProps = { config: SiteConfig; activePath?: string; currentPath?: string };
+export type ChromeProps = { config: SiteConfig; activePath?: string; currentPath?: string };
 
 // The site's own header and footer. The header carries the brand mark, the
 // nav (config.nav, aria-current on the active page via usePathname), the
@@ -27,7 +27,7 @@ export function SiteHeader({ config, activePath, currentPath }: ChromeProps) {
   }
   const pathOf = (p: string) => (p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p);
   const here = pathOf(currentPath ?? pathname ?? activePath ?? "/");
-  const navLinks = [...config.nav];
+  const navLinks = [...(config.nav ?? [])];
   if (!navLinks.some((link) => link.href === "/contact/")) {
     navLinks.push({ label: t.navContact, href: "/contact/" });
   }
@@ -65,9 +65,6 @@ export function SiteHeader({ config, activePath, currentPath }: ChromeProps) {
       </a>
       <div className="container bar">
         <a className="brand" href="/">
-          {/* Chrome contract rule: config.brandLogo paints as exactly
-              <img className="brand-logo" src={config.brandLogo} alt="" /> —
-              the wordmark span beside it names the brand, so alt stays empty. */}
           {config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" /> : null}
           <span>{config.brandName}</span>
         </a>
@@ -121,3 +118,24 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
     </footer>
   );
 }
+
+// The whole chrome as one component: callers that mount the site's own shell
+// render <SiteChrome config={config}> around the page, and it is also the
+// module's default export so either import style compiles.
+export function SiteChrome({
+  config,
+  activePath,
+  currentPath,
+  children,
+  showFooter = true,
+}: ChromeProps & { children?: ReactNode; showFooter?: boolean }) {
+  return (
+    <>
+      <SiteHeader config={config} activePath={activePath} currentPath={currentPath} />
+      {children}
+      {showFooter ? <SiteFooter config={config} /> : null}
+    </>
+  );
+}
+
+export default SiteChrome;
