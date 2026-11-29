@@ -65,7 +65,10 @@ export function SiteHeader({ config, activePath, currentPath }: ChromeProps) {
       </a>
       <div className="container bar">
         <a className="brand" href="/">
-          {config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" width={32} height={32} /> : null}
+          {/* Chrome contract rule: config.brandLogo paints as exactly
+              <img className="brand-logo" src={config.brandLogo} alt="" /> —
+              the wordmark span beside it names the brand, so alt stays empty. */}
+          {config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" /> : null}
           <span>{config.brandName}</span>
         </a>
         <nav className="navlinks" aria-label="主导航">
