@@ -423,6 +423,223 @@ function paymentsNotConnected(request, env) {
   return json({ ok: false, error: "payments_not_connected", message: "支付通道尚未接入，暂无法办理付款" }, 503);
 }
 
+// ---------------------------------------------------------------------------
+// Paid entitlements the pricing page sells (pricing contract monetization/1.2,
+// done-criteria D09/D11/D12). Payments are not connected, so every route here
+// is honest about the visitor's plan and never charges anyone: a signed-out
+// or free account is intercepted with plan_upgrade_required, and the email
+// channel state is reported as it is (no email-provider key on this Worker,
+// so nothing sends and nothing pretends to).
+import { weeklyReportStatus } from "./weekly.mjs";
+
+const INDEX_ALERT_CODES = ["000300", "000905", "000016", "399001", "399006", "000688", "000906", "000852", "HSI", "HSTECH"];
+const EMAIL_CHANNEL_NOTE = "邮件通道未接入（站长尚未配置邮件服务密钥）：提醒已保存待发送，周报同样待发";
+
+async function handleAlertsPost(request, env) {
+  if (!env.DB) return json({ ok: false, error: "storage_unavailable", message: "存储暂不可用，请稍后再试" }, 503);
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== "object") return json({ ok: false, error: "invalid_body", message: "请求格式有误" }, 400);
+  const email = typeof body.email === "string" ? body.email.trim() : "";
+  const code = typeof body.code === "string" ? body.code.trim().toUpperCase() : "";
+  const metric = body.metric === "pb" ? "pb" : "pe";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) {
+    return json({ ok: false, error: "invalid_email", message: "请先填写正确的邮箱地址" }, 422);
+  }
+  if (!INDEX_ALERT_CODES.includes(code)) {
+    return json({ ok: false, error: "unknown_index", message: "暂不支持这只指数的分位提醒" }, 422);
+  }
+  const user = await sessionUser(env, request);
+  const tier = user?.tier === "pro" ? "pro" : "free";
+  if (tier !== "pro") {
+    // mon-accept-2: a free account's alert attempt sees the upgrade
+    // interception, never a silent drop and never a purchase flow.
+    return json(
+      {
+        ok: false,
+        error: "plan_upgrade_required",
+        upgrade: "pro",
+        upgrade_url: "/pricing/",
+        message: "分位提醒是专业版权益：自选指数突破你设定的分位时邮件通知，每账户可设 10 条。免费版可继续查询全部估值数据。",
+      },
+      402
+    );
+  }
+  const limit = limitsFor("pro").alerts_per_account ?? 10;
+  const active = await env.DB
+    .prepare("SELECT COUNT(*) AS n FROM alerts WHERE user_id = ?1 AND status = 'active'")
+    .bind(user.user_id)
+    .first();
+  if ((active?.n ?? 0) >= limit) {
+    return json({ ok: false, error: "alert_limit_reached", message: `每账户最多 ${limit} 条提醒，可先删除不再需要的提醒` }, 422);
+  }
+  const duplicate = await env.DB
+    .prepare("SELECT id FROM alerts WHERE user_id = ?1 AND code = ?2 AND metric = ?3 AND status = 'active' LIMIT 1")
+    .bind(user.user_id, code, metric)
+    .first();
+  if (duplicate) return json({ ok: false, error: "duplicate_alert", message: "这只指数的同维度提醒已存在，无需重复设置" }, 409);
+  const id = `al_${hexId(8)}`;
+  await env.DB
+    .prepare("INSERT INTO alerts (id, user_id, code, metric, email, status, created_at) VALUES (?1, ?2, ?3, ?4, ?5, 'active', ?6)")
+    .bind(id, user.user_id, code, metric, email, new Date().toISOString())
+    .run();
+  return json({
+    ok: true,
+    alert: { id, code, metric },
+    email_channel: "not_connected",
+    email_channel_note: EMAIL_CHANNEL_NOTE,
+    message: "提醒已保存。邮件通道接入后开始发送，无需重复设置。",
+  });
+}
+
+async function handleAlertsGet(request, env) {
+  if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
+  const user = await sessionUser(env, request);
+  if (!user) return json({ ok: false, error: "auth_required", message: "登录后可查看已设的分位提醒" }, 401);
+  const result = await env.DB
+    .prepare("SELECT id, code, metric, status, created_at FROM alerts WHERE user_id = ?1 ORDER BY created_at DESC")
+    .bind(user.user_id)
+    .all();
+  const tier = user.tier === "pro" ? "pro" : "free";
+  return json({
+    ok: true,
+    alerts: result.results ?? [],
+    alerts_per_account: limitsFor(tier).alerts_per_account ?? 0,
+    email_channel: "not_connected",
+    email_channel_note: EMAIL_CHANNEL_NOTE,
+  });
+}
+
+async function handleAlertsDelete(request, env) {
+  if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
+  const user = await sessionUser(env, request);
+  if (!user) return json({ ok: false, error: "auth_required" }, 401);
+  const id = new URL(request.url).searchParams.get("id") ?? "";
+  if (!id) return json({ ok: false, error: "invalid", message: "缺少提醒 id" }, 400);
+  const result = await env.DB.prepare("DELETE FROM alerts WHERE id = ?1 AND user_id = ?2").bind(id, user.user_id).run();
+  if (!result.meta.changes) return json({ ok: false, error: "not_found", message: "没有找到这条提醒" }, 404);
+  return json({ ok: true });
+}
+
+function csvCell(value) {
+  const text = value == null ? "" : String(value);
+  return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+}
+
+// GET /api/export — the full valuation_snapshots history as CSV. Done-criteria
+// D11: pro plan gated (30 downloads a month), unauthenticated visitors are
+// refused by the server; a browser gets a plain-language page, a JSON client
+// the structured refusal.
+async function handleExportGet(request, env) {
+  if (!env.DB) return json({ ok: false, error: "storage_unavailable", message: "存储暂不可用，请稍后再试" }, 503);
+  const user = await sessionUser(env, request);
+  if (!user) {
+    if (isBrowserNavigation(request)) {
+      return htmlPage(
+        "导出是专业版权益",
+        [
+          "全历史数据导出 CSV（每月 30 次）面向登录的专业版账户。免费版可继续查询全部估值数据，无需登录。",
+          "登录与支付通道正在接入；接入后这里会直接开始下载。",
+        ],
+        401,
+        [
+          ["查看会员价格", "/pricing/"],
+          ["返回估值总表", "/"],
+        ]
+      );
+    }
+    return json({ ok: false, error: "auth_required", upgrade: "pro", upgrade_url: "/pricing/", message: "数据导出是专业版权益（每月 30 次），需要登录的专业版账户。" }, 401);
+  }
+  const tier = user.tier === "pro" ? "pro" : "free";
+  if (tier !== "pro") {
+    if (isBrowserNavigation(request)) {
+      return htmlPage(
+        "导出是专业版权益",
+        [
+          "你当前是免费版：全历史数据导出 CSV（每月 30 次）包含在专业版里。免费版可继续查询全部估值数据。",
+          "支付通道正在接入；接入后即可开通专业版并直接导出。",
+        ],
+        402,
+        [
+          ["查看会员价格", "/pricing/"],
+          ["返回估值总表", "/"],
+        ]
+      );
+    }
+    return json({ ok: false, error: "plan_upgrade_required", upgrade: "pro", upgrade_url: "/pricing/", message: "数据导出是专业版权益（每月 30 次）。免费版可继续查询全部估值数据。" }, 402);
+  }
+  const limit = limitsFor("pro").export_downloads_per_month ?? 30;
+  const monthStart = new Date();
+  monthStart.setUTCDate(1);
+  monthStart.setUTCHours(0, 0, 0, 0);
+  const used = await env.DB
+    .prepare("SELECT COUNT(*) AS n FROM export_log WHERE user_id = ?1 AND created_at >= ?2")
+    .bind(user.user_id, monthStart.toISOString())
+    .first();
+  if ((used?.n ?? 0) >= limit) {
+    return json({ ok: false, error: "export_quota_exhausted", message: `本月 ${limit} 次导出已用完，下月 1 日重置` }, 429);
+  }
+  const result = await env.DB
+    .prepare("SELECT data_date, code, name, pe_ttm, pb, ps, percentiles, temp, methodology FROM valuation_snapshots ORDER BY data_date ASC, code ASC")
+    .all();
+  const rows = result.results ?? [];
+  if (!rows.length) return json({ ok: false, error: "no_data", message: "暂无可导出的快照数据" }, 503);
+  const header = ["数据日", "代码", "名称", "市盈率PE(TTM)", "市净率PB", "市销率PS", "PE分位近10年(%)", "PB分位近10年(%)", "温度", "口径与来源"];
+  const lines = [header.map(csvCell).join(",")];
+  for (const row of rows) {
+    let pcts = {};
+    try {
+      pcts = row.percentiles ? JSON.parse(row.percentiles) : {};
+    } catch {
+      pcts = {};
+    }
+    lines.push(
+      [row.data_date, row.code, row.name, row.pe_ttm, row.pb, row.ps, pcts.pe_pct_10y ?? "", pcts.pb_pct_10y ?? "", row.temp, row.methodology]
+        .map(csvCell)
+        .join(",")
+    );
+  }
+  const latest = rows[rows.length - 1]?.data_date ?? "latest";
+  await env.DB
+    .prepare("INSERT INTO export_log (id, user_id, created_at) VALUES (?1, ?2, ?3)")
+    .bind(`ex_${hexId(8)}`, user.user_id, new Date().toISOString())
+    .run();
+  return new Response(`\uFEFF${lines.join("\n")}\n`, {
+    status: 200,
+    headers: {
+      "content-type": "text/csv; charset=utf-8",
+      "content-disposition": `attachment; filename="valuation-history-${latest}.csv"`,
+      "cache-control": "no-store",
+    },
+  });
+}
+
+// GET /api/reports/weekly — the weekly report's honest state (D12): built
+// weekly from the verified snapshots, recorded 待发 while the email channel
+// is not connected. A browser gets a plain-language status page.
+async function handleWeeklyReportStatus(request, env) {
+  const status = await weeklyReportStatus(env);
+  const job = status.job;
+  if (isBrowserNavigation(request)) {
+    return htmlPage(
+      "每周估值周报",
+      [
+        "专业版订阅包含每周估值周报邮件：站长每周核验发布后，按最近一期核验快照生成一周估值概览（各指数 PE/PB 与分位、温度）发送到订阅邮箱。",
+        job
+          ? `最近一期周报（${job.week_of}，数据日 ${job.report_date ?? "—"}）：已生成待发。${job.note ?? ""}`
+          : "周报任务尚未运行：站长每周核验发布后自动生成一期。",
+        "邮件通道尚未接入（站长还未配置邮件服务密钥），所以周报与分位提醒暂时都处于待发状态；通道接入后自动开始发送，订阅者无需重复操作。",
+        "免费版不发送周报，但可继续查询全部估值数据。",
+      ],
+      200,
+      [
+        ["查看会员价格", "/pricing/"],
+        ["返回估值总表", "/"],
+      ]
+    );
+  }
+  return json({ ok: true, email_channel: "not_connected", email_channel_note: EMAIL_CHANNEL_NOTE, ...status });
+}
+
 async function handleApi(request, env) {
   const url = new URL(request.url);
   const route = `${request.method} ${url.pathname}`;
@@ -444,6 +661,11 @@ async function handleApi(request, env) {
       return send(paymentsNotConnected(request, env));
     }
     if (route === "POST /api/pay/webhook") return send(json({ ok: false, error: "payments_not_connected", message: "支付通道尚未接入" }, 503));
+    if (route === "POST /api/alerts") return send(await handleAlertsPost(request, env));
+    if (route === "GET /api/alerts") return send(await handleAlertsGet(request, env));
+    if (route === "DELETE /api/alerts") return send(await handleAlertsDelete(request, env));
+    if (route === "GET /api/export") return send(await handleExportGet(request, env));
+    if (route === "GET /api/reports/weekly") return send(await handleWeeklyReportStatus(request, env));
     return send(json({ ok: false, error: "not_found" }, 404));
   } catch (error) {
     console.error(`api-error ${route}: ${error?.message ?? error}`);

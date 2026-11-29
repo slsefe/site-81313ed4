@@ -2,6 +2,7 @@
 // contact, events and the payment placeholder routes of the plan's backend
 // contract. Served by this Worker before the asset layer.
 import { handleApi } from "./backend/api.mjs";
+import { runWeeklyReports } from "./backend/weekly.mjs";
 
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -173,5 +174,17 @@ export default {
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+  },
+
+  // The weekly valuation report job (done-criteria D12). Runs Saturday 01:00
+  // UTC, just after the owner's weekly verification publish; records one
+  // honest 待发 job per week while no email channel is connected. Never sends
+  // email itself and never touches the payment platform.
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(
+      runWeeklyReports(env)
+        .then((result) => console.log("weekly-report-job", JSON.stringify(result)))
+        .catch((error) => console.error("weekly-report-job-failed", error?.message ?? String(error)))
+    );
   },
 };

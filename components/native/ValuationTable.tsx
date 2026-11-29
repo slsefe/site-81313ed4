@@ -35,6 +35,10 @@ const WINDOWS = [
   { value: "all", labelKey: "windowAll" },
 ] as const;
 
+// The window whose percentiles the owner has verified and published this
+// snapshot; the others stay disabled and labelled 核验中 until then.
+const VERIFIED_WINDOW = "10y";
+
 const MARKETS = [
   { value: "all", labelKey: "marketAll" },
   { value: "cn", labelKey: "marketA" },
@@ -93,6 +97,16 @@ function bandColor(pct: number): string {
   return `rgb(${mix[0]}, ${mix[1]}, ${mix[2]})`;
 }
 
+// The 低估/适中/高估 badge follows each percentile number (≤20% 低估,
+// ≥80% 高估), never the row temperature: 中证1000 PB 8.1% must read 低估
+// even when the row runs warm.
+function chipForPct(pct: number | null, t: UiStrings): { cls: string; label: string } {
+  if (pct == null) return { cls: "mid", label: t.chipMid };
+  if (pct <= 20) return { cls: "low", label: t.chipLow };
+  if (pct >= 80) return { cls: "high", label: t.chipHigh };
+  return { cls: "mid", label: t.chipMid };
+}
+
 function trackEvent(name: string, props?: Record<string, unknown>) {
   try {
     const body = JSON.stringify({ name, props: props ?? {}, path: typeof location !== "undefined" ? location.pathname : "" });
@@ -122,6 +136,13 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
   const [authed, setAuthed] = useState(false);
   const [favNotice, setFavNotice] = useState<{ msg: string; upgrade: boolean } | null>(null);
   const authedRef = useRef(false);
+  const [slots, setSlots] = useState(3);
+  const [proSlots, setProSlots] = useState(5);
+  const [exportBusy, setExportBusy] = useState(false);
+  const [exportMsg, setExportMsg] = useState("");
+  const [alertEmails, setAlertEmails] = useState<Record<string, string>>({});
+  const [alertBusy, setAlertBusy] = useState<Record<string, boolean>>({});
+  const [alertMsgs, setAlertMsgs] = useState<Record<string, { msg: string; upgrade: boolean } | null>>({});
 
   const allRows = useMemo(() => table.rows.map(deriveRow), [table]);
   const rawDerived = useMemo(() => rawRows.map(deriveRow), [rawRows]);
@@ -211,6 +232,27 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
       .catch(() => { /* offline or Worker not serving yet */ });
   }, []);
 
+  // The compare ceiling comes from the plan the site serves, not a hardcode:
+  // free renders compare_slots (3) and the interception names pro's 5
+  // (pricing contract monetization/1.2, mon-accept-2).
+  useEffect(() => {
+    let alive = true;
+    window
+      .fetch("/api/pay/plan", { headers: { accept: "application/json" } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { plans?: Array<{ id?: string; limits?: { compare_slots?: number } }> } | null) => {
+        if (!alive || !data?.plans) return;
+        const free = data.plans.find((p) => p.id === "free");
+        const pro = data.plans.find((p) => p.id === "pro");
+        if (free?.limits?.compare_slots) setSlots(free.limits.compare_slots);
+        if (pro?.limits?.compare_slots) setProSlots(pro.limits.compare_slots);
+      })
+      .catch(() => { /* contract defaults stand */ });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   function toggleFav(row: IndexRow) {
     const adding = !favs.includes(row.code);
     if (adding) {
@@ -234,12 +276,75 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
     trackEvent("favorite-toggle", { code: row.code, adding });
   }
 
-  const chipFor = (temp: string): { cls: string; label: string } => {
-    const rank = TEMP_RANK[temp] ?? 2;
-    if (rank <= 1) return { cls: "low", label: t.chipLow };
-    if (rank >= 3) return { cls: "high", label: t.chipHigh };
-    return { cls: "mid", label: t.chipMid };
-  };
+  async function onExport() {
+    if (exportBusy) return;
+    setExportBusy(true);
+    setExportMsg("");
+    try {
+      const res = await window.fetch("/api/export", { headers: { accept: "application/json" } });
+      if (!res.ok) {
+        let msg = "";
+        try {
+          const data = (await res.json()) as { message?: string };
+          msg = data.message ?? "";
+        } catch { /* non-JSON refusal */ }
+        setExportMsg(msg || t.exportBlockedNote);
+        trackEvent("export-blocked", { status: res.status });
+        return;
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "valuation-history.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      setExportMsg(t.exportDoneNote);
+      trackEvent("export-download", {});
+    } catch {
+      setExportMsg(t.exportBlockedNote);
+    } finally {
+      setExportBusy(false);
+    }
+  }
+
+  async function onAlertSubmit(row: IndexRow) {
+    const code = row.code;
+    if (alertBusy[code]) return;
+    const email = (alertEmails[code] ?? "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setAlertMsgs((prev) => ({ ...prev, [code]: { msg: t.alertInvalidEmail, upgrade: false } }));
+      return;
+    }
+    setAlertBusy((prev) => ({ ...prev, [code]: true }));
+    setAlertMsgs((prev) => ({ ...prev, [code]: null }));
+    try {
+      const res = await window.fetch("/api/alerts", {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify({ email, code, metric: "pe" }),
+      });
+      const data = (await res.json().catch(() => null)) as { ok?: boolean; message?: string } | null;
+      if (res.status === 402) {
+        setAlertMsgs((prev) => ({ ...prev, [code]: { msg: data?.message ?? t.alertUpgradeNote, upgrade: true } }));
+        trackEvent("alert-blocked", { code, status: 402 });
+        return;
+      }
+      if (!res.ok || !data?.ok) {
+        setAlertMsgs((prev) => ({ ...prev, [code]: { msg: data?.message ?? t.alertOfflineNote, upgrade: false } }));
+        return;
+      }
+      setAlertMsgs((prev) => ({ ...prev, [code]: { msg: data.message ?? t.alertSavedNote, upgrade: false } }));
+      trackEvent("alert-saved", { code });
+    } catch {
+      setAlertMsgs((prev) => ({ ...prev, [code]: { msg: t.alertOfflineNote, upgrade: false } }));
+    } finally {
+      setAlertBusy((prev) => ({ ...prev, [code]: false }));
+    }
+  }
+
   const tempCls = (temp: string): string => {
     const rank = TEMP_RANK[temp] ?? 2;
     if (rank <= 1) return "cool";
@@ -258,8 +363,8 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
   ];
 
   const favRows = useMemo(
-    () => favs.slice(0, 3).map((code) => allRows.find((r) => r.code === code)).filter((r): r is IndexRow => Boolean(r)),
-    [favs, allRows],
+    () => favs.slice(0, slots).map((code) => allRows.find((r) => r.code === code)).filter((r): r is IndexRow => Boolean(r)),
+    [favs, allRows, slots],
   );
 
   const queryActive = query.trim().length > 0;
@@ -288,11 +393,27 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
           onChange={(e) => setQuery(e.target.value)}
         />
         <div className="wins" role="group" aria-label={t.windowLabel}>
-          {WINDOWS.map((w) => (
-            <button key={w.value} type="button" className="win" data-window={w.value} aria-pressed={win === w.value} onClick={() => setWin(w.value)}>
-              {t[w.labelKey]}
-            </button>
-          ))}
+          {WINDOWS.map((w) => {
+            // The owner verifies one window at a time by hand; until a window's
+            // percentiles are verified its button is disabled and labelled
+            // 核验中 — never clickable only to answer —.
+            const pending = w.value !== VERIFIED_WINDOW;
+            return (
+              <button
+                key={w.value}
+                type="button"
+                className="win"
+                data-window={w.value}
+                aria-pressed={win === w.value}
+                disabled={pending}
+                title={pending ? t.windowPendingTitle : undefined}
+                onClick={() => setWin(w.value)}
+              >
+                {t[w.labelKey]}
+                {pending && <small className="win-pending">{t.windowPendingShort}</small>}
+              </button>
+            );
+          })}
         </div>
         <div className="wins" role="group" aria-label={t.marketLabel}>
           {MARKETS.map((m) => (
@@ -303,7 +424,7 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
         </div>
       </div>
 
-      {win !== "10y" && <p className="toolnote" role="status">{t.windowNote}</p>}
+      <p className="toolnote" role="status">{t.windowNote}</p>
       {favNotice && (
         <p className="toolnote" role="status">
           {favNotice.msg} {favNotice.upgrade && <a className="qlink" href="/pricing/">{t.upgradeCta}</a>}
@@ -341,7 +462,7 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
 
       <p className="sr-only" role="status">{formatMessage(t.resultCountFmt, { n: displayed.length })}</p>
 
-      <div className="tablewrap">
+      <div className="tablewrap" data-jtbd-output>
         <table className="val">
           <caption className="sr-only">{table.caption}</caption>
           <thead>
@@ -376,7 +497,6 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
           </thead>
           <tbody>
             {displayed.map((row) => {
-              const chip = chipFor(row.temp);
               const tcls = tempCls(row.temp);
               const isFav = favs.includes(row.code);
               const isOpen = expanded === row.key;
@@ -387,7 +507,6 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
                   key={row.key}
                   row={row}
                   t={t}
-                  chip={chip}
                   tcls={tcls}
                   isFav={isFav}
                   isOpen={isOpen}
@@ -397,6 +516,11 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
                   onFav={() => toggleFav(row)}
                   onToggle={() => setExpanded(isOpen ? null : row.key)}
                   bandColor={bandColor}
+                  alertEmail={alertEmails[row.code] ?? ""}
+                  alertBusy={Boolean(alertBusy[row.code])}
+                  alertMsg={alertMsgs[row.code] ?? null}
+                  onAlertEmail={(value) => setAlertEmails((prev) => ({ ...prev, [row.code]: value }))}
+                  onAlert={() => onAlertSubmit(row)}
                 />
               );
             })}
@@ -411,12 +535,29 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
         </div>
       )}
 
+      <div className="tool-actions">
+        <button type="button" className="export-btn" data-export aria-label={t.exportAria} onClick={onExport} disabled={exportBusy}>
+          {exportBusy ? t.exportWorking : t.exportCta}
+        </button>
+        <span className="toolnote-inline">{t.exportProNote}</span>
+        {exportMsg && (
+          <p className="toolnote" role="status">
+            {exportMsg}
+          </p>
+        )}
+      </div>
+
       {favs.length >= 2 && (
         <div className="compare-bar">
           <button type="button" className="win" aria-pressed={compareOpen} onClick={() => setCompareOpen(!compareOpen)}>
-            {compareOpen ? t.compareHide : formatMessage(t.compareShowFmt, { n: Math.min(favs.length, 3) })}
+            {compareOpen ? t.compareHide : formatMessage(t.compareShowFmt, { n: Math.min(favs.length, slots), slots })}
           </button>
-          {favs.length > 3 && <a className="qlink" href="/pricing/">{t.upgradeCta}</a>}
+          {favs.length > slots && (
+            <span className="toolnote-inline">
+              {formatMessage(t.compareLimitFmt, { free: slots, next: slots + 1, pro: proSlots })}{" "}
+              <a className="qlink" href="/pricing/">{t.upgradeCta}</a>
+            </span>
+          )}
         </div>
       )}
       {compareOpen && favRows.length >= 2 && (
@@ -436,15 +577,16 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
               </thead>
               <tbody>
                 {favRows.map((row) => {
-                  const chip = chipFor(row.temp);
+                  const peChip = chipForPct(row.pePct, t);
+                  const pbChip = chipForPct(row.pbPct, t);
                   return (
                     <tr key={row.key}>
                       <td data-label={t.colIndex}><b>{row.name}</b></td>
                       <td className="num" data-label={t.colPe}>{row.cells[1]}</td>
-                      <td className="num" data-label={t.colPePct}>{row.cells[2]}</td>
+                      <td className="num" data-label={t.colPePct}>{row.cells[2]} <span className={`chip ${peChip.cls}`}>{peChip.label}</span></td>
                       <td className="num" data-label={t.colPb}>{row.cells[3]}</td>
-                      <td className="num" data-label={t.colPbPct}>{row.cells[4]}</td>
-                      <td data-label={t.colTemp}><span className={`temp temp-${tempCls(row.temp)}`}>{row.temp}</span> <span className={`chip ${chip.cls}`}>{chip.label}</span></td>
+                      <td className="num" data-label={t.colPbPct}>{row.cells[4]} <span className={`chip ${pbChip.cls}`}>{pbChip.label}</span></td>
+                      <td data-label={t.colTemp}><span className={`temp temp-${tempCls(row.temp)}`}>{row.temp}</span></td>
                     </tr>
                   );
                 })}
@@ -459,11 +601,11 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
 }
 
 // One index row plus, when expanded, its detail row (three stat cards, a
-// plain-language read, and the honest pending state of the 10-year chart).
+// plain-language read, the per-index alert entry, and the honest pending
+// state of the 10-year chart).
 function FragmentRow(props: {
   row: IndexRow;
   t: UiStrings;
-  chip: { cls: string; label: string };
   tcls: string;
   isFav: boolean;
   isOpen: boolean;
@@ -473,8 +615,15 @@ function FragmentRow(props: {
   onFav: () => void;
   onToggle: () => void;
   bandColor: (pct: number) => string;
+  alertEmail: string;
+  alertBusy: boolean;
+  alertMsg: { msg: string; upgrade: boolean } | null;
+  onAlertEmail: (value: string) => void;
+  onAlert: () => void;
 }) {
-  const { row, t, chip, tcls, isFav, isOpen, queryActive, pctOk, pbPctOk, onFav, onToggle, bandColor } = props;
+  const { row, t, tcls, isFav, isOpen, queryActive, pctOk, pbPctOk, onFav, onToggle, bandColor, alertEmail, alertBusy, alertMsg, onAlertEmail, onAlert } = props;
+  const peChip = chipForPct(row.pePct, t);
+  const pbChip = chipForPct(row.pbPct, t);
   const pePct = row.pePct ?? 0;
   const below = (100 - pePct).toFixed(1);
   return (
@@ -500,7 +649,7 @@ function FragmentRow(props: {
             <div className="bandcell">
               <span className="band" aria-hidden="true"><i key={row.key} style={{ width: `${pePct}%`, background: bandColor(pePct) }} /></span>
               <span className="pctline">
-                {row.cells[2]} <span className={`chip ${chip.cls}`}>{chip.label}</span>
+                {row.cells[2]} <span className={`chip ${peChip.cls}`}>{peChip.label}</span>
               </span>
             </div>
           ) : (
@@ -515,7 +664,7 @@ function FragmentRow(props: {
             <div className="bandcell">
               <span className="band" aria-hidden="true"><i key={`${row.key}-pb`} style={{ width: `${row.pbPct ?? 0}%`, background: bandColor(row.pbPct ?? 0) }} /></span>
               <span className="pctline">
-                {row.cells[4]} <span className={`chip ${chip.cls}`}>{chip.label}</span>
+                {row.cells[4]} <span className={`chip ${pbChip.cls}`}>{pbChip.label}</span>
               </span>
             </div>
           ) : (
@@ -546,13 +695,39 @@ function FragmentRow(props: {
                   <div className="statlabel">{t.detailPePct}</div>
                   <div className="statvalue">{row.cells[2]}</div>
                   <div className="statmeta">
-                    <span className={`chip ${chip.cls}`}>{chip.label}</span>，{t.colTemp} {row.temp}
+                    <span className={`chip ${peChip.cls}`}>{peChip.label}</span>，{t.colTemp} {row.temp}
                   </div>
                 </div>
               </div>
               <p className="plain-read">
                 {formatMessage(t.plainReadFmt, { name: row.name, pePct: row.cells[2] ?? "—", below, pbPct: row.cells[4] ?? "—" })}
               </p>
+              <div className="alert-strip" data-alert>
+                <span className="alert-label">{t.alertLabel}</span>
+                <input
+                  type="email"
+                  className="alert-email"
+                  placeholder={t.alertEmailPlaceholder}
+                  aria-label={formatMessage(t.alertEmailAriaFmt, { name: row.name })}
+                  value={alertEmail}
+                  onChange={(e) => onAlertEmail(e.target.value)}
+                />
+                <button
+                  type="button"
+                  className="alert-btn"
+                  aria-label={formatMessage(t.alertBtnAriaFmt, { name: row.name })}
+                  onClick={onAlert}
+                  disabled={alertBusy}
+                >
+                  {alertBusy ? t.alertWorking : t.alertCta}
+                </button>
+                <span className="alert-note">{t.alertProNote}</span>
+                {alertMsg && (
+                  <p className="toolnote" role="status">
+                    {alertMsg.msg} {alertMsg.upgrade && <a className="qlink" href="/pricing/">{t.upgradeCta}</a>}
+                  </p>
+                )}
+              </div>
               <div className="trend">
                 <div className="trend-state">{t.trendPending}</div>
                 <p className="trend-note">{t.trendNote}</p>

@@ -1,6 +1,7 @@
 import type { NativeRouteProps } from "./registry";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import PricingCards, { type PlanCard } from "../site/PricingCards";
+import PlanTryStrip from "../site/PlanTryStrip";
 import { Md } from "../site/Md";
 import { uiStringsFor } from "@/lib/ui-strings";
 
@@ -82,6 +83,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             </p>
           ) : null}
           <PricingCards strings={t} cards={cards} defaultBilling="month" />
+          <PlanTryStrip strings={t} />
         </section>
 
         <section className="pricing-section" id="comparison">

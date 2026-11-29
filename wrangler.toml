@@ -42,6 +42,12 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-d1fb670e-c85-site-81313ed4.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
+# The weekly valuation report job: Saturday 01:00 UTC (09:00 北京时间), just
+# after the owner's weekly verification publish. Records one 待发 job per week
+# while the email channel is not connected (backend/weekly.mjs).
+[env.preview.triggers]
+crons = ["0 1 * * 6"]
+
 # The site's own database: accounts/sessions/favorites/entitlements, the
 # weekly valuation snapshot archive, contact messages and site events.
 # Separate from the production database so QA's test rows never reach
@@ -71,6 +77,10 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-d1fb670e-c85-site-81313ed4.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+# Same weekly report job on production.
+[env.production.triggers]
+crons = ["0 1 * * 6"]
 
 # Production's own database (never shares rows with the preview's).
 [[env.production.d1_databases]]

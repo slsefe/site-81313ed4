@@ -1,9 +1,9 @@
 "use client";
 
-import { Fragment, type ReactNode } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { languageSwitcherLinks, normalizeRoutePath, siteConfig, type SiteConfig } from "@/lib/site-config";
-import { uiStringsFor } from "@/lib/ui-strings";
+import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 
 // The site's chrome: header and footer only — no route registration here, and
 // no auth or checkout controls anywhere (the site launches free-first).
@@ -22,6 +22,43 @@ type HeaderProps = {
   currentPath?: string;
   activePath?: string;
 };
+
+// The theme follows the system first (T15); the visitor's own choice, once
+// made, wins and is remembered. Setting data-theme explicitly also stops the
+// prefers-color-scheme block from overriding a chosen light theme.
+function ThemeToggle({ t }: { t: UiStrings }) {
+  const [choice, setChoice] = useState<"light" | "dark" | null>(null);
+  useEffect(() => {
+    const stored = window.localStorage.getItem("theme");
+    const initial =
+      stored === "light" || stored === "dark"
+        ? stored
+        : window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+    setChoice(initial);
+    document.documentElement.dataset.theme = initial;
+  }, []);
+  const dark = choice === "dark";
+  function toggle() {
+    const next = dark ? "light" : "dark";
+    setChoice(next);
+    document.documentElement.dataset.theme = next;
+    window.localStorage.setItem("theme", next);
+  }
+  return (
+    <button
+      type="button"
+      className="icon-btn theme-toggle"
+      aria-pressed={dark}
+      aria-label={dark ? t.themeToLight : t.themeToDark}
+      title={dark ? t.themeToLight : t.themeToDark}
+      onClick={toggle}
+    >
+      {dark ? t.themeLightShort : t.themeDarkShort}
+    </button>
+  );
+}
 
 export function SiteHeader({
   config = siteConfig,
@@ -85,6 +122,7 @@ export function SiteHeader({
             </a>
           ))}
         </nav>
+        <ThemeToggle t={t} />
       </div>
     </header>
   );
