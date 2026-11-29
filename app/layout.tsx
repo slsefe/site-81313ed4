@@ -4,6 +4,7 @@
 // rendered head via React's stylesheet precedence, so the link lands beside
 // the site's recipe sheet.
 import "./globals.css";
+import "../public/fonts/fonts.css"; // 自托管 Noto Sans SC @font-face（同源切片，替代 fonts.gstatic 运行时依赖）
 
 export const metadata = {
   title: "Shipsite Generated Site",

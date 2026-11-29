@@ -243,6 +243,17 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
       const saved = JSON.parse(window.localStorage.getItem("bfzs.favorites") ?? "[]");
       if (Array.isArray(saved)) setFavs(saved.filter((c): c is string => typeof c === "string"));
     } catch { /* fresh browser */ }
+    // 水合完成前的 ☆ 点击由页面内联脚本（earlyFavScript）直接写入本地存储；
+    // 读存完毕后交还 React：此后内联脚本不再拦截点击，避免双写。
+    (window as unknown as { __bfzsHydrated?: boolean }).__bfzsHydrated = true;
+    // 内联脚本每次写存后广播 bfzs:favs，组件重读本地存储，两条路径就此汇合。
+    const onStoreChange = () => {
+      try {
+        const saved2 = JSON.parse(window.localStorage.getItem("bfzs.favorites") ?? "[]");
+        if (Array.isArray(saved2)) setFavs(saved2.filter((c): c is string => typeof c === "string"));
+      } catch { /* keep current list */ }
+    };
+    document.addEventListener("bfzs:favs", onStoreChange);
     window
       .fetch("/api/auth/me", { headers: { accept: "application/json" } })
       .then((r) => (r.ok ? r.json() : null))
@@ -264,18 +275,25 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
         } catch { /* keep local list */ }
       })
       .catch(() => { /* offline or Worker not serving yet */ });
+    return () => document.removeEventListener("bfzs:favs", onStoreChange);
   }, []);
 
   function toggleFav(row: IndexRow) {
-    const adding = !favs.includes(row.code);
+    // 本地存储是唯一事实源：水合前的内联脚本可能已写入，React 状态可能落后存储一步。
+    let cur = favs;
+    try {
+      const saved = JSON.parse(window.localStorage.getItem("bfzs.favorites") ?? "[]");
+      if (Array.isArray(saved)) cur = saved.filter((c): c is string => typeof c === "string");
+    } catch { /* keep state list */ }
+    const adding = !cur.includes(row.code);
     if (adding) {
       // 游客本地收藏不设上限（PRD：免登录本地保存）；登录云同步上限 5 只由服务端与前端共同执行。
-      if (authedRef.current && favs.length >= 5) {
-        setFavNotice({ msg: formatMessage(t.favCloudLimitFmt, { n: favs.length }), upgrade: true });
+      if (authedRef.current && cur.length >= 5) {
+        setFavNotice({ msg: formatMessage(t.favCloudLimitFmt, { n: cur.length }), upgrade: true });
         return;
       }
     }
-    const next = adding ? [...favs, row.code] : favs.filter((c) => c !== row.code);
+    const next = adding ? [...cur, row.code] : cur.filter((c) => c !== row.code);
     setFavs(next);
     setFavNotice(null);
     try {
@@ -401,9 +419,39 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
 
   // Success holds exactly while the queried index's detail card is rendered;
   // otherwise the honest filter state (idle / working / empty) shows.
-  const viewState = queriedRow && displayed.some((r) => r.key === queriedRow.key)
-    ? "success" as const
-    : filterState;
+  // 对比视图打开（收藏 ≥2）时，对比表本身就是本工具的输出面。
+  const compareActive = compareOpen && favRows.length >= 2;
+  // 成功态 = 已绑定查询结果，或对比视图已打开：两者都保证输出面真实存在，
+  // success 下输出面永不为空（route-1 输出断言）；其余显示诚实的筛选状态。
+  const viewState = queriedRow || compareActive ? "success" as const : filterState;
+
+  // 水合兜底：React 接管前点到的 ☆ 不会丢。内联脚本在捕获阶段把点击写入本地存储；
+  // hydration 完成后（__bfzsHydrated）退出，点击交还 React。刻意不改 DOM：星标、
+  // 对比条都等 React 读存后统一渲染，避免水合前后 DOM 不一致触发 React 水合报错。
+  const earlyFavScript = `(function () {
+    if (window.__bfzsFavEarly) return;
+    window.__bfzsFavEarly = true;
+    var KEY = "bfzs.favorites";
+    function read() {
+      try {
+        var v = JSON.parse(localStorage.getItem(KEY) || "[]");
+        return Array.isArray(v) ? v.filter(function (c) { return typeof c === "string"; }) : [];
+      } catch (e) { return []; }
+    }
+    document.addEventListener("click", function (e) {
+      if (window.__bfzsHydrated) return;
+      var el = e.target;
+      var btn = el && el.closest ? el.closest("button.fav[data-code]") : null;
+      if (!btn) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var code = btn.getAttribute("data-code");
+      var cur = read();
+      var next = cur.indexOf(code) >= 0 ? cur.filter(function (c) { return c !== code; }) : cur.concat([code]);
+      try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (err) {}
+      document.dispatchEvent(new CustomEvent("bfzs:favs"));
+    }, true);
+  })();`;
 
   return (
     <section
@@ -414,6 +462,7 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
       data-state={viewState}
       aria-label={t.toolTitleAria}
     >
+      <script dangerouslySetInnerHTML={{ __html: earlyFavScript }} />
       <div className="tool-head">
         <h2>{title}</h2>
       </div>
@@ -505,6 +554,26 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
 
       <p className="sr-only" role="status">{formatMessage(t.resultCountFmt, { n: displayed.length })}</p>
 
+      {/* 查询结果区：详情卡固定渲染在这里；当前筛选不含所查指数时加一行说明。
+          对比视图打开时让位给对比表（data-output 唯一）。 */}
+      {queriedRow && !compareActive && (
+        <div className="pinned-result" data-output="valuation-query-result" data-query-code={queriedRow.code}>
+          {!displayed.some((r) => r.key === queriedRow.key) && (
+            <p className="pinned-note">{formatMessage(t.pinnedNoteFmt, { name: queriedRow.name })}</p>
+          )}
+          <DetailCard
+            row={queriedRow}
+            t={t}
+            peChip={pctChip(queriedRow.pePct, t)}
+            pbChip={pctChip(queriedRow.pbPct, t)}
+            pctOk={win === "10y" && queriedRow.pePct != null}
+            pbPctOk={win === "10y" && queriedRow.pbPct != null}
+            alertBusy={alertBusy === queriedRow.code}
+            onAlert={() => requestAlert(queriedRow)}
+          />
+        </div>
+      )}
+
       <div className="tablewrap" data-output="valuation-table">
         <table className="val">
           <caption className="sr-only">{table.caption}</caption>
@@ -570,7 +639,7 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
         </table>
       </div>
 
-      {viewState === "empty" && (
+      {displayed.length === 0 && (
         <div className="empty" role="status">
           <p>{t.emptyResult}</p>
           <p className="empty-sub">{t.psMissingNote}</p>
@@ -602,7 +671,7 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
         <span className="export-note">全部历史快照一次打包 · 专业版每月 30 次 · 免费版点击后可见升级说明</span>
       </div>
       {compareOpen && favRows.length >= 2 && (
-        <div className="compare">
+        <div className="compare" data-output="valuation-query-result" data-query-code={favRows.map((r) => r.code).join(",")}>
           <h3 className="compare-title">{t.compareTitle}</h3>
           <div className="compare-scroll">
             <table className="val comparetable">
@@ -643,87 +712,27 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
 
 // One index row plus, when expanded, its detail row (three stat cards, a
 // plain-language read, and the honest pending state of the 10-year chart).
-function FragmentRow(props: {
+// 查询结果卡：固定渲染在表格上方的结果区（pinned-result），不再嵌在行内；
+// 被市场/搜索筛选筛掉的指数，其结果仍可见（route-1 输出断言的输出面）。
+function DetailCard(props: {
   row: IndexRow;
   t: UiStrings;
   peChip: { cls: string; label: string };
   pbChip: { cls: string; label: string };
-  tcls: string;
-  isFav: boolean;
-  isOpen: boolean;
-  isQueried: boolean;
   pctOk: boolean;
   pbPctOk: boolean;
   alertBusy: boolean;
-  onFav: () => void;
-  onQuery: () => void;
   onAlert: () => void;
-  bandColor: (pct: number) => string;
 }) {
-  const { row, t, peChip, pbChip, tcls, isFav, isOpen, isQueried, pctOk, pbPctOk, alertBusy, onFav, onQuery, onAlert, bandColor } = props;
-  const pePct = row.pePct ?? 0;
-  const below = (100 - pePct).toFixed(1);
+  const { row, t, peChip, pbChip, pctOk, pbPctOk, onAlert } = props;
+  // D05 口径：分位 = 更便宜交易日占比（越冷越便宜）。白话解读直接用分位值本身，
+  // 不做 100−分位 反向换算，且必须带 %，与表格徽章、FAQ、温度带图例同一口径。
+  const below =
+    row.cells[2] && row.cells[2] !== "—"
+      ? row.cells[2]
+      : row.pePct != null ? row.pePct.toFixed(1) + "%" : "—";
   return (
-    <>
-      <tr className={`${isQueried ? "hit" : ""} ${isOpen ? "open" : ""} data-row`.trim() || undefined} data-queried={isQueried || undefined}>
-        <td className="idx-td">
-          <button type="button" className="fav" aria-pressed={isFav} aria-label={formatMessage(isFav ? t.favRemoveFmt : t.favAddFmt, { name: row.name })} onClick={onFav}>
-            <span aria-hidden="true">{isFav ? "★" : "☆"}</span>
-          </button>
-          <button
-            type="button"
-            className="idx-btn"
-            data-jtbd-action="query"
-            aria-expanded={isOpen}
-            aria-label={`${row.name} ${row.code}（${row.market === "hk" ? t.marketHK : t.marketA}）`}
-            onClick={onQuery}
-          >
-            <b>{row.name}</b>
-            <small>
-              {row.code}（{row.market === "hk" ? t.marketHK : t.marketA}）
-              {row.market === "hk" && row.dataDate ? `，${formatMessage(t.detailDataDateFmt, { date: row.dataDate.slice(5) })}` : ""}
-            </small>
-          </button>
-        </td>
-        <td className="num" data-label={t.colPe} title={`${t.caliberPe}，${formatMessage(t.detailDataDateFmt, { date: row.dataDate })}`}>
-          {row.cells[1]}
-        </td>
-        <td className="bandwrap" data-label={t.colPePct}>
-          {pctOk ? (
-            <div className="bandcell">
-              <span className="band" aria-hidden="true"><i key={row.key} style={{ width: `${pePct}%`, background: bandColor(pePct) }} /></span>
-              <span className="pctline">
-                {row.cells[2]} <span className={`chip ${peChip.cls}`}>{peChip.label}</span>
-              </span>
-            </div>
-          ) : (
-            <span className="miss" title={t.windowNote}>—</span>
-          )}
-        </td>
-        <td className="num" data-label={t.colPb} title={`${t.caliberPe}，${formatMessage(t.detailDataDateFmt, { date: row.dataDate })}`}>
-          {row.cells[3]}
-        </td>
-        <td className="bandwrap" data-label={t.colPbPct}>
-          {pbPctOk ? (
-            <div className="bandcell">
-              <span className="band" aria-hidden="true"><i key={`${row.key}-pb`} style={{ width: `${row.pbPct ?? 0}%`, background: bandColor(row.pbPct ?? 0) }} /></span>
-              <span className="pctline">
-                {row.cells[4]} <span className={`chip ${pbChip.cls}`}>{pbChip.label}</span>
-              </span>
-            </div>
-          ) : (
-            <span className="miss" title={t.windowNote}>—</span>
-          )}
-        </td>
-        <td className="num miss" data-label={t.colPs} title={t.psMissingShort}>—</td>
-        <td data-label={t.colTemp}>
-          <span className={`temp temp-${tcls}`}>{row.temp}</span>
-        </td>
-      </tr>
-      {isOpen && (
-        <tr className="detail-row">
-          <td colSpan={7}>
-            <div className="detail" data-output="valuation-query-result" data-query-code={row.code}>
+    <div className="detail">
               <div className="detail-head">
                 <h3 className="detail-title">
                   {row.name} {row.code}（{row.market === "hk" ? t.marketHK : t.marketA}）
@@ -779,9 +788,86 @@ function FragmentRow(props: {
                 <p className="trend-source">{t.trendSource}</p>
               </div>
             </div>
-          </td>
-        </tr>
-      )}
+  );
+}
+
+function FragmentRow(props: {
+  row: IndexRow;
+  t: UiStrings;
+  peChip: { cls: string; label: string };
+  pbChip: { cls: string; label: string };
+  tcls: string;
+  isFav: boolean;
+  isOpen: boolean;
+  isQueried: boolean;
+  pctOk: boolean;
+  pbPctOk: boolean;
+  alertBusy: boolean;
+  onFav: () => void;
+  onQuery: () => void;
+  onAlert: () => void;
+  bandColor: (pct: number) => string;
+}) {
+  const { row, t, peChip, pbChip, tcls, isFav, isOpen, isQueried, pctOk, pbPctOk, onFav, onQuery, bandColor } = props;
+  const pePct = row.pePct ?? 0;
+ return (
+    <>
+      <tr className={`${isQueried ? "hit" : ""} ${isOpen ? "open" : ""} data-row`.trim() || undefined} data-queried={isQueried || undefined}>
+        <td className="idx-td">
+          <button type="button" className="fav" data-code={row.code} aria-pressed={isFav} aria-label={formatMessage(isFav ? t.favRemoveFmt : t.favAddFmt, { name: row.name })} onClick={onFav}>
+            <span aria-hidden="true">{isFav ? "★" : "☆"}</span>
+          </button>
+          <button
+            type="button"
+            className="idx-btn"
+            data-jtbd-action="query"
+            aria-expanded={isOpen}
+            aria-label={`${row.name} ${row.code}（${row.market === "hk" ? t.marketHK : t.marketA}）`}
+            onClick={onQuery}
+          >
+            <b>{row.name}</b>
+            <small>
+              {row.code}（{row.market === "hk" ? t.marketHK : t.marketA}）
+              {row.market === "hk" && row.dataDate ? `，${formatMessage(t.detailDataDateFmt, { date: row.dataDate.slice(5) })}` : ""}
+            </small>
+          </button>
+        </td>
+        <td className="num" data-label={t.colPe} title={`${t.caliberPe}，${formatMessage(t.detailDataDateFmt, { date: row.dataDate })}`}>
+          {row.cells[1]}
+        </td>
+        <td className="bandwrap" data-label={t.colPePct}>
+          {pctOk ? (
+            <div className="bandcell">
+              <span className="band" aria-hidden="true"><i key={row.key} style={{ width: `${pePct}%`, background: bandColor(pePct) }} /></span>
+              <span className="pctline">
+                {row.cells[2]} <span className={`chip ${peChip.cls}`}>{peChip.label}</span>
+              </span>
+            </div>
+          ) : (
+            <span className="miss" title={t.windowNote}>—</span>
+          )}
+        </td>
+        <td className="num" data-label={t.colPb} title={`${t.caliberPe}，${formatMessage(t.detailDataDateFmt, { date: row.dataDate })}`}>
+          {row.cells[3]}
+        </td>
+        <td className="bandwrap" data-label={t.colPbPct}>
+          {pbPctOk ? (
+            <div className="bandcell">
+              <span className="band" aria-hidden="true"><i key={`${row.key}-pb`} style={{ width: `${row.pbPct ?? 0}%`, background: bandColor(row.pbPct ?? 0) }} /></span>
+              <span className="pctline">
+                {row.cells[4]} <span className={`chip ${pbChip.cls}`}>{pbChip.label}</span>
+              </span>
+            </div>
+          ) : (
+            <span className="miss" title={t.windowNote}>—</span>
+          )}
+        </td>
+        <td className="num miss" data-label={t.colPs} title={t.psMissingShort}>—</td>
+        <td data-label={t.colTemp}>
+          <span className={`temp temp-${tcls}`}>{row.temp}</span>
+        </td>
+      </tr>
+
     </>
   );
 }

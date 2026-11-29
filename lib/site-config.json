@@ -6,521 +6,273 @@
   "language": "zh",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "宽基指数基金数据网站｜指数估值表·市盈率市净率历史百分位",
-    "description": "免费查宽基指数估值：沪深300、中证500、恒生指数等10个指数的市盈率、市净率与近10年历史百分位，数据日期印在页上，免登录即查，每周人工核验更新。",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "估值总表",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "8d3687afc84f70c8ce8fa80816d69955fcb01abfbdbe7b5f25b46370f75d9d28",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:608c34c24ff9afe8aa318a228533e3049d51cd7a67af7e60356b97e72bbf4f3a",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "指数估值工具会员价格｜宽基指数基金数据网站",
-    "description": "宽基指数估值百分位工具的免费版与专业版价格：免费版即可看 10 只指数、切换全部历史百分位窗口；专业版每月 $2.80，解锁导出、估值提醒与更多自选。",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "价格",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "9d5645b0e2a94cb530f6cfe7f0f37e0f63cdd4611c673cab894b42473cee6a5e",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:51acf39724184bf6d28afa23010d8e45352fca1ebe09855984e2145eebea2532",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "联系我们｜宽基指数基金数据网站",
-    "description": "给宽基指数基金数据网站留言：数据口径问题、付费与账户、隐私请求。请在留言里写清你看到的页面与数据。",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "联系我们",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "2093559acf1e71e1058f9fe1d38f030369d422b53086d6cc0d3a493974917b60",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:018e9d28dcc328d3f19099bd34a3ef4762bf62a50d1d0b3fadf3576b4af1e661",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "隐私政策｜宽基指数基金数据网站",
-    "description": "宽基指数基金数据网站收集哪些信息：账号邮箱、留言内容与付费记录，如何保存与删除。",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "隐私政策",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "c11009b69faaba37d75363fd9b220af1a21cecc217ba990e8ed6496698acb1f4",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:9cebb33882f44f8fc5e81466d0d21f63173e835525ac3e7a6d82ec076c66ab55",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "使用条款｜宽基指数基金数据网站",
-    "description": "宽基指数基金数据网站的使用条款：数据用途、账户规则与责任限制。",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "使用条款",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "4f2819bf9304721d9f70d6a3e4d8975638144775c3ce9e95f0e271cdb499076f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:7a3acf2d129b84519d57ad0f70469c054303d6670c34d228ad5079ea6659473c",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  },
-  {
-    "path": "/disclaimer/",
-    "contentKey": "disclaimer",
-    "title": "宽基指数基金数据网站｜免责声明",
-    "description": "宽基指数基金数据网站的免责声明：本站指数估值数据仅供参考，不构成投资建议，使用前请阅读本页说明。",
-    "index": false,
-    "canonical": "/disclaimer/",
-    "navLabel": "免责声明",
-    "role": "legal",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/disclaimer/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "6a53f0a7b86acdcc1ec62b202353cddfc67a8ba64fa87d184ef70c09f5e3983a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:33793dbdc3deebd7aff4a48571fd9c0c9e9304b782bc49ba0ece8b9bb366f5fb",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "宽基指数基金数据网站｜指数估值表·市盈率市净率历史百分位",
+      "description": "免费查宽基指数估值：沪深300、中证500、恒生指数等10个指数的市盈率、市净率与近10年历史百分位，数据日期印在页上，免登录即查，每周人工核验更新。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "估值总表",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "8d3687afc84f70c8ce8fa80816d69955fcb01abfbdbe7b5f25b46370f75d9d28",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:608c34c24ff9afe8aa318a228533e3049d51cd7a67af7e60356b97e72bbf4f3a",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "指数估值工具会员价格｜宽基指数基金数据网站",
+      "description": "宽基指数估值百分位工具的免费版与专业版价格：免费版即可看 10 只指数、切换全部历史百分位窗口；专业版每月 $2.80，解锁导出、估值提醒与更多自选。",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "价格",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "9d5645b0e2a94cb530f6cfe7f0f37e0f63cdd4611c673cab894b42473cee6a5e",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:51acf39724184bf6d28afa23010d8e45352fca1ebe09855984e2145eebea2532",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "联系我们｜宽基指数基金数据网站",
+      "description": "给宽基指数基金数据网站留言：数据口径问题、付费与账户、隐私请求。请在留言里写清你看到的页面与数据。",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "联系我们",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "2093559acf1e71e1058f9fe1d38f030369d422b53086d6cc0d3a493974917b60",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:018e9d28dcc328d3f19099bd34a3ef4762bf62a50d1d0b3fadf3576b4af1e661",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "隐私政策｜宽基指数基金数据网站",
+      "description": "宽基指数基金数据网站收集哪些信息：账号邮箱、留言内容与付费记录，如何保存与删除。",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "隐私政策",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c11009b69faaba37d75363fd9b220af1a21cecc217ba990e8ed6496698acb1f4",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:9cebb33882f44f8fc5e81466d0d21f63173e835525ac3e7a6d82ec076c66ab55",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "使用条款｜宽基指数基金数据网站",
+      "description": "宽基指数基金数据网站的使用条款：数据用途、账户规则与责任限制。",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "使用条款",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "4f2819bf9304721d9f70d6a3e4d8975638144775c3ce9e95f0e271cdb499076f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:7a3acf2d129b84519d57ad0f70469c054303d6670c34d228ad5079ea6659473c",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/disclaimer/",
+      "contentKey": "disclaimer",
+      "title": "宽基指数基金数据网站｜免责声明",
+      "description": "宽基指数基金数据网站的免责声明：本站指数估值数据仅供参考，不构成投资建议，使用前请阅读本页说明。",
+      "index": false,
+      "canonical": "/disclaimer/",
+      "navLabel": "免责声明",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/disclaimer/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6a53f0a7b86acdcc1ec62b202353cddfc67a8ba64fa87d184ef70c09f5e3983a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:33793dbdc3deebd7aff4a48571fd9c0c9e9304b782bc49ba0ece8b9bb366f5fb",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    }
+  ],
   "nav": [
-  {
-    "label": "估值总表",
-    "href": "/"
-  },
-  {
-    "label": "价格",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "估值总表",
+      "href": "/"
+    },
+    {
+      "label": "价格",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#f3f5f2",
-  "surface": "#ffffff",
-  "text": "#182420",
-  "accent": "#0d6a58",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "台历式单栏数据页：一条数据日状态行压住整页，估值总表是唯一主角，说明与来源以两栏短块收尾；内页同一容器、同一状态行语法",
-  "navigationModel": "页头左侧用 brand_assets.logo_svg 方形分位标尺印记加品牌名，右侧无行动按钮；「估值总表/价格/联系",
-  "heroComposition": "无英雄图：宋体大标题与一句导语居左，数据日戳同行，工具表直接接在标题下；手机上标题至多两行、导语一行收进，数据日戳移到状",
-  "radiusFamily": "卡片8px、控件6px、徽章与温度带2px，同族递减",
-  "buttonGeometry": "主按钮高44px、实心墨绿、6px圆角、无渐变无阴影；次按钮同尺寸描边；按下态加深为 #0a5748，选中时间窗pill",
-  "surfaceTreatment": "表面是比纸面浅一步的白卡，静止无阴影；所有控件边线用 --line-strong #9aa8a0（对白底≥3:1），渲染",
-  "backgroundTexture": "无纹理，纯冷白纸面，靠墨绿与温度带给色",
-  "dataDisplay": "数字一律tabular-nums右对齐；分位以温度带（宽=分位）加文字徽章（低估/适中/高估）双编码；无数据显示「—」加",
-  "iconLanguage": "不画装饰图标：徽章用文字，涨跌用▲▼字符配红涨绿跌图例警示",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "分位温度带载入从0宽展开到定宽",
-    "数据日戳载入轻压一次",
-    "表格行悬停整行浅一步底色"
-  ],
-  "typeScale": 1.35,
-  "headingWeight": 500,
-  "headingCase": "none",
-  "contentMeasure": 48,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#f3f5f2",
     "surface": "#ffffff",
     "text": "#182420",
     "accent": "#0d6a58",
-    "secondary": "#23506e",
-    "gradient": {
-      "angle": 150,
-      "from": "#d7e4e0",
-      "to": "#aecbc4"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "台历式单栏数据页：一条数据日状态行压住整页，估值总表是唯一主角，说明与来源以两栏短块收尾；内页同一容器、同一状态行语法",
+    "navigationModel": "页头左侧用 brand_assets.logo_svg 方形分位标尺印记加品牌名，右侧无行动按钮；「估值总表/价格/联系",
+    "heroComposition": "无英雄图：宋体大标题与一句导语居左，数据日戳同行，工具表直接接在标题下；手机上标题至多两行、导语一行收进，数据日戳移到状",
+    "radiusFamily": "卡片8px、控件6px、徽章与温度带2px，同族递减",
+    "buttonGeometry": "主按钮高44px、实心墨绿、6px圆角、无渐变无阴影；次按钮同尺寸描边；按下态加深为 #0a5748，选中时间窗pill",
+    "surfaceTreatment": "表面是比纸面浅一步的白卡，静止无阴影；所有控件边线用 --line-strong #9aa8a0（对白底≥3:1），渲染",
+    "backgroundTexture": "无纹理，纯冷白纸面，靠墨绿与温度带给色",
+    "dataDisplay": "数字一律tabular-nums右对齐；分位以温度带（宽=分位）加文字徽章（低估/适中/高估）双编码；无数据显示「—」加",
+    "iconLanguage": "不画装饰图标：徽章用文字，涨跌用▲▼字符配红涨绿跌图例警示",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "分位温度带载入从0宽展开到定宽",
+      "数据日戳载入轻压一次",
+      "表格行悬停整行浅一步底色"
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 500,
+    "headingCase": "none",
+    "contentMeasure": 48,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#f3f5f2",
+      "surface": "#ffffff",
+      "text": "#182420",
+      "accent": "#0d6a58",
+      "secondary": "#23506e",
+      "gradient": {
+        "angle": 150,
+        "from": "#d7e4e0",
+        "to": "#aecbc4"
+      },
+      "font": "'Noto Sans SC',system-ui,sans-serif",
+      "headingFont": "'ZCOOL XiaoWei','Noto Serif SC',serif"
     },
-    "font": "'Noto Sans SC',system-ui,sans-serif",
-    "headingFont": "'ZCOOL XiaoWei','Noto Serif SC',serif"
-  },
-  "variantDefaults": {
-    "hero": "宋体题头，标题、数据日戳与导语同排居左，无英雄图",
-    "tool": "估值总表白卡：搜索框与时间窗pill在卡顶一行，图例条在其下，表体接排；每个控件有hover/focus-visible",
-    "form": "联系表单：标签在上、输入框全宽、边线 #9aa8a0、高度44px；发送按钮为唯一实心主按钮；状态行紧贴按钮提示已发送/",
-    "table": "数据表：表头13px灰字右对齐、行内温度带高8px、徽章2px圆角；手机(≤900px)转成带标识的行卡，不压扁列不横向"
-  },
-  "aestheticDirection": "检定台历",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.15,
-      "section": 1.3
+    "variantDefaults": {
+      "hero": "宋体题头，标题、数据日戳与导语同排居左，无英雄图",
+      "tool": "估值总表白卡：搜索框与时间窗pill在卡顶一行，图例条在其下，表体接排；每个控件有hover/focus-visible",
+      "form": "联系表单：标签在上、输入框全宽、边线 #9aa8a0、高度44px；发送按钮为唯一实心主按钮；状态行紧贴按钮提示已发送/",
+      "table": "数据表：表头13px灰字右对齐、行内温度带高8px、徽章2px圆角；手机(≤900px)转成带标识的行卡，不压扁列不横向"
     },
-    "headingTracking": "0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "宽基指数基金数据网站：先看清指数贵不贵",
-    "lede": "十只宽基指数的PE、PB与近10年百分位，每周人工核验，数据日期印在页面上。"
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "检定台历",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.3
       },
-      {
-        "type": "hero",
-        "variant": "台历题头：宋体大标题、一句导语与数据日戳同排居左",
-        "source": "valuation-table",
-        "emphasis": "lead",
-        "motion": "标题淡入，数据日戳随载入轻压一次"
-      },
-      {
-        "type": "statusStrip",
-        "variant": "数据日与口径状态行：更新至X月X日·总股本加权·TTM·分位窗口",
-        "source": "valuation-table",
-        "label": "数据日与口径"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "tool",
-            "variant": "估值总表卡：一行一指数，行内PE/PB/PS数字加分位温度带与文字徽章，表头排序，搜索与时间窗在卡内",
-            "source": "valuation-table",
-            "span": 12,
-            "capability": "valuation-query",
-            "motion": "分位温度带载入时从0宽展开到定宽"
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "how-to-read"
-              },
-              {
-                "type": "media",
-                "source": "how-to-read"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "prose",
-                "source": "data-source"
-              },
-              {
-                "type": "media",
-                "source": "data-source"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "footer"
+      "headingTracking": "0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "定价题头：短标题加月/年计费切换",
-          "source": "plans",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "三档方案卡并排，专业版高亮，价格大字为今天实付价",
-          "source": "plans",
-          "span": 12
-        },
-        {
-          "type": "table",
-          "variant": "权益对照表：免费版与专业版逐行对照",
-          "source": "comparison",
-          "span": 12,
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "source": "faq",
-          "span": 12
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "宽基指数基金数据网站：先看清指数贵不贵",
+      "lede": "十只宽基指数的PE、PB与近10年百分位，每周人工核验，数据日期印在页面上。"
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "联系题头：一句怎么写、多久回复",
-          "source": "write-about"
-        },
-        {
-          "type": "form",
-          "variant": "留言表单：邮箱、主题、内容，状态行提示是否已发送",
-          "span": 7,
-          "capability": "contact-message",
-          "children": [
-            {
-              "type": "input",
-              "label": "你的邮箱",
-              "name": "email",
-              "required": true,
-              "inputType": "email"
-            },
-            {
-              "type": "input",
-              "label": "主题",
-              "name": "subject",
-              "required": true
-            },
-            {
-              "type": "textarea",
-              "label": "留言内容",
-              "name": "message",
-              "required": true
-            }
-          ]
-        },
-        {
-          "type": "aside",
-          "span": 5,
-          "children": [
-            {
-              "type": "prose",
-              "source": "cannot-help"
-            },
-            {
-              "type": "media",
-              "source": "write-about"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "collect"
-        },
-        {
-          "type": "prose",
-          "source": "use"
-        },
-        {
-          "type": "prose",
-          "source": "delete"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "service"
-        },
-        {
-          "type": "prose",
-          "source": "use-rules"
-        },
-        {
-          "type": "prose",
-          "source": "liability"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/disclaimer/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "prose",
-          "source": "data-reference-only"
-        },
-        {
-          "type": "prose",
-          "source": "not-investment-advice"
-        },
-        {
-          "type": "prose",
-          "source": "data-accuracy"
-        },
-        {
-          "type": "prose",
-          "source": "trademarks"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -591,610 +343,878 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [
-  {
-    "id": "valuation-query",
-    "title": "宽基指数估值查询",
-    "summary": "按名称或代码搜索十只宽基，切换近1/3/5/10年与上市以来时间窗，表格即时过滤排序，每个数字旁标注口径与数据日",
-    "operation": "dataset-query",
-    "params": {
-      "source": "valuation-table",
-      "pageSize": 10,
-      "searchColumns": [
-        "0",
-        "1"
-      ],
-      "statusFilter": true
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "查询在访客浏览器本地完成，不回传任何输入；收藏保存在浏览器本地",
-    "inputs": [
-      {
-        "id": "search",
-        "kind": "text",
-        "label": "输入指数名称或代码，如 沪深300"
-      },
-      {
-        "id": "window",
-        "kind": "select",
-        "label": "分位时间窗",
-        "required": true,
-        "options": [
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "value": "1y",
-            "label": "近1年"
+            "type": "nav"
           },
           {
-            "value": "3y",
-            "label": "近3年"
+            "type": "hero",
+            "variant": "定价题头：短标题加月/年计费切换",
+            "source": "plans",
+            "emphasis": "lead"
           },
           {
-            "value": "5y",
-            "label": "近5年"
+            "type": "cards",
+            "variant": "三档方案卡并排，专业版高亮，价格大字为今天实付价",
+            "source": "plans",
+            "span": 12
           },
           {
-            "value": "10y",
-            "label": "近10年"
+            "type": "table",
+            "variant": "权益对照表：免费版与专业版逐行对照",
+            "source": "comparison",
+            "span": 12,
+            "mobilePresentation": "cards"
           },
           {
-            "value": "all",
-            "label": "上市以来"
+            "type": "faq",
+            "source": "faq",
+            "span": 12
+          },
+          {
+            "type": "footer"
           }
         ]
       }
-    ],
-    "outputs": [
-      {
-        "kind": "table",
-        "label": "估值总表：收盘点位、涨跌幅、PE/PB/PS与所选窗口分位，行内温度带与文字徽章"
-      }
-    ],
-    "states": {
-      "idle": "表格直出十只指数当周核验数据，无需提交动作",
-      "working": "窗口切换时行内温度带重新展开，数据日标注不变",
-      "success": "所查指数行高亮，其余行浅一步底色",
-      "error": "某指数当期停发时整行保留并显示「数据核验中」，不隐藏行",
-      "empty": "搜索无匹配显示「没有收录这只指数」，并给已收录十只的提示"
     },
-    "validation": [
-      {
-        "id": "window-required",
-        "rule": "window 必须有值",
-        "message": "请选择分位时间窗"
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "联系题头：一句怎么写、多久回复",
+            "source": "write-about"
+          },
+          {
+            "type": "form",
+            "variant": "留言表单：邮箱、主题、内容，状态行提示是否已发送",
+            "span": 7,
+            "capability": "contact-message",
+            "children": [
+              {
+                "type": "input",
+                "label": "你的邮箱",
+                "name": "email",
+                "required": true,
+                "inputType": "email"
+              },
+              {
+                "type": "input",
+                "label": "主题",
+                "name": "subject",
+                "required": true
+              },
+              {
+                "type": "textarea",
+                "label": "留言内容",
+                "name": "message",
+                "required": true
+              }
+            ]
+          },
+          {
+            "type": "aside",
+            "span": 5,
+            "children": [
+              {
+                "type": "prose",
+                "source": "cannot-help"
+              },
+              {
+                "type": "media",
+                "source": "write-about"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
       }
-    ],
-    "limits": {
-      "maxInputBytes": 1024,
-      "notes": "静态周度快照，全部计算在浏览器内完成，窗口切换即时"
     },
-    "telemetry": [
-      "valuation-query-run"
-    ]
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "collect"
+          },
+          {
+            "type": "prose",
+            "source": "use"
+          },
+          {
+            "type": "prose",
+            "source": "delete"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "service"
+          },
+          {
+            "type": "prose",
+            "source": "use-rules"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/disclaimer/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "data-reference-only"
+          },
+          {
+            "type": "prose",
+            "source": "not-investment-advice"
+          },
+          {
+            "type": "prose",
+            "source": "data-accuracy"
+          },
+          {
+            "type": "prose",
+            "source": "trademarks"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "台历题头：宋体大标题、一句导语与数据日戳同排居左",
+            "source": "valuation-table",
+            "emphasis": "lead",
+            "motion": "标题淡入，数据日戳随载入轻压一次"
+          },
+          {
+            "type": "statusStrip",
+            "variant": "数据日与口径状态行：更新至X月X日·总股本加权·TTM·分位窗口",
+            "source": "valuation-table",
+            "label": "数据日与口径"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "tool",
+                "variant": "估值总表卡：一行一指数，行内PE/PB/PS数字加分位温度带与文字徽章，表头排序，搜索与时间窗在卡内",
+                "source": "valuation-table",
+                "span": 12,
+                "capability": "valuation-query",
+                "motion": "分位温度带载入时从0宽展开到定宽"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-to-read"
+                  },
+                  {
+                    "type": "media",
+                    "source": "how-to-read"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "data-source"
+                  },
+                  {
+                    "type": "media",
+                    "source": "data-source"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
   },
-  {
-    "id": "contact-message",
-    "title": "联系站长留言",
-    "summary": "访客填写邮箱、主题与内容，经站点联系表单通道发送，状态行提示是否已发送",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "trim",
-        "collapse-whitespace"
+  "capabilities": [
+    {
+      "id": "valuation-query",
+      "title": "宽基指数估值查询",
+      "summary": "按名称或代码搜索十只宽基，切换近1/3/5/10年与上市以来时间窗，表格即时过滤排序，每个数字旁标注口径与数据日",
+      "operation": "dataset-query",
+      "params": {
+        "source": "valuation-table",
+        "pageSize": 10,
+        "searchColumns": [
+          "0",
+          "1"
+        ],
+        "statusFilter": true
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "查询在访客浏览器本地完成，不回传任何输入；收藏保存在浏览器本地",
+      "inputs": [
+        {
+          "id": "search",
+          "kind": "text",
+          "label": "输入指数名称或代码，如 沪深300"
+        },
+        {
+          "id": "window",
+          "kind": "select",
+          "label": "分位时间窗",
+          "required": true,
+          "options": [
+            {
+              "value": "1y",
+              "label": "近1年"
+            },
+            {
+              "value": "3y",
+              "label": "近3年"
+            },
+            {
+              "value": "5y",
+              "label": "近5年"
+            },
+            {
+              "value": "10y",
+              "label": "近10年"
+            },
+            {
+              "value": "all",
+              "label": "上市以来"
+            }
+          ]
+        }
       ],
-      "sourceInput": "message"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "留言仅站长查看，用于回复，不作其他用途",
-    "inputs": [
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "你的邮箱",
-        "required": true
+      "outputs": [
+        {
+          "kind": "table",
+          "label": "估值总表：收盘点位、涨跌幅、PE/PB/PS与所选窗口分位，行内温度带与文字徽章"
+        }
+      ],
+      "states": {
+        "idle": "表格直出十只指数当周核验数据，无需提交动作",
+        "working": "窗口切换时行内温度带重新展开，数据日标注不变",
+        "success": "所查指数行高亮，其余行浅一步底色",
+        "error": "某指数当期停发时整行保留并显示「数据核验中」，不隐藏行",
+        "empty": "搜索无匹配显示「没有收录这只指数」，并给已收录十只的提示"
       },
-      {
-        "id": "subject",
-        "kind": "text",
-        "label": "主题",
-        "required": true
+      "validation": [
+        {
+          "id": "window-required",
+          "rule": "window 必须有值",
+          "message": "请选择分位时间窗"
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 1024,
+        "notes": "静态周度快照，全部计算在浏览器内完成，窗口切换即时"
       },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "留言内容",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "整理后的留言文本，交由站点联系表单通道发送"
-      }
-    ],
-    "states": {
-      "idle": "表单空置，主按钮「发送留言」",
-      "working": "发送中状态行提示",
-      "success": "状态行确认已发送，告知回复时限",
-      "error": "字段缺失或发送失败时状态行指明缺哪一项",
-      "empty": "内容为空时按钮降对比并标注待填项"
+      "telemetry": [
+        "valuation-query-run"
+      ]
     },
-    "validation": [
-      {
-        "id": "email-format",
-        "rule": "email 须为邮箱格式",
-        "message": "请填写正确的邮箱地址"
+    {
+      "id": "contact-message",
+      "title": "联系站长留言",
+      "summary": "访客填写邮箱、主题与内容，经站点联系表单通道发送，状态行提示是否已发送",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ],
+        "sourceInput": "message"
       },
-      {
-        "id": "message-min",
-        "rule": "message 至少10字",
-        "message": "请写清楚你看到的页面与数据"
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 20000,
-      "notes": "发送走平台联系表单通道，本绑定只做发送前的文本整理"
-    },
-    "telemetry": [
-      "contact-message-run"
-    ]
-  }
-],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "留言仅站长查看，用于回复，不作其他用途",
+      "inputs": [
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "你的邮箱",
+          "required": true
+        },
+        {
+          "id": "subject",
+          "kind": "text",
+          "label": "主题",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "留言内容",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "整理后的留言文本，交由站点联系表单通道发送"
+        }
+      ],
+      "states": {
+        "idle": "表单空置，主按钮「发送留言」",
+        "working": "发送中状态行提示",
+        "success": "状态行确认已发送，告知回复时限",
+        "error": "字段缺失或发送失败时状态行指明缺哪一项",
+        "empty": "内容为空时按钮降对比并标注待填项"
+      },
+      "validation": [
+        {
+          "id": "email-format",
+          "rule": "email 须为邮箱格式",
+          "message": "请填写正确的邮箱地址"
+        },
+        {
+          "id": "message-min",
+          "rule": "message 至少10字",
+          "message": "请写清楚你看到的页面与数据"
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 20000,
+        "notes": "发送走平台联系表单通道，本绑定只做发送前的文本整理"
+      },
+      "telemetry": [
+        "contact-message-run"
+      ]
+    }
+  ],
   "toolSpecs": [],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["dataset-query"],"requiresAuth":true,"requiresBilling":false},
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "dataset-query"
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": null,
   "assetPlan": [
-  {
-    "path": "/images/hero-desk-review.jpg",
-    "subject": "",
-    "purpose": "",
-    "alt": "hero subject",
-    "source": "https://images.pexels.com/photos/7873570/pexels-photo-7873570.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/newsletter-with-smartphone-and-eyeglasses-on-laptop-7873570/",
-    "license": "pexels-license",
-    "attribution": "Leeloo The First via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "裁成宽幅窄条横在题头区侧位，冷白纸面上压一层极浅墨绿调，像检定单上贴的一张工作照，绝不挤占工具首屏",
-    "shape": "宽幅窄条"
-  },
-  {
-    "path": "/images/howto-newspaper.jpg",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/37549874/pexels-photo-37549874.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/monochrome-daily-life-scene-in-kurigram-37549874/",
-    "license": "pexels-license",
-    "attribution": "Kabiur Rahman Riyad via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-to-read",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "白卡内左图右文的短块，裁4:3圆角8px",
-    "shape": "4:3"
-  },
-  {
-    "path": "/images/source-calculator.jpg",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/7580756/pexels-photo-7580756.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/calculator-on-a-table-7580756/",
-    "license": "pexels-license",
-    "attribution": "RDNE Stock project via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "data-source",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "右栏与 how-to-read 对称的小图，4:3圆角8px，色调压冷",
-    "shape": "4:3"
-  },
-  {
-    "path": "/images/archive-notebook.jpg",
-    "subject": "",
-    "purpose": "",
-    "alt": "gallery media",
-    "source": "https://images.pexels.com/photos/34293528/pexels-photo-34293528.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/organized-blue-office-binders-on-shelf-34293528/",
-    "license": "pexels-license",
-    "attribution": "Zulfugar Karimov via Pexels",
-    "kind": "decorative",
-    "role": "gallery-media",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "来源栏底部横幅窄图，压一层墨绿调",
-    "shape": "宽幅窄条"
-  },
-  {
-    "path": "/images/pricing-planning.jpg",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/19905189/pexels-photo-19905189.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/woman-planning-in-a-notebook-19905189/",
-    "license": "pexels-license",
-    "attribution": "Ahmed ؜ via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/pricing/",
-    "sectionId": "plans",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "方案卡上方窄横幅，压浅，不与价格卡争视觉",
-    "shape": "宽幅窄条"
-  },
-  {
-    "path": "/images/contact-writing.jpg",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/37860169/pexels-photo-37860169.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/student-taking-notes-in-buenos-aires-classroom-37860169/",
-    "license": "pexels-license",
-    "attribution": "jessica olivella via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/contact/",
-    "sectionId": "write-about",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "表单旁小图，4:3圆角8px，与全站图调一致压冷",
-    "shape": "4:3"
-  },
-  {
-    "path": "/images/entities/hs300-2026-11-27.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "hs300-2026-11-27",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/csi500-2026-11-27.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "csi500-2026-11-27",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/sse50-2026-11-27.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "sse50-2026-11-27",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/szse-2026-11-27.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "szse-2026-11-27",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/chinext-2026-11-27.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "chinext-2026-11-27",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/star50-2026-11-27.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "star50-2026-11-27",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/csi800-2026-11-27.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "csi800-2026-11-27",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/csi1000-2026-11-27.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "csi1000-2026-11-27",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/hsi-2026-11-26.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "hsi-2026-11-26",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/hstech-2026-11-26.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "hstech-2026-11-26",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-indices.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-indices",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-history-windows.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-history-windows",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-favorites.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-favorites",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-alerts.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-alerts",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/tier-price.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "tier-price",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/hero-desk-review.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "hero subject",
+      "source": "https://images.pexels.com/photos/7873570/pexels-photo-7873570.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/newsletter-with-smartphone-and-eyeglasses-on-laptop-7873570/",
+      "license": "pexels-license",
+      "attribution": "Leeloo The First via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "裁成宽幅窄条横在题头区侧位，冷白纸面上压一层极浅墨绿调，像检定单上贴的一张工作照，绝不挤占工具首屏",
+      "shape": "宽幅窄条"
+    },
+    {
+      "path": "/images/howto-newspaper.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/37549874/pexels-photo-37549874.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/monochrome-daily-life-scene-in-kurigram-37549874/",
+      "license": "pexels-license",
+      "attribution": "Kabiur Rahman Riyad via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-to-read",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "白卡内左图右文的短块，裁4:3圆角8px",
+      "shape": "4:3"
+    },
+    {
+      "path": "/images/source-calculator.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/7580756/pexels-photo-7580756.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/calculator-on-a-table-7580756/",
+      "license": "pexels-license",
+      "attribution": "RDNE Stock project via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "data-source",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "右栏与 how-to-read 对称的小图，4:3圆角8px，色调压冷",
+      "shape": "4:3"
+    },
+    {
+      "path": "/images/archive-notebook.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "gallery media",
+      "source": "https://images.pexels.com/photos/34293528/pexels-photo-34293528.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/organized-blue-office-binders-on-shelf-34293528/",
+      "license": "pexels-license",
+      "attribution": "Zulfugar Karimov via Pexels",
+      "kind": "decorative",
+      "role": "gallery-media",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "来源栏底部横幅窄图，压一层墨绿调",
+      "shape": "宽幅窄条"
+    },
+    {
+      "path": "/images/pricing-planning.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/19905189/pexels-photo-19905189.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/woman-planning-in-a-notebook-19905189/",
+      "license": "pexels-license",
+      "attribution": "Ahmed ؜ via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/pricing/",
+      "sectionId": "plans",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "方案卡上方窄横幅，压浅，不与价格卡争视觉",
+      "shape": "宽幅窄条"
+    },
+    {
+      "path": "/images/contact-writing.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/37860169/pexels-photo-37860169.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/student-taking-notes-in-buenos-aires-classroom-37860169/",
+      "license": "pexels-license",
+      "attribution": "jessica olivella via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/contact/",
+      "sectionId": "write-about",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "表单旁小图，4:3圆角8px，与全站图调一致压冷",
+      "shape": "4:3"
+    },
+    {
+      "path": "/images/entities/hs300-2026-11-27.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "hs300-2026-11-27",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/csi500-2026-11-27.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "csi500-2026-11-27",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sse50-2026-11-27.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "sse50-2026-11-27",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/szse-2026-11-27.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "szse-2026-11-27",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/chinext-2026-11-27.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "chinext-2026-11-27",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/star50-2026-11-27.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "star50-2026-11-27",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/csi800-2026-11-27.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "csi800-2026-11-27",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/csi1000-2026-11-27.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "csi1000-2026-11-27",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/hsi-2026-11-26.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "hsi-2026-11-26",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/hstech-2026-11-26.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "hstech-2026-11-26",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-indices.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-indices",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-history-windows.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-history-windows",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-favorites.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-favorites",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-alerts.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-alerts",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tier-price.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tier-price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#f3f5f2;--surface:#ffffff;--text:#182420;--accent:#0d6a58;--accent-deep:#0a5748;--accent-lift:#0f7d68;--secondary:#23506e;--warm:#a63d2f;--line:#d9ded8;--line-strong:#9aa8a0;--muted:#5b6a63;--radius-card:8px;--radius-control:6px;--space-2:8px;--space-3:16px;--space-4:24px;--space-5:40px;--space-6:64px;--font-heading:'ZCOOL XiaoWei','Noto Serif SC',serif;--font-body:'Noto Sans SC',system-ui,sans-serif}html{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.8}body{margin:0;overflow-wrap:break-word}h1,h2,h3{font-family:var(--font-heading);font-weight:500;letter-spacing:.01em;text-wrap:balance}p,li,figcaption{text-wrap:pretty}table,.num{font-variant-numeric:tabular-nums}a{color:var(--secondary)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px} input[type=search],.win{border:1px solid var(--line-strong)}input[type=search]:hover{border-color:var(--accent)}.win:hover{border-color:var(--accent)}.win:active{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}.win[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}.win[aria-pressed=true]:hover{background:var(--accent-lift);border-color:var(--accent-lift)}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "valuation-query",
-    "contact-message"
+    "executableCapabilityIds": [
+      "valuation-query",
+      "contact-message"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap"],
   "ogImage": "/images/hero-desk-review.jpg",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "产品",
-    "links": [
-      {
-        "label": "估值总表",
-        "href": "/"
-      },
-      {
-        "label": "价格",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "支持",
-    "links": [
-      {
-        "label": "联系我们",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "法律",
-    "links": [
-      {
-        "label": "隐私政策",
-        "href": "/privacy/"
-      },
-      {
-        "label": "使用条款",
-        "href": "/terms/"
-      },
-      {
-        "label": "免责声明",
-        "href": "/disclaimer/"
-      }
+    {
+      "title": "产品",
+      "links": [
+        {
+          "label": "估值总表",
+          "href": "/"
+        },
+        {
+          "label": "价格",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "支持",
+      "links": [
+        {
+          "label": "联系我们",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "法律",
+      "links": [
+        {
+          "label": "隐私政策",
+          "href": "/privacy/"
+        },
+        {
+          "label": "使用条款",
+          "href": "/terms/"
+        },
+        {
+          "label": "免责声明",
+          "href": "/disclaimer/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "本站为独立数据查询工具，与任何指数编制机构或基金公司无关；全部估值数据仅供学习参考，不构成投资建议。数据每周人工核验一次，以页面标注的数据日期为准。",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
     ]
   }
-],
-  "footerNote": "本站为独立数据查询工具，与任何指数编制机构或基金公司无关；全部估值数据仅供学习参考，不构成投资建议。数据每周人工核验一次，以页面标注的数据日期为准。"
 }

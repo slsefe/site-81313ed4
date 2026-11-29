@@ -46,6 +46,11 @@ html[data-theme="dark"]{
 }
 *{box-sizing:border-box}
 html{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.8}
+/* 自托管字体：Noto Sans SC 全量切片见 /fonts/fonts.css（layout 引入）；
+   标题字 ZCOOL XiaoWei 用站点文字子集，避免运行时依赖 Google 字体域。 */
+@font-face{font-family:'ZCOOL XiaoWei';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/zcool-xiaowei-400.woff2') format('woff2')}
+.pinned-result{margin:0 0 16px}
+.pinned-note{margin:0 0 10px;font-size:13px;color:var(--muted)}
 body{margin:0;overflow-wrap:break-word}
 .container{max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
 h1,h2,h3{font-family:var(--font-heading);font-weight:500;letter-spacing:.01em;text-wrap:balance;margin:0}
