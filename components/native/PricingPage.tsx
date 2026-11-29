@@ -67,7 +67,11 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
       <main id="main" className="container">
         <section className="page-head">
           <h1>{content.h1}</h1>
-          {content.heroText ? <p className="page-lede">{content.heroText}</p> : null}
+          {content.heroText ? (
+            <p className="page-lede">
+              <Md text={content.heroText} />
+            </p>
+          ) : null}
         </section>
 
         <section className="pricing-section" id="plans">

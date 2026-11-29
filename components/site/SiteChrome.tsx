@@ -14,10 +14,17 @@ type ChromeProps = { config: SiteConfig; activePath?: string; currentPath?: stri
 // published page is reachable.
 export function SiteHeader({ config, activePath, currentPath }: ChromeProps) {
   const t = uiStringsFor(config.language);
-  const pathname = usePathname();
   // aria-current follows the real URL (usePathname), so no page has to pass
   // the path in; currentPath and activePath stay as optional fallbacks for
-  // callers outside the router. Trailing slashes are normalised on both sides.
+  // callers rendered outside the app router, where the hook has no router to
+  // read and the props decide instead. Trailing slashes are normalised on
+  // both sides.
+  let pathname: string | null = null;
+  try {
+    pathname = usePathname();
+  } catch {
+    // no app router mounted (contract render, tests): props still work
+  }
   const pathOf = (p: string) => (p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p);
   const here = pathOf(currentPath ?? pathname ?? activePath ?? "/");
   const navLinks = [...config.nav];
@@ -58,7 +65,7 @@ export function SiteHeader({ config, activePath, currentPath }: ChromeProps) {
       </a>
       <div className="container bar">
         <a className="brand" href="/">
-          {config.brandLogo ? <img src={config.brandLogo} alt="" width={32} height={32} className="brand-logo" /> : null}
+          {config.brandLogo ? <img className="brand-logo" src={config.brandLogo} alt="" width={32} height={32} /> : null}
           <span>{config.brandName}</span>
         </a>
         <nav className="navlinks" aria-label="主导航">

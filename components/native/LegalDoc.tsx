@@ -16,7 +16,11 @@ export default function LegalDoc({ route, content, config }: NativeRouteProps) {
       <main id="main" className="container">
         <article className="doc">
           <h1>{content.h1}</h1>
-          {content.heroText ? <p className="doc-hero">{content.heroText}</p> : null}
+          {content.heroText ? (
+            <p className="doc-hero">
+              <Md text={content.heroText} />
+            </p>
+          ) : null}
           {(content.sections ?? []).map((section) => (
             <section key={section.id} id={section.id}>
               <h2>{section.title}</h2>

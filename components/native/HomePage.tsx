@@ -64,14 +64,20 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               <span className="d">{markDate(cn)}</span>
             </p>
           </div>
-          <p className="lede">{ledeFirst}</p>
+          <p className="lede">
+            <Md text={ledeFirst} />
+          </p>
         </section>
 
         {toolSection && (
           <ValuationTable table={table} title={toolSection.title ?? ""} strings={t} />
         )}
 
-        {toolSection?.body ? <p className="tablenote tool-body">{toolSection.body}</p> : null}
+        {toolSection?.body ? (
+          <p className="tablenote tool-body">
+            <Md text={toolSection.body} />
+          </p>
+        ) : null}
         <div className="strip" role="list">
           <span role="listitem">{t.stripWeekly}</span>
           <span role="listitem"><b>{t.stripMethodology}</b> {t.stripMethodValue}</span>
@@ -87,7 +93,11 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             </a>
           ))}
         </div>
-        {ledeRest ? <p className="hero-rest">{ledeRest}</p> : null}
+        {ledeRest ? (
+          <p className="hero-rest">
+            <Md text={ledeRest} />
+          </p>
+        ) : null}
 
         <div className="below">
           {below.map((section) => {
