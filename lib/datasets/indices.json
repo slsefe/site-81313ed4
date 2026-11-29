@@ -1,0 +1,111 @@
+{
+ "collection": "indices",
+ "observedAt": "2026-11-29T03:59:50.263Z",
+ "recordCount": 11,
+ "records": [
+  {
+   "name": "沪深300",
+   "fields": {
+    "has-pe": "有",
+    "has-pb": "有",
+    "risk-premium": "有",
+    "ex-financial-risk-premium": "有（剔除金融）",
+    "net-breaking-stocks-stat": "有",
+    "drawdown-over-50pct-stat": "有",
+    "band-analysis": "有",
+    "style-rotation-comparison": "与中证500、国证2000对比"
+   },
+   "sourceUrl": "https://legulegu.com/"
+  },
+  {
+   "name": "上证50",
+   "fields": {
+    "has-pe": "有",
+    "has-pb": "有",
+    "risk-premium": "有",
+    "net-breaking-stocks-stat": "有"
+   },
+   "sourceUrl": "https://legulegu.com/"
+  },
+  {
+   "name": "中证500",
+   "fields": {
+    "has-pe": "有",
+    "has-pb": "有",
+    "net-breaking-stocks-stat": "有",
+    "style-rotation-comparison": "与沪深300对比",
+    "market": "美股",
+    "has-shiller-pe": "有",
+    "has-dividend-yield": "有"
+   },
+   "sourceUrl": "https://legulegu.com/"
+  },
+  {
+   "name": "中证1000",
+   "fields": {
+    "has-pe": "有",
+    "has-pb": "有",
+    "drawdown-over-50pct-stat": "有"
+   },
+   "sourceUrl": "https://legulegu.com/"
+  },
+  {
+   "name": "国证2000",
+   "fields": {
+    "has-pe": "有",
+    "has-pb": "有",
+    "style-rotation-comparison": "与沪深300对比"
+   },
+   "sourceUrl": "https://legulegu.com/"
+  },
+  {
+   "name": "上证180",
+   "fields": {
+    "has-pe": "有",
+    "has-pb": "有"
+   },
+   "sourceUrl": "https://legulegu.com/"
+  },
+  {
+   "name": "中证800",
+   "fields": {
+    "has-pe": "有",
+    "has-pb": "有"
+   },
+   "sourceUrl": "https://legulegu.com/"
+  },
+  {
+   "name": "中证100",
+   "fields": {
+    "has-pe": "有",
+    "has-pb": "有",
+    "market": "美股"
+   },
+   "sourceUrl": "https://legulegu.com/"
+  },
+  {
+   "name": "上证380",
+   "fields": {
+    "has-pe": "有",
+    "has-pb": "有"
+   },
+   "sourceUrl": "https://legulegu.com/"
+  },
+  {
+   "name": "中证A50",
+   "fields": {
+    "has-pe": "有",
+    "has-pb": "有"
+   },
+   "sourceUrl": "https://legulegu.com/"
+  },
+  {
+   "name": "中证A500",
+   "fields": {
+    "has-pe": "有",
+    "has-pb": "有"
+   },
+   "sourceUrl": "https://legulegu.com/"
+  }
+ ]
+}
