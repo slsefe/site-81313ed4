@@ -1,0 +1,117 @@
+"use client";
+
+import { useState } from "react";
+import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+
+// The contact form: one card, three fields, one primary button whose states
+// follow the one-path rule (not ready = same shape, quieter, label naming the
+// missing field; working = 发送中; answered = status line confirmation).
+type ContactState = "idle" | "empty" | "working" | "success" | "error";
+
+export default function ContactForm({ strings: t }: { strings: UiStrings }) {
+  const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+  const [phase, setPhase] = useState<ContactState>("idle");
+  const [status, setStatus] = useState("");
+  const [errors, setErrors] = useState<{ email?: string; message?: string }>({});
+
+  const missing = !email.trim() ? t.labelEmail : !message.trim() ? t.labelMessage : null;
+  // The primary action stays visible and clickable while idle (contract:
+  // 空闲态可见可点); an empty submit lands in the validation branch below,
+  // which names the missing field in the status line.
+  const touched = Boolean(email.trim() || subject.trim() || message.trim());
+  const dataState = phase === "idle" ? (touched ? "empty" : "idle") : phase;
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const next: { email?: string; message?: string } = {};
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) next.email = t.errEmail;
+    if (message.replace(/\s+/g, " ").trim().length < 10) next.message = t.errMessageLen;
+    setErrors(next);
+    if (next.email || next.message) {
+      setPhase("error");
+      setStatus(next.email ?? next.message ?? t.sendFailed);
+      return;
+    }
+    setPhase("working");
+    setStatus("");
+    try {
+      const res = await window.fetch("/api/_site/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          email: email.trim(),
+          subject: subject.replace(/\s+/g, " ").trim(),
+          message: message.replace(/\s+/g, " ").trim(),
+        }),
+      });
+      if (res.ok) {
+        setPhase("success");
+        setStatus(t.sentOk);
+        setEmail("");
+        setSubject("");
+        setMessage("");
+      } else {
+        setPhase("error");
+        setStatus(t.sendFailed);
+      }
+    } catch {
+      setPhase("error");
+      setStatus(t.sendFailed);
+    }
+  }
+
+  return (
+    <form
+      data-shipsite-contact
+      data-capability="contact-form"
+      data-operation="text-transform"
+      data-state={dataState}
+      onSubmit={submit}
+      noValidate
+      aria-label={t.formAria}
+    >
+      <div className={`field${errors.email ? " is-error" : ""}`}>
+        <label htmlFor="cf-email">{t.labelEmail}</label>
+        <input
+          id="cf-email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          aria-invalid={errors.email ? true : undefined}
+        />
+        {errors.email && <p className="field-err">{errors.email}</p>}
+      </div>
+      <div className="field">
+        <label htmlFor="cf-subject">{t.labelSubject}</label>
+        <input id="cf-subject" name="subject" type="text" value={subject} onChange={(e) => setSubject(e.target.value)} />
+      </div>
+      <div className={`field${errors.message ? " is-error" : ""}`}>
+        <label htmlFor="cf-message">{t.labelMessage}</label>
+        <textarea
+          id="cf-message"
+          name="message"
+          rows={8}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          aria-invalid={errors.message ? true : undefined}
+        />
+        {errors.message && <p className="field-err">{errors.message}</p>}
+      </div>
+      <button
+        className="btn send-btn"
+        type="submit"
+        data-jtbd-action="submit"
+        disabled={phase === "working"}
+      >
+        {phase === "working" ? t.sendingBtn : touched && missing ? formatMessage(t.sendNotReadyFmt, { field: missing ?? "" }) : t.sendBtn}
+      </button>
+      <p className="form-status" data-shipsite-status role="status" aria-live="polite">
+        {status}
+      </p>
+    </form>
+  );
+}
