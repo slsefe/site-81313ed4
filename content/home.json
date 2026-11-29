@@ -1,0 +1,329 @@
+{
+  "title": "宽基指数基金数据网站｜指数估值表·市盈率市净率历史百分位",
+  "description": "免费查宽基指数估值：沪深300、中证500、恒生指数等10个指数的市盈率、市净率与近10年历史百分位，数据日期印在页上，免登录即查，每周人工核验更新。",
+  "h1": "宽基指数基金数据网站：先看清指数贵不贵",
+  "heroText": "买卖之前，先用30秒查清目标宽基指数现在贵不贵、处在历史什么位置。本站提供沪深300、中证500、恒生指数等宽基指数的指数估值快照：市盈率（PE）、市净率（PB）与历史百分位印在同一张表上，数据日期写在每个数字旁边，免登录、免费可查，每周人工核验更新一次。",
+  "ctas": [
+    {
+      "label": "查看最新估值表",
+      "href": "/#valuation-table",
+      "primary": true
+    },
+    {
+      "label": "了解专业版",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "valuation-table",
+      "title": "宽基指数估值表",
+      "body": "下表是本站最新一次人工核验的估值表快照。A股指数数据日为 2026-11-27，港股为 2026-11-26；PE、PB 分位均取近10年样本。",
+      "table": {
+        "caption": "10个宽基指数的市盈率、市净率与近10年历史百分位（数据日 2026-11-27，港股 2026-11-26）",
+        "columns": [
+          "指数",
+          "市盈率 PE",
+          "PE 分位",
+          "市净率 PB",
+          "PB 分位",
+          "温度"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "沪深300（000300）",
+              "13.64",
+              "69.0%",
+              "1.35",
+              "24.3%",
+              "正常"
+            ],
+            "status": "working",
+            "recordKey": "hs300-2026-11-27",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://baifenwei.com/"
+          },
+          {
+            "cells": [
+              "中证500（000905）",
+              "26.92",
+              "57.7%",
+              "1.97",
+              "54.1%",
+              "正常"
+            ],
+            "status": "working",
+            "recordKey": "csi500-2026-11-27",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://baifenwei.com/"
+          },
+          {
+            "cells": [
+              "上证50（000016）",
+              "12.05",
+              "92.1%",
+              "1.27",
+              "62.0%",
+              "极热"
+            ],
+            "status": "working",
+            "recordKey": "sse50-2026-11-27",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://baifenwei.com/"
+          },
+          {
+            "cells": [
+              "深证成指（399001）",
+              "24.22",
+              "32.5%",
+              "2.18",
+              "15.7%",
+              "正常"
+            ],
+            "status": "working",
+            "recordKey": "szse-2026-11-27",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://baifenwei.com/"
+          },
+          {
+            "cells": [
+              "创业板指（399006）",
+              "27.45",
+              "6.8%",
+              "3.86",
+              "17.2%",
+              "极冷"
+            ],
+            "status": "working",
+            "recordKey": "chinext-2026-11-27",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://baifenwei.com/"
+          },
+          {
+            "cells": [
+              "科创50（000688）",
+              "99.81",
+              "71.5%",
+              "6.73",
+              "76.2%",
+              "偏热"
+            ],
+            "status": "working",
+            "recordKey": "star50-2026-11-27",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://baifenwei.com/"
+          },
+          {
+            "cells": [
+              "中证800（000906）",
+              "15.06",
+              "65.3%",
+              "1.44",
+              "29.4%",
+              "正常"
+            ],
+            "status": "working",
+            "recordKey": "csi800-2026-11-27",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://baifenwei.com/"
+          },
+          {
+            "cells": [
+              "中证1000（000852）",
+              "35.71",
+              "35.6%",
+              "1.87",
+              "8.1%",
+              "正常"
+            ],
+            "status": "working",
+            "recordKey": "csi1000-2026-11-27",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://baifenwei.com/"
+          },
+          {
+            "cells": [
+              "恒生指数（HSI）",
+              "9.91",
+              "38.3%",
+              "1.05",
+              "32.6%",
+              "正常"
+            ],
+            "status": "working",
+            "recordKey": "hsi-2026-11-26",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://baifenwei.com/"
+          },
+          {
+            "cells": [
+              "恒生科技（HSTECH）",
+              "16.44",
+              "1.5%",
+              "1.75",
+              "0.3%",
+              "极冷"
+            ],
+            "status": "working",
+            "recordKey": "hstech-2026-11-26",
+            "evidenceRefs": [
+              "ev_035"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://baifenwei.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "how-to-read",
+      "title": "怎么读历史百分位",
+      "body": "百分位回答的是「现在比过去贵还是便宜」，不是对未来涨跌的预测。读表时注意这四点。",
+      "items": [
+        {
+          "title": "先看分位，再看绝对值",
+          "body": "市盈率13.64本身没有好坏，配上涨跌分位69.0%才知道位置：过去约31%的交易日比这个数字便宜。"
+        },
+        {
+          "title": "PE与PB分位可能方向不同",
+          "body": "沪深300的PE分位是69.0%，PB分位只有24.3%。单一指标会误导，两个指标一起看再下结论。"
+        },
+        {
+          "title": "宽基之间也分层级",
+          "body": "同为A股宽基，上证50的PE分位高达92.1%，创业板指只有6.8%。整体温度和单个指数的位置要分开判断。"
+        },
+        {
+          "title": "温度列只是粗分组",
+          "body": "「正常、偏热、极热、偏冷、极冷」是按分位高低给出的速读标签，帮助快速扫表，判断仍以具体分位数为准。"
+        }
+      ]
+    },
+    {
+      "id": "data-source",
+      "title": "数据从哪里来",
+      "body": "本站是独立运营的非官方站点，数据根据公开行情计算，每周人工核验后发布一次快照，数据日印在表格上方。",
+      "items": [
+        {
+          "title": "免费能查什么",
+          "body": "首页估值表的10个宽基指数免登录可查。专业版解锁全部历史窗口、每账户50个自选收藏和10条分位变动提醒。"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "查估值需要注册吗？",
+      "answer": "不需要，打开页面就能看到完整表格。只有使用需要保存状态的功能（比如收藏自选）才涉及登录。"
+    },
+    {
+      "question": "这些数字可以作为买卖依据吗？",
+      "answer": "不能。本站数据仅供参考，不构成投资建议，我们也没有投资顾问或基金销售牌照。买卖决定请自己做出并承担结果，详见[免责声明](/disclaimer/)。"
+    },
+    {
+      "question": "创业板指PE分位只有6.8%是什么意思？",
+      "answer": "在这个样本期里，只有约7%的交易日比这个市盈率（27.45）更便宜，也就是九成以上的时间创业板指都比现在贵。这说明它处在自身历史的低位，但不预测之后会涨。"
+    },
+    {
+      "question": "这个网站怎么收费？",
+      "answer": "查询本身免费。专业版订阅每月2.80美元，或每年27.80美元，解锁全部历史窗口、自选收藏与分位提醒，价格见价格页。"
+    },
+    {
+      "question": "恒生指数的数据日期为什么和A股不一样？",
+      "answer": "港股与A股的交易日历不同。本版快照中A股指数数据日为2026-11-27，恒生指数与恒生科技为2026-11-26。每个指数的数据日都随表格一起公布，核对时以各自日期为准。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "宽基指数基金数据网站",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "Organization",
+        "name": "宽基指数基金数据网站",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "宽基指数基金数据网站",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "免费版",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "专业版",
+            "price": "2.80",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "查估值需要注册吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不需要。首页估值表的10个宽基指数免登录直接查。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "这个网站怎么收费？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "查询免费，专业版每月2.80美元或每年27.80美元。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "这些数字可以作为买卖依据吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不构成投资建议，本站无投资顾问或基金销售牌照。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

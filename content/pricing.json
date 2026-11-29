@@ -1,0 +1,163 @@
+{
+  "title": "指数估值工具会员价格｜宽基指数基金数据网站",
+  "description": "宽基指数估值百分位工具的免费版与专业版价格：免费版即可看 10 只指数、切换全部历史百分位窗口；专业版每月 $2.80，解锁导出、估值提醒与更多自选。",
+  "h1": "会员价格：免费版与专业版",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "开始免费查看估值表",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "开通专业版",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "开通年付专业版",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro_yearly",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "选择你的版本",
+      "body": "免费版适合先看清常用宽基指数贵不贵；专业版适合每天看估值百分位、按定投计划比较历史百分位的人。价格与额度都在下面两张卡片上。",
+      "items": [
+        {
+          "title": "免费版",
+          "body": "查看常用宽基指数（沪深300、中证500、中证1000 等）的市盈率、市净率与估值百分位，以及近1/3/5/10年与上市以来的全部历史百分位窗口。免登录即可使用。"
+        },
+        {
+          "title": "专业版",
+          "body": "适合长期按估值做定投的人：解锁数据导出与估值提醒，还能设置更多自选。"
+        },
+        {
+          "title": "专业版（年付）",
+          "body": "与月付专业版内容完全相同，按年结算更划算。"
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "两个版本的差别",
+      "body": "下面这些是两个版本真正不同的地方；相同的内容（每日更新的估值数据）两边都有。",
+      "table": {
+        "caption": "免费版与专业版差异",
+        "columns": [
+          "免费版",
+          "专业版 / 专业版（年付）"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "可查看的指数",
+              "常用宽基指数"
+            ],
+            "status": "working",
+            "recordKey": "tier-indices",
+            "observedAt": "2026-11-28T16:18:44.981Z"
+          },
+          {
+            "cells": [
+              "历史百分位窗口",
+              "近期窗口"
+            ],
+            "status": "working",
+            "recordKey": "tier-history-windows",
+            "observedAt": "2026-11-28T16:18:44.981Z"
+          },
+          {
+            "cells": [
+              "收藏指数",
+              "不支持"
+            ],
+            "status": "working",
+            "recordKey": "tier-favorites",
+            "observedAt": "2026-11-28T16:18:44.981Z"
+          },
+          {
+            "cells": [
+              "估值提醒",
+              "不支持"
+            ],
+            "status": "working",
+            "recordKey": "tier-alerts",
+            "observedAt": "2026-11-28T16:18:44.981Z"
+          },
+          {
+            "cells": [
+              "价格",
+              "$0"
+            ],
+            "status": "working",
+            "recordKey": "tier-price",
+            "observedAt": "2026-11-28T16:18:44.981Z"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "付款与账户",
+      "body": "付款、取消与退款的常见问题如下；版本内容与额度以上面两张卡片为准。"
+    }
+  ],
+  "faq": [
+    {
+      "question": "支持哪些付款方式？",
+      "answer": "通过 Stripe 收款，支持主流信用卡。支付页面在 Stripe 的安全环境中完成，本站不保存你的银行卡信息。"
+    },
+    {
+      "question": "如何取消自动续费？",
+      "answer": "随时可以取消。取消后本计费周期内的专业版权益继续有效，到期后不再扣费，账号回到免费版。"
+    },
+    {
+      "question": "取消后还能看估值表吗？",
+      "answer": "能。专业版到期后账号自动回到免费版，常用宽基指数的估值百分位仍然可以查看。"
+    },
+    {
+      "question": "可以退款吗？",
+      "answer": "付款前请确认所选版本与计费周期；个别退款请求通过[联系页](/contact/)说明情况后评估处理。"
+    },
+    {
+      "question": "年付版和月付版有什么不同？",
+      "answer": "内容与额度完全相同，只有结算周期不同：年付一次结算 $27.80，折合每月更便宜。适合确定会长期使用的人。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "宽基指数基金数据网站 专业版",
+    "description": "宽基指数估值百分位查看工具的专业版：10 只指数、全部历史百分位窗口、收藏与估值提醒。",
+    "brand": {
+      "@type": "Brand",
+      "name": "宽基指数基金数据网站"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "专业版",
+        "price": "2.80",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "专业版（年付）",
+        "price": "27.80",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }
+    ]
+  }
+}
