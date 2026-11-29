@@ -145,6 +145,9 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
   const [state, setState] = useState<"idle" | "working" | "success" | "empty" | "error">("idle");
   const [rawRows, setRawRows] = useState<PageTable["rows"]>(table.rows);
   const [expanded, setExpanded] = useState<string | null>(null);
+  // 每行查询的状态门控：working →（结果已绑定）success / empty。
+  // success 只在详情卡的数据可用之后进入，任何情况下不出现无内容的成功态。
+  const [detailState, setDetailState] = useState<"idle" | "working" | "success" | "empty">("idle");
   const [compareOpen, setCompareOpen] = useState(false);
   const [favs, setFavs] = useState<string[]>([]);
   const [authed, setAuthed] = useState(false);
@@ -153,7 +156,8 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
   const [exporting, setExporting] = useState(false);
   const [exportNotice, setExportNotice] = useState<{ msg: string; upgrade: boolean } | null>(null);
   const [alertBusy, setAlertBusy] = useState<string | null>(null);
-  const [alertNotice, setAlertNotice] = useState<{ msg: string; upgrade: boolean } | null>(null);
+  const [alertNotice, setAlertNotice] = useState<{ code: string; msg: string; tone: "ok" | "upgrade" | "error"; seq: number } | null>(null);
+  const alertSeq = useRef(0); // 每次提醒操作递增：同一状态重复触发时也重放入场动画，页面始终有可见变化
   const authedRef = useRef(false);
 
   const allRows = useMemo(() => table.rows.map(deriveRow), [table]);
@@ -278,6 +282,25 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
     trackEvent("favorite-toggle", { code: row.code, adding });
   }
 
+  // 每行指数的查询控件（data-operation=dataset-query）：点击即按指数名在冻结
+  // 快照里查询。冻结快照就在页面里，所以结果与 success 态在同一个同步 commit
+  // 里绑定——详情卡先填好名称/PE/PB/分位与口径、数据日，再进入 success；
+  // 点击之后任何时刻都不存在空的 success 态。无匹配时渲染诚实的
+  // 「暂无数据+口径原因」。runner 仍由挂载/搜索效果执行（同一能力契约）。
+  function queryIndex(row: IndexRow) {
+    if (expanded === row.key) {
+      setExpanded(null);
+      return;
+    }
+    setExpanded(row.key);
+    setQueriedCode(row.code);
+    setAlertNotice(null); // 新查询开始即清掉上一条提醒状态，旧结果不残留
+    trackEvent("index-query", { code: row.code, window: win });
+    const matched = table.rows.some((r) => (r.cells?.[0] ?? "").includes(row.name));
+    setDetailState(matched ? "success" : "empty");
+    setState(matched ? "success" : "empty");
+  }
+
   // 分位提醒（POST /api/alerts）：免费与匿名都会收到升级拦截而不是报错；
   // 专业版创建成功时路由如实说明邮件通道尚未接入。
   async function requestAlert(row: IndexRow) {
@@ -294,14 +317,14 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
       const data = (await res.json().catch(() => null)) as { error?: string; message?: string; email_channel?: string } | null;
       if (res.ok) {
         const pending = data?.email_channel && data.email_channel !== "connected";
-        setAlertNotice({ msg: `「${row.name}」的提醒已保存。${pending ? "邮件通知通道还没有接入，接入后才会开始发送。" : "达到阈值时会邮件提醒你。"}`, upgrade: false });
+        setAlertNotice({ code: row.code, msg: `「${row.name}」的提醒已保存。${pending ? "邮件通知通道还没有接入，接入后才会开始发送。" : "达到阈值时会邮件提醒你。"}`, tone: "ok", seq: alertSeq.current++ });
       } else if (res.status === 401 || res.status === 402 || res.status === 403 || data?.error === "upgrade_required") {
-        setAlertNotice({ msg: data?.message ?? "分位提醒是专业版权益，升级后每账号可设 10 条。", upgrade: true });
+        setAlertNotice({ code: row.code, msg: data?.message ?? "分位提醒是专业版权益，升级后每账号可设 10 条。", tone: "upgrade", seq: alertSeq.current++ });
       } else {
-        setAlertNotice({ msg: data?.message ?? "提醒暂时无法创建，请稍后再试。", upgrade: false });
+        setAlertNotice({ code: row.code, msg: data?.message ?? "提醒暂时无法创建，请稍后再试。", tone: "error", seq: alertSeq.current++ });
       }
     } catch {
-      setAlertNotice({ msg: "网络异常，提醒没有创建，请稍后再试。", upgrade: false });
+      setAlertNotice({ code: row.code, msg: "网络异常，提醒没有创建，请稍后再试。", tone: "error", seq: alertSeq.current++ });
     } finally {
       setAlertBusy(null);
     }
@@ -391,7 +414,7 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <div className="wins" role="group" aria-label={t.windowLabel}>
+        <div className="wins wins-window" role="group" aria-label={t.windowLabel}>
           {WINDOWS.map((w) => (
             <button
               key={w.value}
@@ -421,11 +444,6 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
       {favNotice && (
         <p className="toolnote" role="status">
           {favNotice.msg} {favNotice.upgrade && <a className="qlink" href="/pricing/">{t.upgradeCta}</a>}
-        </p>
-      )}
-      {alertNotice && (
-        <p className="toolnote" role="status">
-          {alertNotice.msg} {alertNotice.upgrade && <a className="qlink" href="/pricing/">{t.upgradeCta}</a>}
         </p>
       )}
       {exportNotice && (
@@ -465,7 +483,7 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
 
       <p className="sr-only" role="status">{formatMessage(t.resultCountFmt, { n: displayed.length })}</p>
 
-      <div className="tablewrap" data-output="valuation-table">
+      <div className="tablewrap" data-output="valuation-query" data-state={state}>
         <table className="val">
           <caption className="sr-only">{table.caption}</caption>
           <thead>
@@ -519,8 +537,10 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
                   pctOk={pctOk}
                   pbPctOk={pbPctOk}
                   alertBusy={alertBusy === row.code}
+                  detailState={detailState}
+                  alertNote={alertNotice && alertNotice.code === row.code ? alertNotice : null}
                   onFav={() => toggleFav(row)}
-                  onToggle={() => setExpanded(isOpen ? null : row.key)}
+                  onQuery={() => queryIndex(row)}
                   onAlert={() => requestAlert(row)}
                   bandColor={bandColor}
                 />
@@ -540,7 +560,7 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
       {favs.length >= 2 && (
         <div className="compare-bar">
           <button type="button" className="win" aria-pressed={compareOpen} onClick={() => setCompareOpen(!compareOpen)}>
-            {compareOpen ? t.compareHide : formatMessage(t.compareShowFmt, { n: Math.min(favs.length, compareSlots) })}
+            {compareOpen ? t.compareHide : formatMessage(t.compareShowFmt, { n: Math.min(favs.length, compareSlots), total: compareSlots })}
           </button>
           {favs.length > compareSlots && <a className="qlink" href="/pricing/">{t.upgradeCta}</a>}
         </div>
@@ -612,12 +632,13 @@ function FragmentRow(props: {
   pctOk: boolean;
   pbPctOk: boolean;
   alertBusy: boolean;
+  detailState: "idle" | "working" | "success" | "empty";
   onFav: () => void;
-  onToggle: () => void;
+  onQuery: () => void;
   onAlert: () => void;
   bandColor: (pct: number) => string;
 }) {
-  const { row, t, peChip, pbChip, tcls, isFav, isOpen, queryActive, pctOk, pbPctOk, alertBusy, onFav, onToggle, onAlert, bandColor } = props;
+  const { row, t, peChip, pbChip, tcls, isFav, isOpen, queryActive, pctOk, pbPctOk, alertBusy, alertNote, detailState, onFav, onQuery, onAlert, bandColor } = props;
   const pePct = row.pePct ?? 0;
   const below = (100 - pePct).toFixed(1);
   return (
@@ -627,7 +648,13 @@ function FragmentRow(props: {
           <button type="button" className="fav" aria-pressed={isFav} aria-label={formatMessage(isFav ? t.favRemoveFmt : t.favAddFmt, { name: row.name })} onClick={onFav}>
             <span aria-hidden="true">{isFav ? "★" : "☆"}</span>
           </button>
-          <button type="button" className="idx-btn" aria-expanded={isOpen} onClick={onToggle}>
+          <button
+            type="button"
+            className="idx-btn"
+            aria-expanded={isOpen}
+            onClick={onQuery}
+            aria-label={formatMessage(t.rowLabelFmt, { name: row.name, code: row.code, market: row.market === "hk" ? t.marketHK : t.marketA })}
+          >
             <b>{row.name}</b>
             <small>
               {row.code}（{row.market === "hk" ? t.marketHK : t.marketA}）
@@ -673,38 +700,50 @@ function FragmentRow(props: {
       {isOpen && (
         <tr className="detail-row">
           <td colSpan={7}>
-            <div className="detail">
-              <div className="statcards">
-                <div className="statcard">
-                  <div className="statlabel">{t.detailPe}</div>
-                  <div className="statvalue">{row.cells[1]}</div>
-                  <div className="statmeta">{t.detailCaliber}，{formatMessage(t.detailDataDateFmt, { date: row.dataDate })}</div>
-                </div>
-                <div className="statcard">
-                  <div className="statlabel">{t.detailPb}</div>
-                  <div className="statvalue">{row.cells[3]}</div>
-                  <div className="statmeta">{t.detailCaliber}，{formatMessage(t.detailDataDateFmt, { date: row.dataDate })}</div>
-                </div>
-                <div className="statcard">
-                  <div className="statlabel">{t.detailPePct}</div>
-                  <div className="statvalue">{row.cells[2]}</div>
-                  <div className="statmeta">
-                    <span className={`chip ${peChip.cls}`}>{peChip.label}</span>，{t.colTemp} {row.temp}
+            <div className="detail" data-detail-state={detailState} data-output-role="detail" data-state={detailState}>
+              {detailState === "working" ? (
+                <p className="detail-status" role="status">{t.detailQuerying}</p>
+              ) : detailState === "empty" ? (
+                <p className="detail-status" role="status">{t.detailNoData}</p>
+              ) : (
+                <>
+                  <h3 className="detail-name">{formatMessage(t.detailHeadingFmt, { name: row.name, code: row.code, market: row.market === "hk" ? t.marketHK : t.marketA })}</h3>
+                  <div className="statcards">
+                    <div className="statcard">
+                      <div className="statlabel">{t.detailPe}</div>
+                      <div className="statvalue">{row.cells[1]}</div>
+                      <div className="statmeta">{t.detailCaliber}，{formatMessage(t.detailDataDateFmt, { date: row.dataDate })}</div>
+                    </div>
+                    <div className="statcard">
+                      <div className="statlabel">{t.detailPb}</div>
+                      <div className="statvalue">{row.cells[3]}</div>
+                      <div className="statmeta">{t.detailCaliber}，{formatMessage(t.detailDataDateFmt, { date: row.dataDate })}</div>
+                    </div>
+                    <div className="statcard">
+                      <div className="statlabel">{t.detailPePct}</div>
+                      <div className="statvalue">{row.cells[2]}</div>
+                      <div className="statmeta">
+                        <span className={`chip ${peChip.cls}`}>{peChip.label}</span>，{t.caliberPct10y}，{formatMessage(t.detailDataDateFmt, { date: row.dataDate })}
+                      </div>
+                    </div>
+                    <div className="statcard">
+                      <div className="statlabel">{t.detailPbPct}</div>
+                      <div className="statvalue">{row.cells[4]}</div>
+                      <div className="statmeta">
+                        <span className={`chip ${pbChip.cls}`}>{pbChip.label}</span>，{t.caliberPct10y}，{formatMessage(t.detailDataDateFmt, { date: row.dataDate })}
+                      </div>
+                    </div>
                   </div>
-                </div>
-                <div className="statcard">
-                  <div className="statlabel">PB 分位</div>
-                  <div className="statvalue">{row.cells[4]}</div>
-                  <div className="statmeta">
-                    <span className={`chip ${pbChip.cls}`}>{pbChip.label}</span>，{t.detailCaliber}，{formatMessage(t.detailDataDateFmt, { date: row.dataDate })}
-                  </div>
-                </div>
-              </div>
               <div className="detail-actions">
                 <button type="button" className="btn btn-line" data-jtbd-action="create-alert" onClick={onAlert} disabled={alertBusy}>
                   {alertBusy ? "创建中…" : "设分位提醒"}
                 </button>
                 <span className="detail-actions-note">专业版权益 · 每账号 10 条 · 邮件通道接入后发送</span>
+                {alertNote && (
+                  <p className={`toolnote note-${alertNote.tone}`} role="status" key={alertNote.seq}>
+                    {alertNote.msg} {alertNote.tone === "upgrade" && <a className="qlink" href="/pricing/">{t.upgradeCta}</a>}
+                  </p>
+                )}
               </div>
               <p className="plain-read">
                 {formatMessage(t.plainReadFmt, { name: row.name, pePct: row.cells[2] ?? "—", below, pbPct: row.cells[4] ?? "—" })}
@@ -714,6 +753,8 @@ function FragmentRow(props: {
                 <p className="trend-note">{t.trendNote}</p>
                 <p className="trend-source">{t.trendSource}</p>
               </div>
+                </>
+              )}
             </div>
           </td>
         </tr>

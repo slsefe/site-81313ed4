@@ -16,7 +16,7 @@ export const recipeStyles: string = `
   --radius-card:8px;--radius-control:6px;--radius-chip:2px;
   --sp2:8px;--sp3:16px;--sp4:24px;--sp5:40px;--sp6:64px;
   --space-section:64px;
-  --font-heading:'ZCOOL XiaoWei','Noto Serif SC',serif;--font-body:'Noto Sans SC',system-ui,sans-serif;
+  --font-heading:'ZCOOL XiaoWei','Noto Serif SC','Songti SC','STSong','SimSun',serif;--font-body:'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
 }
 html[data-theme="dark"]{
   --background:#121b19;--surface:#1a2624;--text:#e6edea;--accent:#2ea085;--accent-deep:#23826c;--accent-lift:#45b79c;
@@ -97,7 +97,7 @@ main p a,main dd a,.proseblock a,dd a,.section-lede a,.page-lede a,.doc-hero a,.
 .datemark .d{font-size:18px}
 .lede{max-width:36em;color:var(--muted);margin-top:4px}
 /* status strip (sits below the tool card) */
-.strip{display:flex;flex-wrap:wrap;gap:6px var(--sp4);align-items:center;margin-top:var(--sp3);padding:10px var(--sp3);background:var(--background);border-radius:var(--radius-card);font-size:13.5px;color:var(--muted)}
+.strip{display:flex;flex-wrap:wrap;gap:6px var(--sp4);align-items:center;margin-top:var(--sp3);padding:10px 0;background:var(--background);border-radius:var(--radius-card);font-size:13.5px;color:var(--muted)}
 .strip b{color:var(--text);font-weight:500}
 /* tool card */
 .tool{margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:12px}
@@ -109,12 +109,21 @@ main p a,main dd a,.proseblock a,dd a,.section-lede a,.page-lede a,.doc-hero a,.
 .win{height:40px;padding:0 12px;font:inherit;font-size:13.5px;color:var(--text);background:var(--background);border:1px solid var(--line-strong);border-radius:var(--radius-control);cursor:pointer;transition:border-color .15s ease,background .15s ease,color .15s ease}
 .win:hover{border-color:var(--accent)}
 .win:active{background:var(--btn-bg-active);border-color:var(--btn-bg-active);color:#fff}
-.win[aria-pressed="true"]{background:var(--btn-bg);border-color:var(--btn-bg);color:#fff}
-.win[aria-pressed="true"]:hover{background:var(--btn-bg-hover);border-color:var(--btn-bg-hover)}
+.win[aria-pressed="true"]{background:var(--pill-bg);border-color:var(--accent);color:var(--pill-ink)}
+.win[aria-pressed="true"]:hover{background:var(--pill-bg);border-color:var(--accent-deep)}
+/* 时间窗是本工具当前查询状态本身：按下态用深绿实底（也是全工具唯一实心强调按钮） */
+.wins-window .win[aria-pressed="true"]{background:var(--btn-bg);border-color:var(--btn-bg);color:#fff}
+.wins-window .win[aria-pressed="true"]:hover{background:var(--btn-bg-hover);border-color:var(--btn-bg-hover)}
 .toolnote{font-size:13px;color:var(--muted);margin-top:var(--sp2)}
+/* 操作结果按结果着色：成功/待升级/失败一眼可分；key 变化时重放入场动画，重复操作也有可见变化 */
+.note-ok,.note-upgrade,.note-error{font-size:13px;margin-top:var(--sp2);padding:6px 10px;border-radius:var(--radius-control);animation:noteIn .25s ease}
+.note-ok{color:var(--tint-norm-ink);background:var(--tint-norm)}
+.note-upgrade{color:var(--tint-cool-ink);background:var(--tint-cool)}
+.note-error{color:var(--tint-warm-ink);background:var(--tint-warm)}
+@keyframes noteIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 /* summary cards: one quiet line above the table */
 .sumstats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
-.sumstat{display:flex;align-items:baseline;gap:8px;background:var(--background);border-radius:var(--radius-control);padding:4px 12px}
+.sumstat{display:flex;align-items:baseline;gap:8px;padding:4px 0}
 .sumnum{font-size:20px;font-weight:700;line-height:1.3}
 .sumstat.is-low .sumnum{color:var(--secondary)}
 .sumstat.is-high .sumnum{color:var(--warm)}
@@ -139,11 +148,11 @@ table.val tbody tr.data-row:hover td{background:var(--row-hover)}
 .fav:hover{border-color:var(--line-strong);background:var(--background)}
 .fav:active{background:var(--background)}
 .fav[aria-pressed="true"]{color:var(--accent)}
-.idx-btn{display:inline-flex;flex-direction:row;align-items:center;gap:8px;min-height:40px;background:none;border:1px solid transparent;border-radius:var(--radius-control);padding:2px 8px;font:inherit;text-align:left;cursor:pointer}
-.idx-btn b{font-weight:500;font-size:15px;line-height:1.4;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.idx-btn{display:inline-flex;flex-direction:row;align-items:center;gap:8px;min-height:40px;background:var(--background);border:1px solid var(--line-strong);border-radius:var(--radius-control);padding:2px 8px;font:inherit;text-align:left;cursor:pointer}
+.idx-btn b{font-weight:500;font-size:15px;line-height:1.4}
 .idx-btn small{color:var(--muted);font-size:13px;line-height:1.5;white-space:nowrap}
-.idx-btn:hover{background:var(--row-hover);border-color:var(--line-strong)}
-.idx-btn:hover b{color:var(--accent);text-decoration-color:currentColor}
+.idx-btn:hover{background:var(--row-hover);border-color:var(--accent)}
+.idx-btn:hover b{color:var(--accent)}
 .bandwrap{min-width:110px}
 .band{position:relative;display:block;height:8px;background:var(--band-bg);border-radius:var(--radius-chip);overflow:hidden}
 .band i{position:absolute;inset:0 auto 0 0;border-radius:var(--radius-chip);animation:grow .7s cubic-bezier(.3,0,.2,1)}
@@ -171,6 +180,8 @@ figure.tone img{filter:sepia(.12) saturate(.88)}
 /* detail expansion */
 tr.detail-row>td{padding:0;border-bottom:1px solid var(--line)}
 .detail{margin:0 0 var(--sp3);padding:var(--sp3);background:var(--background);border-radius:var(--radius-control);animation:fadein .3s ease}
+.detail-name{font-family:var(--font-heading);font-size:17px;font-weight:500;margin:0 0 10px;letter-spacing:.01em}
+.detail-status{margin:0;color:var(--muted);font-size:14px}
 .statcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .statcard{background:var(--surface);border-radius:var(--radius-control);padding:12px 14px}
 .statlabel{font-size:13px;color:var(--muted)}
@@ -239,7 +250,7 @@ table.compare-tbl td:first-child{color:var(--muted);white-space:nowrap}
 /* contact */
 .contact-hero{padding-top:var(--sp5)}
 .contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--sp5);margin-top:var(--sp4)}
-.form-card{background:var(--surface);border-radius:var(--radius-card);padding:var(--sp5)}
+.form-card{padding:0}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:var(--sp3)}
 .field>label{font-size:14px;font-weight:500}
 .field input,.field textarea{width:100%;height:44px;padding:0 14px;font:inherit;color:var(--text);background:var(--background);border:1px solid var(--line-strong);border-radius:var(--radius-control)}

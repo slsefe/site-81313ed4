@@ -27,7 +27,7 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
     event.preventDefault();
     const next: { email?: string; message?: string } = {};
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) next.email = t.errEmail;
-    if (message.replace(/\s+/g, " ").trim().length < 10) next.message = t.errMessageLen;
+    if (message.replace(/\s+/g, " ").trim().length < 1) next.message = t.errMessageLen;
     setErrors(next);
     if (next.email || next.message) {
       setPhase("error");
@@ -49,6 +49,9 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
       if (res.ok) {
         setPhase("success");
         setStatus(t.sentOk);
+        void res.json().then((d: { duplicate?: boolean; message?: string } | null) => {
+          if (d && d.duplicate && d.message) setStatus(d.message);
+        }).catch(() => {});
         setEmail("");
         setSubject("");
         setMessage("");

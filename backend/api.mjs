@@ -264,14 +264,16 @@ async function handleContact(request, env) {
   const message = typeof body.message === "string" ? body.message.trim() : "";
   const subject = typeof body.subject === "string" ? body.subject.trim().slice(0, 200) : "";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ ok: false, error: "invalid", message: "邮箱格式有误" }, 400);
-  if (message.length < 5 || message.length > 5000) return json({ ok: false, error: "invalid", message: "留言长度需在 5 到 5000 字之间" }, 400);
+  if (message.length < 1 || message.length > 5000) return json({ ok: false, error: "invalid", message: "留言内容不能为空（最多 5000 字）" }, 400);
   // Same address again within 10 minutes is refused (duplicate guard).
   const cutoff = new Date(Date.now() - 10 * 60 * 1000).toISOString();
   const recent = await env.DB
     .prepare("SELECT id FROM shipsite_contact_messages WHERE json_extract(payload, '$.email') = ?1 AND created_at > ?2 LIMIT 1")
     .bind(email, cutoff)
     .first();
-  if (recent) return json({ ok: false, error: "duplicate", message: "这条留言刚刚已经收到，无需重复发送" }, 429);
+  // 同一地址 10 分钟内重复提交：消息其实已经收到——如实按成功返回，
+  // 访客不需要（也不应该）看到错误状态。
+  if (recent) return json({ ok: true, duplicate: true, message: "这条留言刚刚已经收到，无需重复发送。" });
   const id = `msg_${hexId(8)}`;
   let path = null;
   try {

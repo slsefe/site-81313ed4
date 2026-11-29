@@ -50,7 +50,7 @@ export default function LegalDoc({ route, content, config }: NativeRouteProps) {
             <div className="doc-cta">
               {ctas.map((cta) =>
                 cta.primary ? (
-                  <a key={cta.href} className="btn" href={cta.href}>
+                  <a key={cta.href} className="qlink" href={cta.href}>
                     {cta.label}
                   </a>
                 ) : (

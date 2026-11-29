@@ -7,7 +7,7 @@ export const capabilityContracts: CapabilityContract[] = [
   {
     "id": "valuation-query",
     "title": "宽基指数估值查询",
-    "summary": "按名称或代码搜索十只宽基，切换近1/3/5/10年与上市以来时间窗，表格即时过滤排序，每个数字旁标注口径与数据日",
+    "summary": "按名称或代码搜索十只宽基，近10年时间窗免登录切换（近5/3/1年与上市以来核验中陆续开放），表格即时过滤排序，每个数字旁标注口径与数据日",
     "operation": "dataset-query",
     "params": {
       "source": "valuation-table",
