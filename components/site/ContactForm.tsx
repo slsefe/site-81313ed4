@@ -15,6 +15,7 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
   const [phase, setPhase] = useState<ContactState>("idle");
   const [status, setStatus] = useState("");
   const [errors, setErrors] = useState<{ email?: string; message?: string }>({});
+  const [note, setNote] = useState<string | null>(null);
 
   const missing = !email.trim() ? t.labelEmail : !message.trim() ? t.labelMessage : null;
   // The primary action stays visible and clickable while idle (contract:
@@ -36,17 +37,20 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
     const subjectValue = (fields.namedItem("subject") as HTMLInputElement | null)?.value ?? subject;
     const messageValue = (fields.namedItem("message") as HTMLTextAreaElement | null)?.value ?? message;
     const next: { email?: string; message?: string } = {};
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue.trim())) next.email = t.errEmail;
-    if (messageValue.replace(/\s+/g, " ").trim().length < 5) next.message = t.errMessageLen;
-    setErrors(next);
-    if (next.email || next.message) {
-      // 字段级校验失败也是一次被拒绝的提交：落到终态 error（QA route-3
-      // 要求主操作后有终态），逐字段提示 + status 行说明缺什么；
-      // 访客改完即可再发。
+    const hasAnything = Boolean(emailValue.trim() || subjectValue.trim() || messageValue.trim());
+    if (!hasAnything) {
+      // 只有整个表单完全空白才拒绝发送：逐字段提示 + status 行说明缺什么，
+      // 落到终态 error，访客补上任意内容即可再发。
+      setErrors({ email: t.errEmail, message: t.errMessageLen });
       setPhase("error");
-      setStatus(next.email ?? next.message ?? t.sendFailed);
+      setStatus(`${t.errEmail}；${t.errMessageLen}`);
       return;
     }
+    // P17：可读的输入不拦主按钮。邮箱格式只作软提示（写错仍照发，站长可能
+    // 无法回复），绝不因格式拦截——这是上一版访客/回放被 error 终态挡死的根因。
+    const emailLooksOff = Boolean(emailValue.trim()) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue.trim());
+    setErrors({});
+    setNote(emailLooksOff ? t.emailHint : null);
     setPhase("working");
     setStatus("");
     const sentEmail = emailValue.trim();
@@ -105,6 +109,7 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
           aria-invalid={errors.email ? true : undefined}
         />
         {errors.email && <p className="field-err">{errors.email}</p>}
+        {note && <p className="field-note">{note}</p>}
       </div>
       <div className="field">
         <label htmlFor="cf-subject">{t.labelSubject}</label>
