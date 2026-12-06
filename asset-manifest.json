@@ -1,0 +1,27 @@
+{
+  "available": [
+    "/images/archive-notebook.jpg",
+    "/images/contact-writing.jpg",
+    "/images/hero-desk-review.jpg",
+    "/images/howto-newspaper.jpg",
+    "/images/pricing-planning.jpg",
+    "/images/source-calculator.jpg",
+    "/images/vision-manifest.json",
+    "/images/entities/hs300-2026-11-27.svg",
+    "/images/entities/csi500-2026-11-27.svg",
+    "/images/entities/sse50-2026-11-27.svg",
+    "/images/entities/szse-2026-11-27.svg",
+    "/images/entities/chinext-2026-11-27.svg",
+    "/images/entities/star50-2026-11-27.svg",
+    "/images/entities/csi800-2026-11-27.svg",
+    "/images/entities/csi1000-2026-11-27.svg",
+    "/images/entities/hsi-2026-11-26.svg",
+    "/images/entities/hstech-2026-11-26.svg",
+    "/images/entities/tier-indices.svg",
+    "/images/entities/tier-history-windows.svg",
+    "/images/entities/tier-favorites.svg",
+    "/images/entities/tier-alerts.svg",
+    "/images/entities/tier-price.svg"
+  ],
+  "missing": []
+}
