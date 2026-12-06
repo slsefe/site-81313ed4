@@ -141,6 +141,7 @@ const primary = {
   saveNote: "约省 17%",
   planBadge: "推荐",
   checkoutPending: "支付通道接入后即可开通",
+  checkoutPendingYearly: "支付通道接入后按年结算开通",
   checkoutPendingCta: "支付通道正在接入，如有疑问请通过联系页咨询",
   payAlipayNote: "支持支付宝（通道办理中，暂不收取任何费用）",
   refundLinkText: "退款与取消说明",
