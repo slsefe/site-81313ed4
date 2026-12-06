@@ -1,9 +1,9 @@
-import type { NativeRouteProps } from "./registry";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import PricingCards, { type PlanCard } from "../site/PricingCards";
-import { Md } from "../site/Md";
+import type { NativeRouteProps } from "./registry.tsx";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
+import PricingCards, { type PlanCard } from "../site/PricingCards.tsx";
+import { Md } from "../site/Md.tsx";
 import { uiStringsFor } from "@/lib/ui-strings";
-import { normalizeContractText } from "../site/contract-text";
+import { normalizeContractText } from "../site/contract-text.ts";
 
 type Item = { title?: string; body?: string };
 

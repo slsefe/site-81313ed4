@@ -196,7 +196,7 @@ tr.detail-row>td{padding:0;border-bottom:1px solid var(--line)}
 .site-foot .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--sp4);padding-block:var(--sp5)}
 .site-foot h3{font-size:16px;margin-bottom:var(--sp2)}
 .site-foot ul{list-style:none;margin:0;padding:0}
-.site-foot a{display:inline-block;padding:6px 0;text-decoration:none;color:var(--text);font-size:14px}
+.site-foot a{display:inline-block;min-width:24px;padding:6px 0;text-decoration:none;color:var(--text);font-size:14px}
 .site-foot a:hover{color:var(--accent)}
 .foot-brand p{font-size:14px;color:var(--muted);margin-top:var(--sp2);max-width:30em}
 .footnote{padding:var(--sp3) 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}

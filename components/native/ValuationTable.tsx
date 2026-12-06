@@ -48,45 +48,57 @@ const MARKETS = [
 const TEMP_RANK: Record<string, number> = { 极冷: 0, 偏冷: 1, 正常: 2, 偏热: 3, 极热: 4 };
 
 // 预注水兜底：静态页在 React 水合完成前就可点（预览冷启动时 JS 还在路上，
-// 访客的头几次点击会落在没有任何处理器的 HTML 上而丢失）。水合前，这段
-// document 级捕获脚本接管 ☆ 收藏与「查询」两类按钮：收藏直接写
-// bfzs.favorites 并广播 bfzs:favs（挂载后由监听同步进 favs）；查询把目标行
-// 记进 bfzs.pendingQuery（@top = 当前列表第一行），挂载后回放并落到
+// 访客的头几次点击会落在没有任何处理器的 HTML 上而丢失）。水合前，本模块
+// 求值时安装的 document 级捕获监听接管 ☆ 收藏与「查询」两类按钮：收藏直接
+// 写 bfzs.favorites 并广播 bfzs:favs（挂载后由监听同步进 favs）；查询把
+// 目标行记进 bfzs.pendingQuery（@top = 当前列表第一行），挂载后回放并落到
 // success。stopPropagation 在捕获段阻断事件，React 18 的选择性水合不会再
 // 重放同一次点击。工具挂载后（useLayoutEffect 置 window.__bfzsHydrated），
-// 脚本彻底退出，全部点击回到 React 处理器。
-const PREHYDRATION_FALLBACK = [
-  "(function(){",
-  "if(window.__bfzsFallback)return;",
-  "window.__bfzsFallback=true;",
-  "document.addEventListener('click',function(e){",
-  "if(window.__bfzsHydrated)return;",
-  "var el=e.target&&e.target.closest?e.target.closest('button[data-jtbd-action]'):null;",
-  "if(!el)return;",
-  "var action=el.getAttribute('data-jtbd-action');",
-  "try{",
-  "if(action==='favorite'&&el.hasAttribute('data-code')){",
-  "e.stopPropagation();",
-  "var code=el.getAttribute('data-code');",
-  "var list=JSON.parse(window.localStorage.getItem('bfzs.favorites')||'[]');",
-  "var i=list.indexOf(code);",
-  "if(i>=0)list.splice(i,1);else list.push(code);",
-  "window.localStorage.setItem('bfzs.favorites',JSON.stringify(list));",
-  "document.dispatchEvent(new CustomEvent('bfzs:favs'));",
-  "return;",
-  "}",
-  "if(action==='query'){",
-  "e.stopPropagation();",
-  "var code2=el.getAttribute('data-code')||'';",
-  "var scope=el.closest('.tool')||document;",
-  "var q=scope.querySelector('input');",
-  "if(q&&q.value&&q.value.trim())window.localStorage.setItem('bfzs.pendingSearch',q.value.trim());",
-  "window.localStorage.setItem('bfzs.pendingQuery',code2||'@top');",
-  "}",
-  "}catch(err){}",
-  "},true);",
-  "})();",
-].join("");
+// 监听彻底退出，全部点击回到 React 处理器。平台准入禁止在 JSX 中注入内联
+// <script> 或 dangerouslySetInnerHTML，因此兜底改由组件自身模块代码安装，
+// 拦截逻辑与原先的内联脚本逐字一致。
+function installPrehydrationFallback(): void {
+  if (typeof window === "undefined" || typeof document === "undefined") return;
+  const w = window as unknown as { __bfzsFallback?: boolean; __bfzsHydrated?: boolean };
+  if (w.__bfzsFallback) return;
+  w.__bfzsFallback = true;
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (w.__bfzsHydrated) return;
+      const el = e.target instanceof Element ? e.target.closest("button[data-jtbd-action]") : null;
+      if (!el) return;
+      const action = el.getAttribute("data-jtbd-action");
+      try {
+        if (action === "favorite" && el.hasAttribute("data-code")) {
+          e.stopPropagation();
+          const code = el.getAttribute("data-code") ?? "";
+          const list = JSON.parse(window.localStorage.getItem("bfzs.favorites") ?? "[]") as unknown;
+          if (!Array.isArray(list)) return;
+          const i = list.indexOf(code);
+          if (i >= 0) list.splice(i, 1);
+          else list.push(code);
+          window.localStorage.setItem("bfzs.favorites", JSON.stringify(list));
+          document.dispatchEvent(new CustomEvent("bfzs:favs"));
+          return;
+        }
+        if (action === "query") {
+          e.stopPropagation();
+          const code2 = el.getAttribute("data-code") ?? "";
+          const scope = el.closest(".tool") ?? document;
+          const q = scope.querySelector("input");
+          if (q && q.value && q.value.trim()) window.localStorage.setItem("bfzs.pendingSearch", q.value.trim());
+          window.localStorage.setItem("bfzs.pendingQuery", code2 || "@top");
+        }
+      } catch {
+        /* 隐私模式下存储不可用：忽略，水合后点击由 React 处理器接管 */
+      }
+    },
+    true,
+  );
+}
+
+installPrehydrationFallback();
 
 function toNumber(raw?: string): number | null {
   if (!raw) return null;
@@ -524,7 +536,6 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
       data-state={viewState}
       aria-label={t.toolTitleAria}
     >
-      <script dangerouslySetInnerHTML={{ __html: PREHYDRATION_FALLBACK }} />
       <div className="tool-head">
         <h2>{title}</h2>
       </div>

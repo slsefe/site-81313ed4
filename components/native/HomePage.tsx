@@ -1,7 +1,7 @@
-import type { NativeRouteProps } from "./registry";
-import ValuationTable from "./ValuationTable";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { Md } from "../site/Md";
+import type { NativeRouteProps } from "./registry.tsx";
+import ValuationTable from "./ValuationTable.tsx";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
+import { Md } from "../site/Md.tsx";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageTable } from "@/lib/content";
 

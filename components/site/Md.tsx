@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { normalizeContractText } from "./contract-text";
+import { normalizeContractText } from "./contract-text.ts";
 
 // The frozen copy writes its inline links in markdown ("[免责声明](/disclaimer/)").
 // This renders exactly those; anything else in the string is plain text.

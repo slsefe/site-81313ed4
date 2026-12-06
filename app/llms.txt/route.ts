@@ -1,6 +1,6 @@
 import { absoluteSiteUrl, siteConfig } from "../../lib/site-config";
 import { loadPageContent } from "../../lib/content-loader";
-import { normalizeContractText } from "../../components/site/contract-text";
+import { normalizeContractText } from "../../components/site/contract-text.ts";
 
 export const dynamic = "force-static";
 
