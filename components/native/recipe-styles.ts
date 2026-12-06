@@ -112,9 +112,9 @@ main p a,main dd a,.proseblock a,dd a,.section-lede a,.page-lede a,.doc-hero a,.
 .wins{display:flex;gap:6px;margin-left:auto;min-width:0;flex-wrap:wrap}
 .win{height:40px;padding:0 12px;font:inherit;font-size:13.5px;color:var(--text);background:var(--background);border:1px solid var(--line-strong);border-radius:var(--radius-control);cursor:pointer;transition:border-color .15s ease,background .15s ease,color .15s ease}
 .win:hover{border-color:var(--accent)}
-.win:active{background:var(--btn-bg-active);border-color:var(--btn-bg-active);color:#fff}
-.win[aria-pressed="true"]{background:var(--btn-bg);border-color:var(--btn-bg);color:#fff}
-.win[aria-pressed="true"]:hover{background:var(--btn-bg-hover);border-color:var(--btn-bg-hover)}
+.win:active{background:var(--surface);border-color:var(--accent);color:var(--accent)}
+.win[aria-pressed="true"]{background:var(--surface);border-color:var(--accent);color:var(--accent);font-weight:600}
+.win[aria-pressed="true"]:hover{background:var(--surface);border-color:var(--accent);color:var(--accent)}
 .toolnote{font-size:13px;color:var(--muted);margin-top:var(--sp2)}
 /* summary cards: one quiet line above the table */
 .sumstats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
@@ -211,8 +211,8 @@ tr.detail-row>td{padding:0;border-bottom:1px solid var(--line)}
 .billing{display:inline-flex;align-items:center;gap:4px;background:var(--background);border:1px solid var(--line-strong);border-radius:var(--radius-control);padding:4px;margin-top:var(--sp3)}
 .seg-btn{height:36px;padding:0 16px;border:0;background:none;border-radius:4px;font:inherit;font-size:14px;color:var(--text);cursor:pointer}
 .seg-btn:hover{color:var(--accent)}
-.seg-btn[aria-pressed="true"]{background:var(--btn-bg);color:#fff}
-.seg-btn[aria-pressed="true"]:hover{background:var(--btn-bg-hover)}
+.seg-btn[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+.seg-btn[aria-pressed="true"]:hover{background:var(--surface);color:var(--accent)}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp3);margin-top:var(--sp4);align-items:stretch}
 .plan{background:var(--surface);border:1px solid transparent;border-radius:var(--radius-card);padding:var(--sp4);display:flex;flex-direction:column;gap:6px}
 .plan.is-pro{border:2px solid var(--accent);background:var(--pro-bg)}

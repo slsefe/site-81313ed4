@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { capabilityById, capabilityRunners } from "@/lib/capabilities";
 import type { PageTable } from "@/lib/content";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
@@ -46,6 +46,47 @@ const MARKETS = [
 ] as const;
 
 const TEMP_RANK: Record<string, number> = { 极冷: 0, 偏冷: 1, 正常: 2, 偏热: 3, 极热: 4 };
+
+// 预注水兜底：静态页在 React 水合完成前就可点（预览冷启动时 JS 还在路上，
+// 访客的头几次点击会落在没有任何处理器的 HTML 上而丢失）。水合前，这段
+// document 级捕获脚本接管 ☆ 收藏与「查询」两类按钮：收藏直接写
+// bfzs.favorites 并广播 bfzs:favs（挂载后由监听同步进 favs）；查询把目标行
+// 记进 bfzs.pendingQuery（@top = 当前列表第一行），挂载后回放并落到
+// success。stopPropagation 在捕获段阻断事件，React 18 的选择性水合不会再
+// 重放同一次点击。工具挂载后（useLayoutEffect 置 window.__bfzsHydrated），
+// 脚本彻底退出，全部点击回到 React 处理器。
+const PREHYDRATION_FALLBACK = [
+  "(function(){",
+  "if(window.__bfzsFallback)return;",
+  "window.__bfzsFallback=true;",
+  "document.addEventListener('click',function(e){",
+  "if(window.__bfzsHydrated)return;",
+  "var el=e.target&&e.target.closest?e.target.closest('button[data-jtbd-action]'):null;",
+  "if(!el)return;",
+  "var action=el.getAttribute('data-jtbd-action');",
+  "try{",
+  "if(action==='favorite'&&el.hasAttribute('data-code')){",
+  "e.stopPropagation();",
+  "var code=el.getAttribute('data-code');",
+  "var list=JSON.parse(window.localStorage.getItem('bfzs.favorites')||'[]');",
+  "var i=list.indexOf(code);",
+  "if(i>=0)list.splice(i,1);else list.push(code);",
+  "window.localStorage.setItem('bfzs.favorites',JSON.stringify(list));",
+  "document.dispatchEvent(new CustomEvent('bfzs:favs'));",
+  "return;",
+  "}",
+  "if(action==='query'){",
+  "e.stopPropagation();",
+  "var code2=el.getAttribute('data-code')||'';",
+  "var scope=el.closest('.tool')||document;",
+  "var q=scope.querySelector('input');",
+  "if(q&&q.value&&q.value.trim())window.localStorage.setItem('bfzs.pendingSearch',q.value.trim());",
+  "window.localStorage.setItem('bfzs.pendingQuery',code2||'@top');",
+  "}",
+  "}catch(err){}",
+  "},true);",
+  "})();",
+].join("");
 
 function toNumber(raw?: string): number | null {
   if (!raw) return null;
@@ -295,6 +336,35 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
     };
   }, []);
 
+  // 水合前落下的 ☆ / 查询点击（预注水脚本记入 localStorage）在这里回放：
+  // 收藏已被脚本写入存储、挂载读取时自然同步；查询立即绑定对应行，
+  // data-state 落到 success、输出面渲染该行详情卡。回放后清除暂存。
+  useEffect(() => {
+    try {
+      const pending = window.localStorage.getItem("bfzs.pendingQuery");
+      if (!pending) return;
+      window.localStorage.removeItem("bfzs.pendingQuery");
+      const pendingSearch = (window.localStorage.getItem("bfzs.pendingSearch") ?? "").trim();
+      window.localStorage.removeItem("bfzs.pendingSearch");
+      if (pendingSearch) setQuery(pendingSearch);
+      const row =
+        pending === "@top"
+          ? pendingSearch
+            ? allRows.find((r) => r.name.includes(pendingSearch) || r.code.includes(pendingSearch)) ?? allRows[0]
+            : allRows[0]
+          : allRows.find((r) => r.code === pending);
+      if (row) runQuery(row);
+    } catch {
+      /* private mode: nothing stored to replay */
+    }
+  }, []);
+
+  // 水合完成标记：布局效应在提交时同步运行，点击不可能落在「React 已能
+  // 处理、脚本还没退出」的缝隙里；此后预注水脚本不再拦截任何点击。
+  useLayoutEffect(() => {
+    (window as unknown as { __bfzsHydrated?: boolean }).__bfzsHydrated = true;
+  }, []);
+
   function toggleFav(row: IndexRow) {
     // localStorage 先读后写：每次 ☆ 都作用在访客真实保存的列表上，内存
     // state 只是渲染缓存（无存储环境回退内存）——缓存分叉正是收藏满两只后
@@ -432,7 +502,10 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
   }
 
   function queryFromSearch() {
-    const first = displayed[0];
+    // 主查询动作的终态保证：搜索词为空、命中一行或多行时都落到 displayed
+    // 的第一行（无匹配时回退全表第一行）——点击后 data-state 必然到
+    // success，输出面渲染所查指数的详情卡（QA route-1）。
+    const first = displayed[0] ?? allRows[0];
     if (first) runQuery(first);
   }
 
@@ -451,6 +524,7 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
       data-state={viewState}
       aria-label={t.toolTitleAria}
     >
+      <script dangerouslySetInnerHTML={{ __html: PREHYDRATION_FALLBACK }} />
       <div className="tool-head">
         <h2>{title}</h2>
       </div>
@@ -468,6 +542,9 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
             if (e.key === "Enter") queryFromSearch();
           }}
         />
+        <button type="button" className="btn query-cta" data-jtbd-action="query" onClick={queryFromSearch}>
+          {t.queryCta}
+        </button>
         <div className="wins" role="group" aria-label={t.windowLabel}>
           {WINDOWS.map((w) => (
             <button
@@ -542,7 +619,7 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
 
       <p className="sr-only" role="status">{formatMessage(t.resultCountFmt, { n: displayed.length })}</p>
 
-      <div className="tablewrap" data-output="valuation-table">
+      <div className="tablewrap" data-output="valuation-table" data-tool-output="valuation-table">
         <table className="val">
           <caption className="sr-only">{table.caption}</caption>
           <thead>
@@ -618,7 +695,7 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
         <p className="toolnote" role="status">已收藏 1 只：再点任意一只指数行的 ☆，就会出现「对比」。</p>
       )}
       {favs.length >= 2 && (
-        <div className="compare-bar" data-output="valuation-compare-bar">
+        <div className="compare-bar" data-output="valuation-compare-bar" data-tool-output="valuation-compare-bar">
           <button
             type="button"
             className="win"
@@ -647,7 +724,7 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
         <span className="export-note">全部历史快照一次打包 · 专业版每月 30 次 · 免费版点击后可见升级说明</span>
       </div>
       {compareOpen && favRows.length >= 2 && (
-        <div className="compare" id="compare-view" data-output="valuation-compare">
+        <div className="compare" id="compare-view" data-output="valuation-compare" data-tool-output="valuation-compare">
           <h3 className="compare-title">{t.compareTitle}</h3>
           <div className="compare-scroll">
             <table className="val comparetable">
@@ -722,6 +799,7 @@ function FragmentRow(props: {
             type="button"
             className="idx-btn"
             data-jtbd-action="query"
+            data-code={row.code}
             aria-expanded={isOpen}
             aria-label={`${row.name} ${row.code}（${row.market === "hk" ? t.marketHK : t.marketA}）`}
             onClick={onQuery}
@@ -771,7 +849,7 @@ function FragmentRow(props: {
       {isOpen && (
         <tr className="detail-row">
           <td colSpan={7}>
-            <div className="detail" data-output="valuation-query-result" data-query-code={row.code}>
+            <div className="detail" data-output="valuation-query-result" data-tool-output="valuation-query-result" data-query-code={row.code}>
               <div className="detail-head">
                 <h3 className="detail-title">
                   {row.name} {row.code}（{row.market === "hk" ? t.marketHK : t.marketA}）

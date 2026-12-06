@@ -22,15 +22,17 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   const items = (plans?.items ?? []) as Item[];
   const ctas = content.ctas ?? [];
 
-  // 价格按契约渲染（mon-accept-3）：¥20/月、¥199/年（含折合月价）。金额在此
-  // 以 CNY 字面量给出，不再读取字符串目录，避免目录里的旧 $ 金额回到页面。
+  // 价格按契约渲染（monetization/1.2 price_usd）：免费版 $0、专业版 $2.80/月、
+  // 年付 $27.80/年（年付卡大字为折合月价 $2.32/月，旁边标「按 $27.80/年 付款」
+  // 与「约省 17%」）。金额读字符串目录（priceFree/pricePro/priceProYearly/
+  // yearlyBillingNote/saveNote），页面、目录与 /api/pay/plan 同一组数字。
   const cards: PlanCard[] = [
     {
       key: "free",
       name: items[0]?.title ?? "免费版",
       body: normalizeContractText(items[0]?.body ?? ""),
-      price: "¥0",
-      unit: "",
+      price: t.priceFree,
+      unit: t.priceFreeUnit,
       sub: t.priceFreeSub,
       save: "",
       badge: null,
@@ -43,8 +45,8 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
       key: "pro",
       name: items[1]?.title ?? "专业版",
       body: normalizeContractText(items[1]?.body ?? ""),
-      price: "¥20",
-      unit: "/月",
+      price: t.pricePro,
+      unit: t.unitPerMonth,
       sub: "",
       save: "",
       badge: t.planBadge,
@@ -57,10 +59,10 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
       key: "proYearly",
       name: items[2]?.title ?? "专业版（年付）",
       body: normalizeContractText(items[2]?.body ?? ""),
-      price: "¥199",
-      unit: "/年",
-      sub: "按年一次支付，折合月价约 ¥16.6／月",
-      save: "比月付每年省 ¥41",
+      price: t.priceProYearly,
+      unit: t.unitPerMonth,
+      sub: t.yearlyBillingNote,
+      save: t.saveNote,
       badge: null,
       billing: "year",
       features: PRO_FEATURES,

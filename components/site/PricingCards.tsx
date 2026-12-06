@@ -6,7 +6,7 @@ export type PlanCard = {
   key: string; // "free" | "pro" | "proYearly"
   name: string;
   body: string;
-  price: string; // CNY per the contract: "¥0" | "¥20" | "¥199"
+  price: string; // the pricing contract's USD amounts: "$0" | "$2.80" | "$2.32"
   unit: string; // "" | "/月" | "/年"
   features?: string[];
   sub: string; // line under the price

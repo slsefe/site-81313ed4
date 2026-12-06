@@ -84,7 +84,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           <span role="listitem">{t.stripDualSource}</span>
           <span role="listitem">{t.psMissingNote}</span>
           <span role="listitem">{t.favLocalNote}</span>
-          <span role="listitem">专业版权益：分位提醒 10 条 · 数据导出 CSV 每月 30 次 · 每周估值周报邮件</span>
+          <span role="listitem">{t.proBenefitsStrip}</span>
         </div>
 
         <div className="tool-ctas">

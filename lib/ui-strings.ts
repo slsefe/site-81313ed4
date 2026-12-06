@@ -37,11 +37,13 @@ const primary = {
   stripDualSource: "双源核对：两个公开来源互核，差异超1%当期停发",
   stripWeekly: "每周核验：每周六站长人工核对后发布",
   quietCtaTable: "查看最新估值表",
+  proBenefitsStrip: "专业版权益：分位提醒 10 条 · 每周估值周报邮件",
   quietCtaPro: "了解专业版",
   // valuation tool
   toolTitleAria: "估值总表",
   searchLabel: "搜索指数",
   searchPlaceholder: "输入指数名称或代码，如 沪深300",
+  queryCta: "查询",
   windowLabel: "分位时间窗",
   window1y: "近1年",
   window3y: "近3年",

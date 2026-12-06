@@ -6,7 +6,7 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 // The contact form: one card, three fields, one primary button whose states
 // follow the one-path rule (not ready = same shape, quieter, label naming the
 // missing field; working = 发送中; answered = status line confirmation).
-type ContactState = "idle" | "empty" | "working" | "success" | "error";
+type ContactState = "idle" | "empty" | "working" | "success" | "validation_error" | "error";
 
 export default function ContactForm({ strings: t }: { strings: UiStrings }) {
   const [email, setEmail] = useState("");
@@ -18,8 +18,9 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
 
   const missing = !email.trim() ? t.labelEmail : !message.trim() ? t.labelMessage : null;
   // The primary action stays visible and clickable while idle (contract:
-  // 空闲态可见可点); an empty submit lands in the validation branch below,
-  // which names the missing field in the status line.
+  // 空闲态可见可点); an empty or invalid submit lands in the validation
+  // branch below, which flags each field in place (validation_error)
+  // instead of flipping the whole form into the generic error state.
   const touched = Boolean(email.trim() || subject.trim() || message.trim());
   const dataState = phase === "idle" ? (touched ? "empty" : "idle") : phase;
 
@@ -30,7 +31,9 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
     if (message.replace(/\s+/g, " ").trim().length < 10) next.message = t.errMessageLen;
     setErrors(next);
     if (next.email || next.message) {
-      setPhase("error");
+      // 字段级校验失败不是发送失败：停在 validation_error 并逐字段提示，
+      // 访客改完即可再发；通用 error 态只留给真正的发送失败（QA route-3）。
+      setPhase("validation_error");
       setStatus(next.email ?? next.message ?? t.sendFailed);
       return;
     }
@@ -53,8 +56,9 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
         setSubject("");
         setMessage("");
       } else {
+        const data = (await res.json().catch(() => null)) as { message?: string } | null;
         setPhase("error");
-        setStatus(t.sendFailed);
+        setStatus(data?.message ?? t.sendFailed);
       }
     } catch {
       setPhase("error");
@@ -109,7 +113,7 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
       >
         {phase === "working" ? t.sendingBtn : touched && missing ? formatMessage(t.sendNotReadyFmt, { field: missing ?? "" }) : t.sendBtn}
       </button>
-      <p className="form-status" data-shipsite-status role="status" aria-live="polite">
+      <p className="form-status" data-shipsite-status data-tool-output="contact-form-status" role="status" aria-live="polite">
         {status}
       </p>
     </form>
