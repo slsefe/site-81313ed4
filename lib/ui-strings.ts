@@ -123,7 +123,7 @@ const primary = {
   sendingBtn: "发送中…",
   sentOk: "留言已发送。站长通常在一两个工作日内回复。",
   errEmail: "请填写正确的邮箱地址",
-  errMessageLen: "请写清楚你看到的页面与数据（至少10字）",
+  errMessageLen: "请写清楚你看到的页面与数据（至少5字）",
   errMissingFmt: "待填写：{field}",
   sendFailed: "发送失败，请稍后再试；问题持续可通过页面底部信息联系我们。",
   quietToTable: "查看指数估值表",

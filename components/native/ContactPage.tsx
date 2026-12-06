@@ -22,9 +22,11 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
         </section>
 
         <div className="contact-grid">
-          <div className="form-card">
-            <h2>{t.contactHeading}</h2>
-            <ContactForm strings={t} />
+          <div>
+            <h2 className="form-heading">{t.contactHeading}</h2>
+            <div className="form-card">
+              <ContactForm strings={t} />
+            </div>
           </div>
 
           <aside className="contact-aside">

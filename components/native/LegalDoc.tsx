@@ -48,17 +48,11 @@ export default function LegalDoc({ route, content, config }: NativeRouteProps) {
           )}
           {ctas.length > 0 ? (
             <div className="doc-cta">
-              {ctas.map((cta) =>
-                cta.primary ? (
-                  <a key={cta.href} className="btn" href={cta.href}>
-                    {cta.label}
-                  </a>
-                ) : (
-                  <a key={cta.href} className="qlink" href={cta.href}>
-                    {cta.label}
-                  </a>
-                ),
-              )}
+              {ctas.map((cta) => (
+                <a key={cta.href} className="qlink" href={cta.href}>
+                  {cta.label}
+                </a>
+              ))}
             </div>
           ) : (
             <p className="doc-back">

@@ -96,7 +96,7 @@ main p a,main dd a,.proseblock a,dd a,.section-lede a,.page-lede a,.doc-hero a,.
 .datemark .d{font-size:18px}
 .lede{max-width:36em;color:var(--muted);margin-top:4px}
 /* status strip (sits below the tool card) */
-.strip{display:flex;flex-wrap:wrap;gap:6px var(--sp4);align-items:center;margin-top:var(--sp3);padding:10px var(--sp3);background:var(--background);border-radius:var(--radius-card);font-size:13.5px;color:var(--muted)}
+.strip{display:flex;flex-wrap:wrap;gap:6px var(--sp4);align-items:center;margin-top:var(--sp3);padding:10px 0;background:var(--background);border-radius:var(--radius-card);font-size:13.5px;color:var(--muted)}
 .strip b{color:var(--text);font-weight:500}
 /* tool card */
 .tool{margin-top:6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:12px}
@@ -238,6 +238,7 @@ table.compare-tbl td:first-child{color:var(--muted);white-space:nowrap}
 /* contact */
 .contact-hero{padding-top:var(--sp5)}
 .contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--sp5);margin-top:var(--sp4)}
+.contact-grid h2.form-heading{margin:0 0 var(--sp3)}
 .form-card{background:var(--surface);border-radius:var(--radius-card);padding:var(--sp5)}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:var(--sp3)}
 .field>label{font-size:14px;font-weight:500}

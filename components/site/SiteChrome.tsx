@@ -4,6 +4,7 @@ import { Fragment, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { languageSwitcherLinks, normalizeRoutePath, siteConfig, type SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { PageViewBeacon } from "./PageViewBeacon";
 
 // The site's chrome: header and footer only — no route registration here, and
 // no auth or checkout controls anywhere (the site launches free-first).
@@ -50,6 +51,9 @@ export function SiteHeader({
 
   return (
     <header className="site-head">
+      {/* First-party analytics: one page_view per navigation, rendered by every
+          page through this shared header. Renders nothing. */}
+      <PageViewBeacon />
       {/* First focusable element of every page. The pressed-ink background
           keeps the white label at AA in the recipe's dark palette too. */}
       <a className="skip-link" href="#main" style={{ background: "var(--accent-deep)" }}>

@@ -28,7 +28,7 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
     event.preventDefault();
     const next: { email?: string; message?: string } = {};
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) next.email = t.errEmail;
-    if (message.replace(/\s+/g, " ").trim().length < 10) next.message = t.errMessageLen;
+    if (message.replace(/\s+/g, " ").trim().length < 5) next.message = t.errMessageLen;
     setErrors(next);
     if (next.email || next.message) {
       // 字段级校验失败不是发送失败：停在 validation_error 并逐字段提示，
