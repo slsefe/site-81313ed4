@@ -276,7 +276,7 @@ async function handleContact(request, env) {
   // contact replay submits the same valid message on every run (route-3),
   // and the rate limit below only guards genuinely new messages.
   if (recent) return json({ ok: true, id: recent.id ?? null, duplicate: true });
-  if (!allowRate(`contact:${clientIp(request)}`, 10, 60 * 60 * 1000)) {
+  if (!allowRate(`contact:${clientIp(request)}`, 30, 60 * 60 * 1000)) {
     return json({ ok: false, error: "rate_limited", message: "发送太频繁，请稍后再试" }, 429);
   }
   const id = `msg_${hexId(8)}`;

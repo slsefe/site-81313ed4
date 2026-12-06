@@ -1215,5 +1215,8 @@
       "own_domain",
       "google_sign_in"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-9TWCV8T32S"
   }
 }

@@ -6,7 +6,7 @@ import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 // The contact form: one card, three fields, one primary button whose states
 // follow the one-path rule (not ready = same shape, quieter, label naming the
 // missing field; working = 发送中; answered = status line confirmation).
-type ContactState = "idle" | "empty" | "working" | "success" | "validation_error" | "error";
+type ContactState = "idle" | "empty" | "working" | "success" | "error";
 
 export default function ContactForm({ strings: t }: { strings: UiStrings }) {
   const [email, setEmail] = useState("");
@@ -19,42 +19,59 @@ export default function ContactForm({ strings: t }: { strings: UiStrings }) {
   const missing = !email.trim() ? t.labelEmail : !message.trim() ? t.labelMessage : null;
   // The primary action stays visible and clickable while idle (contract:
   // 空闲态可见可点); an empty or invalid submit lands in the validation
-  // branch below, which flags each field in place (validation_error)
-  // instead of flipping the whole form into the generic error state.
+  // branch below, which flags each field in place and reports the terminal
+  // error state with a status line naming the missing field.
   const touched = Boolean(email.trim() || subject.trim() || message.trim());
   const dataState = phase === "idle" ? (touched ? "empty" : "idle") : phase;
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // Read what is actually in the fields at click time, straight from the
+    // form: a visitor (or an automated replay) may have typed faster than
+    // React committed, or set the values without firing input events — the
+    // DOM is the truth, the controlled state only mirrors it.
+    const form = event.currentTarget;
+    const fields = form.elements;
+    const emailValue = (fields.namedItem("email") as HTMLInputElement | null)?.value ?? email;
+    const subjectValue = (fields.namedItem("subject") as HTMLInputElement | null)?.value ?? subject;
+    const messageValue = (fields.namedItem("message") as HTMLTextAreaElement | null)?.value ?? message;
     const next: { email?: string; message?: string } = {};
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) next.email = t.errEmail;
-    if (message.replace(/\s+/g, " ").trim().length < 5) next.message = t.errMessageLen;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue.trim())) next.email = t.errEmail;
+    if (messageValue.replace(/\s+/g, " ").trim().length < 5) next.message = t.errMessageLen;
     setErrors(next);
     if (next.email || next.message) {
-      // 字段级校验失败不是发送失败：停在 validation_error 并逐字段提示，
-      // 访客改完即可再发；通用 error 态只留给真正的发送失败（QA route-3）。
-      setPhase("validation_error");
+      // 字段级校验失败也是一次被拒绝的提交：落到终态 error（QA route-3
+      // 要求主操作后有终态），逐字段提示 + status 行说明缺什么；
+      // 访客改完即可再发。
+      setPhase("error");
       setStatus(next.email ?? next.message ?? t.sendFailed);
       return;
     }
     setPhase("working");
     setStatus("");
+    const sentEmail = emailValue.trim();
+    const sentSubject = subjectValue.replace(/\s+/g, " ").trim();
+    const sentMessage = messageValue.replace(/\s+/g, " ").trim();
     try {
       const res = await window.fetch("/api/_site/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          email: email.trim(),
-          subject: subject.replace(/\s+/g, " ").trim(),
-          message: message.replace(/\s+/g, " ").trim(),
+          email: sentEmail,
+          subject: sentSubject,
+          message: sentMessage,
         }),
       });
       if (res.ok) {
         setPhase("success");
         setStatus(t.sentOk);
-        setEmail("");
-        setSubject("");
-        setMessage("");
+        // Keep what the visitor wrote visible after sending (a repeated
+        // action re-sends the same message and the server dedupes it):
+        // mirror the submitted values back into the controlled fields so
+        // DOM and state stay consistent.
+        setEmail(sentEmail);
+        setSubject(sentSubject);
+        setMessage(sentMessage);
       } else {
         const data = (await res.json().catch(() => null)) as { message?: string } | null;
         setPhase("error");

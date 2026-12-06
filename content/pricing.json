@@ -32,7 +32,7 @@
         },
         {
           "title": "专业版",
-          "body": "适合长期按估值做定投的人：解锁数据导出与估值提醒，还能设置更多自选。"
+          "body": "适合长期按估值做定投的人：解锁数据导出与估值提醒，还能设置更多自选。即将上线，支付通道接入前不开放购买。"
         },
         {
           "title": "专业版（年付）",
@@ -43,7 +43,7 @@
     {
       "id": "comparison",
       "title": "两个版本的差别",
-      "body": "下面这些是两个版本真正不同的地方；相同的内容（每周核验更新的估值数据）两边都有。",
+      "body": "下面这些是两个版本真正不同的地方；相同的内容（每周核验更新的估值数据）两边都有。专业版仍在开发中：下表写的是上线后的计划内容与定价，支付通道接入前本站不提供付款入口，也不收取任何费用。",
       "table": {
         "caption": "免费版与专业版差异",
         "columns": [
@@ -75,7 +75,7 @@
           {
             "cells": [
               "收藏自选",
-              "本地收藏（免登录）；登录云同步 5 只",
+              "本地收藏（免登录）",
               "登录云同步 50 只"
             ],
             "status": "working",
@@ -168,15 +168,13 @@
         "@type": "Offer",
         "name": "专业版",
         "price": "2.80",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       },
       {
         "@type": "Offer",
         "name": "专业版（年付）",
         "price": "27.80",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "priceCurrency": "USD"
       }
     ]
   }
