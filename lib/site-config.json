@@ -42,7 +42,7 @@
       "copyContractRef": "copy:608c34c24ff9afe8aa318a228533e3049d51cd7a67af7e60356b97e72bbf4f3a",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-29"
+      "lastModified": "2026-12-07"
     },
     {
       "path": "/pricing/",
@@ -211,13 +211,13 @@
       "copyContractRef": null,
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-05"
+      "lastModified": "2026-12-07"
     },
     {
       "path": "/fangfa/",
       "contentKey": "fangfa",
-      "title": "估值口径与分位计算方法｜宽基指数基金数据网站",
-      "description": "本站的市盈率、市净率取值口径（总股本加权 PE-TTM）与历史百分位的取窗、计算步骤，常见误读与注意事项，附沪深300可复现计算示例。",
+      "title": "估值百分位与分位计算方法（估值口径说明）｜宽基指数基金数据网站",
+      "description": "本站估值百分位的口径说明：总股本加权 PE-TTM 与 PB 的取值口径、PE 与 PB 历史百分位取近10年窗口的理由、分位计算的四个可复现步骤，以及常见误读与注意事项。",
       "index": true,
       "canonical": "/fangfa/",
       "navLabel": "估值口径",
@@ -239,7 +239,7 @@
       "copyContractRef": null,
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-05"
+      "lastModified": "2026-12-07"
     },
     {
       "path": "/dingtou-zhinan/",
@@ -267,7 +267,7 @@
       "copyContractRef": null,
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-05"
+      "lastModified": "2026-12-07"
     },
     {
       "path": "/about/",
