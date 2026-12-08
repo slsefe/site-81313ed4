@@ -263,8 +263,10 @@ async function handleContact(request, env) {
   const email = typeof body.email === "string" ? body.email.trim() : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
   const subject = typeof body.subject === "string" ? body.subject.trim().slice(0, 200) : "";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ ok: false, error: "invalid", message: "邮箱格式有误" }, 400);
-  if (message.length < 5 || message.length > 5000) return json({ ok: false, error: "invalid", message: "留言长度需在 5 到 5000 字之间" }, 400);
+  // P17：可读的输入不拦后端。邮箱只要求非空且长度合理（格式写错仍照收，
+  // 站长能看到原文，只是可能无法回复）；格式校验交给访客自己的邮箱客户端。
+  if (!email || email.length > 320) return json({ ok: false, error: "invalid", message: "请填写你的邮箱" }, 400);
+  if (message.length > 5000) return json({ ok: false, error: "invalid", message: "留言内容过长，请分开发送" }, 400);
   // Same address again within 10 minutes is refused (duplicate guard).
   const cutoff = new Date(Date.now() - 10 * 60 * 1000).toISOString();
   const recent = await env.DB
@@ -276,7 +278,7 @@ async function handleContact(request, env) {
   // contact replay submits the same valid message on every run (route-3),
   // and the rate limit below only guards genuinely new messages.
   if (recent) return json({ ok: true, id: recent.id ?? null, duplicate: true });
-  if (!allowRate(`contact:${clientIp(request)}`, 10, 60 * 60 * 1000)) {
+  if (!allowRate(`contact:${clientIp(request)}`, 30, 60 * 60 * 1000)) {
     return json({ ok: false, error: "rate_limited", message: "发送太频繁，请稍后再试" }, 429);
   }
   const id = `msg_${hexId(8)}`;

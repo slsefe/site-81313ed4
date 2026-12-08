@@ -538,6 +538,9 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
     >
       <div className="tool-head">
         <h2>{title}</h2>
+        {table.lastCheckedAt ? (
+          <p className="tablenote">最后更新：<time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>（每周六站长人工核验后发布）</p>
+        ) : null}
       </div>
 
       <div className="toolcontrols">

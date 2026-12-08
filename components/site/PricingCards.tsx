@@ -76,7 +76,7 @@ export default function PricingCards({
               {c.checkout ? (
                 <div className="plan-status">
                   <span className="plan-cta-label">{c.ctaLabel}</span>
-                  <p>{t.checkoutPending}</p>
+                  <p>{c.key === "proYearly" ? t.checkoutPendingYearly : t.checkoutPending}</p>
                   <a className="qlink" href="/contact/">
                     {t.checkoutPendingCta}
                   </a>

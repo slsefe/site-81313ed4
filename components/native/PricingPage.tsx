@@ -65,7 +65,9 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
       save: t.saveNote,
       badge: null,
       billing: "year",
-      features: PRO_FEATURES,
+      // 年付卡不再逐条重复月付权益（内容查重）：对照表与月付卡已逐项列出，
+      // 这里只保留「与月付内容相同」的一句话说明。
+      features: [],
       ctaLabel: ctas[2]?.label ?? "",
       checkout: true,
     },

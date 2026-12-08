@@ -42,7 +42,7 @@
       "copyContractRef": "copy:608c34c24ff9afe8aa318a228533e3049d51cd7a67af7e60356b97e72bbf4f3a",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-29"
+      "lastModified": "2026-12-07"
     },
     {
       "path": "/pricing/",
@@ -184,6 +184,157 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/indices/",
+      "contentKey": "indices",
+      "title": "指数估值表：全部宽基指数PE/PB百分位一览｜宽基指数基金数据网站",
+      "description": "全部宽基指数的市盈率、市净率与近10年历史百分位一览：沪深300、上证50、中证500、中证1000、创业板指、科创50、恒生指数等10个指数的最新估值汇总，含偏高偏低判读方法、数据更新时间与来源。",
+      "index": true,
+      "canonical": "/indices/",
+      "navLabel": "指数一览",
+      "role": "content",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/indices/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/fangfa/",
+      "contentKey": "fangfa",
+      "title": "估值百分位与分位计算方法（估值口径说明）｜宽基指数基金数据网站",
+      "description": "本站估值百分位的口径说明：总股本加权 PE-TTM 与 PB 的取值口径、PE 与 PB 历史百分位取近10年窗口的理由、分位计算的四个可复现步骤，以及常见误读与注意事项。",
+      "index": true,
+      "canonical": "/fangfa/",
+      "navLabel": "估值口径",
+      "role": "content",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/fangfa/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/dingtou-zhinan/",
+      "contentKey": "dingtou-zhinan",
+      "title": "宽基指数定投指南｜宽基指数基金数据网站",
+      "description": "宽基指数为什么适合定投，不同估值百分位下的定投节奏，宽基指数基金选择要点，止盈与再平衡的简单原则。通识说明，不构成投资建议。",
+      "index": true,
+      "canonical": "/dingtou-zhinan/",
+      "navLabel": "定投指南",
+      "role": "content",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/dingtou-zhinan/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "关于本站与数据来源｜宽基指数基金数据网站",
+      "description": "关于本站与数据来源：宽基指数基金数据网站说明数据来源、每周更新频率、估值口径、联系方式与免责声明；查估值免登录免费，专业版功能即将上线。",
+      "index": true,
+      "canonical": "/about/",
+      "navLabel": "关于本站",
+      "role": "content",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/updates/",
+      "contentKey": "updates",
+      "title": "数据更新日志｜宽基指数基金数据网站",
+      "description": "本站数据更新日志：按日期列出每次数据更新内容，说明每周更新频率与可能的延迟，重大口径调整单独记录。",
+      "index": true,
+      "canonical": "/updates/",
+      "navLabel": "更新日志",
+      "role": "content",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/updates/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/indices/hs300/",
+      "contentKey": "indices-hs300",
+      "role": "detail",
+      "title": "沪深300市盈率｜当前PE、PB与近10年估值百分位",
+      "description": "查看沪深300指数当前市盈率、市净率与近10年估值百分位一览，数据日期与口径印在页上，免登录免费，每周六更新。了解历史高低区间怎么读，低分位、中分位、高分位下的常见解读思路，并与中证500、中证1000横向对比，附常见问答，不构成投资建议。",
+      "index": true,
+      "navLabel": "沪深300估值",
+      "lastModified": "2026-12-08",
+      "canonical": "/indices/hs300/"
     }
   ],
   "nav": [
@@ -194,6 +345,14 @@
     {
       "label": "价格",
       "href": "/pricing/"
+    },
+    {
+      "label": "指数一览",
+      "href": "/indices/"
+    },
+    {
+      "label": "定投指南",
+      "href": "/dingtou-zhinan/"
     }
   ],
   "navGroups": [],
@@ -1176,8 +1335,37 @@
           "href": "/"
         },
         {
+          "label": "指数一览",
+          "href": "/indices/"
+        },
+        {
+          "label": "沪深300估值",
+          "href": "/indices/hs300/"
+        },
+        {
+          "label": "定投指南",
+          "href": "/dingtou-zhinan/"
+        },
+        {
           "label": "价格",
           "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "数据",
+      "links": [
+        {
+          "label": "更新日志",
+          "href": "/updates/"
+        },
+        {
+          "label": "估值口径与分位方法",
+          "href": "/fangfa/"
+        },
+        {
+          "label": "关于本站",
+          "href": "/about/"
         }
       ]
     },
@@ -1215,5 +1403,8 @@
       "own_domain",
       "google_sign_in"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-9TWCV8T32S"
   }
 }
