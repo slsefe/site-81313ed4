@@ -324,6 +324,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-05"
+    },
+    {
+      "path": "/indices/hs300/",
+      "contentKey": "indices-hs300",
+      "role": "detail",
+      "title": "沪深300市盈率｜当前PE、PB与近10年估值百分位",
+      "description": "查看沪深300指数当前市盈率、市净率与近10年估值百分位一览，数据日期与口径印在页上，免登录免费，每周六更新。了解历史高低区间怎么读，低分位、中分位、高分位下的常见解读思路，并与中证500、中证1000横向对比，附常见问答，不构成投资建议。",
+      "index": true,
+      "navLabel": "沪深300估值",
+      "lastModified": "2026-12-08",
+      "canonical": "/indices/hs300/"
     }
   ],
   "nav": [
@@ -1326,6 +1337,10 @@
         {
           "label": "指数一览",
           "href": "/indices/"
+        },
+        {
+          "label": "沪深300估值",
+          "href": "/indices/hs300/"
         },
         {
           "label": "定投指南",

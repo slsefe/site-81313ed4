@@ -27,6 +27,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/disclaimer/": DisclaimerPage,
   "/indices/": GuideDoc,
+  "/indices/hs300/": GuideDoc,
   "/fangfa/": GuideDoc,
   "/dingtou-zhinan/": GuideDoc,
   "/about/": GuideDoc,
