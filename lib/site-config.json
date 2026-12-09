@@ -335,6 +335,17 @@
       "navLabel": "沪深300估值",
       "lastModified": "2026-12-08",
       "canonical": "/indices/hs300/"
+    },
+    {
+      "path": "/indices/csi500/",
+      "contentKey": "indices-csi500",
+      "role": "detail",
+      "title": "中证500市盈率｜当前PE、PB与近10年估值百分位",
+      "description": "查询中证500指数（000905）当前市盈率与市净率：PE 27.32、PB 2.00，近10年PE、PB估值百分位与低中高分位解读思路，数据每周更新，日期与计算口径印在页面上，历史数据免登录免费，可与沪深300、中证1000并排对比估值位置。",
+      "index": true,
+      "navLabel": "中证500估值",
+      "lastModified": "2026-12-09",
+      "canonical": "/indices/csi500/"
     }
   ],
   "nav": [
@@ -355,7 +366,21 @@
       "href": "/dingtou-zhinan/"
     }
   ],
-  "navGroups": [],
+  "navGroups": [
+    {
+      "label": "指数详情",
+      "items": [
+        {
+          "label": "沪深300估值",
+          "href": "/indices/hs300/"
+        },
+        {
+          "label": "中证500估值",
+          "href": "/indices/csi500/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
     "background": "#f3f5f2",
