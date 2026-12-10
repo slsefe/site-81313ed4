@@ -156,7 +156,7 @@ table.val tbody tr.data-row:hover td{background:var(--row-hover)}
 .tablenote span{display:inline}
 .tool-body{max-width:60em}
 .empty{padding:var(--sp4);text-align:center;color:var(--muted);background:var(--background);border-radius:var(--radius-control);margin-top:var(--sp2)}
-.tool-ctas{display:flex;gap:var(--sp3);justify-content:flex-end;margin-top:var(--sp2);flex-wrap:wrap}
+.tool-ctas{display:flex;gap:var(--sp3);justify-content:flex-start;margin-top:var(--sp2);flex-wrap:wrap}
 /* sections below the tool: one spacing token, items as quiet surface cards */
 .below{display:grid;gap:var(--space-section);margin-top:var(--space-section)}
 .below>.below-col{margin-top:0}
