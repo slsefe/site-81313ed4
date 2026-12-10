@@ -1,1 +1,8 @@
-{}
+{
+  "/images/hero-desk-review.jpg": {
+    "src": "/images/derived/share/hero-desk-review.1e8b1483.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "1e8b1483d90e6b09c5ce3edb1ef33a0c32cb381a3cc32a4748a564bcb97d4277"
+  }
+}

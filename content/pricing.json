@@ -6,11 +6,8 @@
   "ctas": [
     {
       "label": "开通专业版",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "href": "#plans",
+      "primary": true
     },
     {
       "label": "先看免费估值表",
@@ -26,7 +23,7 @@
       "items": [
         {
           "title": "免费版",
-          "body": "$0，不需要注册。查询宽基指数的最新市盈率、市净率与历史百分位，直接使用[估值表](/indices/)。适合刚开始做定投、每段时间看一次估值的读者。"
+          "body": "$0，不需要注册.查询宽基指数的最新市盈率、市净率与历史百分位，直接使用[估值表](/indices/)。适合刚开始做定投、每段时间看一次估值的读者。"
         },
         {
           "title": "专业版",
