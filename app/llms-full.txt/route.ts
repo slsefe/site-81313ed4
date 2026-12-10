@@ -1,6 +1,5 @@
 import { absoluteSiteUrl, siteConfig } from "../../lib/site-config";
 import { loadPageContent } from "../../lib/content-loader";
-import { normalizeContractText } from "../../components/site/contract-text.ts";
 
 export const dynamic = "force-static";
 
@@ -9,7 +8,7 @@ export const dynamic = "force-static";
 // and the same frozen copy as llms.txt and the sitemap; nothing is written
 // here that the page does not already say.
 function inline(text: string | undefined | null): string {
-  return normalizeContractText(String(text ?? "").replace(/\s+/g, " ").trim());
+  return String(text ?? "").replace(/\s+/g, " ").trim();
 }
 
 export async function GET(): Promise<Response> {

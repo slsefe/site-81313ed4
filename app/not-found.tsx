@@ -84,18 +84,7 @@ export default function NotFound() {
         {/* A starter 404 with the site's language: its skip link and its look are the site's to add.
             The brand link sits in a header, so a visitor can go on from it (shared/not-found-page.ts). */}
         <header>
-          {/* The site chrome contract: wherever the header paints, it paints
-              config.brandLogo as <img className="brand-logo"> when set — the
-              404's header included. Classes come from the recipe stylesheet
-              this page already links (.brand, .brand img). */}
-          <div className="container bar">
-            <a className="brand" href="/">
-              {siteConfig.brandLogo ? (
-                <img className="brand-logo" src={siteConfig.brandLogo} alt="" width={32} height={32} />
-              ) : null}
-              <span>{siteConfig.brandName}</span>
-            </a>
-          </div>
+          <a href="/">{siteConfig.brandName}</a>
         </header>
         <main id="main">
           <h1>{copy.heading}</h1>

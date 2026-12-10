@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { siteConfig, resolveRoute, normalizeRoutePath, localePublicPath, isPreviewDeployment } from "@/lib/site-config";
 import { loadPageContent } from "@/lib/content-loader";
 import { PageRenderer } from "@/components/PageRenderer";
-import { normalizeContractText } from "@/components/site/contract-text";
 
 type Params = { path: string[] };
 
@@ -26,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     // The same chain PageRenderer uses for pageTitle/pageDescription.
     title: content?.title || route?.title || content?.h1 || siteConfig.title,
-    description: normalizeContractText(content?.description || route?.description || content?.heroText || content?.h1 || siteConfig.description || "").slice(0, 300),
+    description: (content?.description || route?.description || content?.heroText || content?.h1 || siteConfig.description || "").slice(0, 300),
     // Next injects this as the first <meta name="robots">. PageRenderer also
     // emits one. They must agree: a preview that leads with index,follow fails
     // tech-seo (QA reads the first tag) and can leak a preview into the index.

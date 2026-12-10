@@ -1,7 +1,7 @@
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
 import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
 import type { PageContent } from "../lib/content";
-import { recipeStyles } from "./native/recipe-styles.ts";
+import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
 import { mergeJsonLdGraph } from "../lib/json-ld-graph";
 import { shareCard } from "../lib/share-card";
@@ -9,8 +9,10 @@ import { shareCard } from "../lib/share-card";
 // default), so a static export can resolve it at build time. The native
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
-import { nativeRoutes } from "./native/registry.tsx";
-import { normalizeContractSchema, normalizeContractText } from "./site/contract-text.ts";
+import { nativeRoutes } from "./native/registry";
+
+// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
+const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
@@ -116,8 +118,8 @@ function latestCheckedAt(content: PageContent): string | null {
 function synchronizeFaqJsonLd(schema: unknown, entries: PageContent["faq"]) {
   let hasFaq = false;
   const mainEntity = (entries ?? []).map((entry) => ({
-    "@type": "Question", name: normalizeContractText(entry.question ?? ""),
-    acceptedAnswer: { "@type": "Answer", text: normalizeContractText(entry.answer ?? "") },
+    "@type": "Question", name: entry.question,
+    acceptedAnswer: { "@type": "Answer", text: entry.answer },
   }));
   const visit = (value: unknown): unknown => {
     if (Array.isArray(value)) return value.map(visit);
@@ -288,6 +290,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // was made at all: QA advises on an SVG, and fails a page with no og:image.
   const ogCard = shareCard(content.hero?.src) ?? shareCard(config.ogImage) ?? shareCard(config.brandLogo);
   const ogImage = ogCard?.src ?? config.brandLogo ?? null;
+  const fontLinks = config.fontLinks ?? [];
   // The site's recipe as a cached file (scripts/emit-static-assets.mjs,
   // lib/static-assets.ts). Inlined, it rode every page three times: once in
   // <head> and twice more in the React data, the page's and the 404
@@ -295,15 +298,15 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // are the ones rendered here; otherwise the text is inlined.
   const recipeStylesHref = staticAssetHref(recipeStyles);
   const pageTitle = content.title || route.title || content.h1;
-  const pageDescription = normalizeContractText(content.description || route.description || content.heroText || content.h1).slice(0, 300);
+  const pageDescription = (content.description || route.description || content.heroText || content.h1).slice(0, 300);
   const synchronizedSchema = synchronizeFaqJsonLd(content.schema, content.faq);
   const faqSchema = content.faq?.length && !synchronizedSchema.hasFaq ? {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: content.faq.map((entry) => ({
       "@type": "Question",
-      name: normalizeContractText(entry.question ?? ""),
-      acceptedAnswer: { "@type": "Answer", text: normalizeContractText(entry.answer ?? "") },
+      name: entry.question,
+      acceptedAnswer: { "@type": "Answer", text: entry.answer },
     })),
   } : null;
   // Answer engines resolve who publishes a page and how it sits in the site
@@ -363,21 +366,26 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // merge, so the copy's https://site.example/#organization and this
   // renderer's #organization are one @id.
   const origin = new URL(canonical).origin;
-  const ownSchema = completeJsonLd(rewritePlaceholderJsonLd(normalizeContractSchema(
+  const ownSchema = completeJsonLd(rewritePlaceholderJsonLd(
     isRedundantWebPageSchema(synchronizedSchema.value) || !synchronizedSchema.value
       ? { "@context": "https://schema.org", "@type": "WebPage", name: content.h1, url: canonical, ...(lastChecked ? { dateModified: lastChecked } : {}) }
       : synchronizedSchema.value,
-  ), origin), jsonLdCtx);
+    origin,
+  ), jsonLdCtx);
   const pageGraph = mergeJsonLdGraph(ownSchema, [faqSchema, organizationSchema, websiteSchema, breadcrumbSchema]
     .filter(Boolean)
     .map((schema) => rewritePlaceholderJsonLd(schema, origin)));
   return (
     <html lang={pageLanguage}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: CHUNK_RELOAD_SCRIPT }} />
         {/* charset, viewport, title and description come from Next metadata
             (generateMetadata, same fallback chain as pageTitle/pageDescription);
             emitting them here too doubled every one of them (2026-10-10). */}
         <meta name="shipsite-version" content={deployedVersionId} />
+        {isHome && typeof config.googleSiteVerification === "string" && /^[A-Za-z0-9_-]{8,200}$/.test(config.googleSiteVerification)
+          ? <meta name="google-site-verification" content={config.googleSiteVerification} />
+          : null}
         <link rel="canonical" href={canonical} />
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
         <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />
@@ -385,12 +393,13 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content={v?.colors?.background ?? "#0f141a"} />
-        {/* No runtime webfont host: Chinese text renders in the system CJK
-            stack (recipe --font-body / --font-heading). The Google Fonts
-            links this template once emitted made every glyph depend on a
-            fonts.googleapis.com / fonts.gstatic.com round trip, and when
-            that fetch failed (mainland audiences) the page rendered as tofu
-            boxes. Local system faces need no network. */}
+        {fontLinks.length ? <link rel="preconnect" href="https://fonts.googleapis.com" /> : null}
+        {fontLinks.length ? <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /> : null}
+        {/* W6-2: preload the font stylesheets so discovery does not wait for
+            HTML parse order — the single cheapest FOUT/CLS cut available
+            without self-hosting. display=swap already rides in each URL. */}
+        {fontLinks.map((href) => <link key={`preload-${href}`} rel="preload" as="style" href={href} />)}
+        {fontLinks.map((href) => <link key={href} rel="stylesheet" href={href} />)}
         <meta property="og:site_name" content={config.brandName} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />

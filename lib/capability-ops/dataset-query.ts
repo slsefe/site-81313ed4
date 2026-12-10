@@ -36,7 +36,7 @@ export async function run(
   for (const [id, value] of Object.entries(values)) {
     if (typeof value !== "string" || !value.trim()) continue;
     if (/status|state|filter/i.test(id)) statusFilter = value.trim().toLowerCase();
-    else if (/search|query|keyword/i.test(id)) query = value.trim();
+    else if (!query) query = value.trim();
   }
 
   const needle = normalize(query);

@@ -1,6 +1,5 @@
 import { absoluteSiteUrl, siteConfig } from "../../lib/site-config";
 import { loadPageContent } from "../../lib/content-loader";
-import { normalizeContractText } from "../../components/site/contract-text.ts";
 
 export const dynamic = "force-static";
 
@@ -12,7 +11,7 @@ export const dynamic = "force-static";
 // locale pages are translations of these same pages, and hreflang (not this
 // map) is how engines pick the language variant.
 function inline(text: string): string {
-  return normalizeContractText(text.replace(/\s+/g, " ").trim());
+  return text.replace(/\s+/g, " ").trim();
 }
 
 export async function GET(): Promise<Response> {

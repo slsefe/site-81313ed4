@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { siteConfig, findRoute, isPreviewDeployment } from "@/lib/site-config";
 import { loadPageContent } from "@/lib/content-loader";
 import { PageRenderer } from "@/components/PageRenderer";
-import { normalizeContractText } from "@/components/site/contract-text";
 
 const homeRoute = findRoute("/") ?? siteConfig.routes[0];
 
@@ -11,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     // The same chain PageRenderer uses for pageTitle/pageDescription.
     title: content.title || homeRoute.title || content.h1,
-    description: normalizeContractText(content.description || homeRoute.description || content.heroText || content.h1).slice(0, 300),
+    description: (content.description || homeRoute.description || content.heroText || content.h1).slice(0, 300),
     robots: isPreviewDeployment()
       ? { index: false, follow: false }
       : { index: homeRoute.index, follow: true },
