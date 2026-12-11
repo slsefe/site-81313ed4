@@ -77,7 +77,7 @@ export default function GuideDoc({ route, content, config }: NativeRouteProps) {
                 <div className="faq doc-items">
                   <dl>
                     {section.items.map((item) => (
-                      <div key={item.title}>
+                      <div key={item.title} id={item.id}>
                         <dt>{item.title}</dt>
                         <dd>
                           <Md text={item.body} />
