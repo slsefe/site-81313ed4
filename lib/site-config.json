@@ -380,6 +380,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/indices/hang-seng/",
+      "contentKey": "indices-hang-seng",
+      "role": "detail",
+      "title": "恒生指数市盈率与历史估值百分位查询",
+      "description": "恒生指数当前市盈率、市净率与历史百分位速查，读法与沪深300、中证500口径差异，港股通与汇率影响，及跟踪基金的定投参考。",
+      "index": true,
+      "navLabel": "恒生指数",
+      "lastModified": "2026-12-11",
+      "canonical": "/indices/hang-seng/"
     }
   ],
   "nav": [
@@ -2136,6 +2147,10 @@
         {
           "label": "中证500",
           "href": "/indices/csi500/"
+        },
+        {
+          "label": "恒生指数",
+          "href": "/indices/hang-seng/"
         },
         {
           "label": "价格",
