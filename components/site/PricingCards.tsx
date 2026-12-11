@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { trackEvent } from "@/lib/track";
 import RealStatsLine from "@/components/site/RealStatsLine";
+import { Md } from "@/components/site/Md";
 
 export type PlanCard = {
   key: string; // "free" | "pro" | "proYearly"
@@ -72,7 +73,9 @@ export default function PricingCards({
               </div>
               {c.sub ? <div className="price-sub">{c.sub}</div> : null}
               {c.save ? <div className="price-save">{c.save}</div> : null}
-              <p className="plan-desc">{c.body}</p>
+              <p className="plan-desc">
+                <Md text={c.body} />
+              </p>
               {c.features && c.features.length > 0 ? (
                 <ul className="plan-features">
                   {c.features.map((feature) => (
