@@ -12,6 +12,7 @@ import DisclaimerPage from "./DisclaimerPage";
 import FangfaPage from "./FangfaPage";
 import IndicesPage from "./IndicesPage";
 import IndicesCsi500Page from "./IndicesCsi500Page";
+import IndicesCsi1000Page from "./IndicesCsi1000Page";
 import IndicesHangSengPage from "./IndicesHangSengPage";
 import IndicesHs300Page from "./IndicesHs300Page";
 import PricingPage from "./PricingPage";
@@ -38,6 +39,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/fangfa/": FangfaPage,
   "/indices/": IndicesPage,
   "/indices/csi500/": IndicesCsi500Page,
+  "/indices/csi1000/": IndicesCsi1000Page,
   "/indices/hang-seng/": IndicesHangSengPage,
   "/indices/hs300/": IndicesHs300Page,
   "/pricing/": PricingPage,

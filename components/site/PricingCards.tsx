@@ -17,6 +17,7 @@ export type PlanCard = {
   badge: string | null;
   billing: "both" | "month" | "year";
   ctaLabel: string;
+  ctaHref?: string; // non-checkout cards only (免费卡的静默链接); default "/"
   checkout: boolean; // true when this cta is a checkout action
 };
 
@@ -92,7 +93,7 @@ export default function PricingCards({
                   </a>
                 </div>
               ) : (
-                <a className="btn plan-btn" href="/">
+                <a className="btn plan-btn" href={c.ctaHref ?? "/"}>
                   {c.ctaLabel}
                 </a>
               )}

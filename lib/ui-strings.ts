@@ -156,6 +156,8 @@ const primary = {
   paywallResultBulletCompare: "多指数同屏对比 3 → 5 只",
   paywallResultBulletExport: "历史数据导出 每月 30 次",
   paywallResultCta: "开通专业版 — $2.80/月",
+  // 年付卡按钮同样先给入门价（orq_r8pugiu9tq）：年付入门价 $27.80/年。
+  paywallYearlyCta: "按年开通专业版 — $27.80/年",
   // 近 7 天真实结果数（orq_r85v94wv0w）：来自本站自己的事件记录，0 就显示 0。
   statsLabel: "近 7 天真实估值查询结果",
   statsUnit: "次",

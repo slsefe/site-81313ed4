@@ -27,6 +27,7 @@ _(none yet)_
 - 2026-11-29 · QA keeps finding: jtbd-e2e:no-tool-route-completed-a-real-browser-action — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_72f0f246-730-infra-qa)
 
 ## Lessons
+- 2026-12-11 · GuideDoc 条目级锚点：目录跳转目标是 content JSON 里的 section.id 或 items[].id（lib/content.ts 类型已支持 id?: string，GuideDoc.tsx 渲染 id={item.id}）；补锚点时改到描述该内容的真实位置，先全站搜旧 id 确认无引用再改名。 — why: /indices/hang-seng/ 目录 #how-to-read、#hk-connect-and-fx 无对应渲染位置，平台 re-check 提出；同法适用于所有 GuideDoc 页的目录跳转。 (from run_f753a313-e5b)
 - 2026-12-10 · 更正早前条目：本站定价契约是美元显示价 $0 / $2.80/月 / $27.80/年（年付折合 $2.32/月），backend/api.mjs 的 GET /api/pay/plan 与 content/pricing.json、lib/ui-strings.ts、JSON-LD（priceCurrency: USD）必须同组数字；站点页面不写 ¥ 等价价，页面上每个套餐只报契约里的价。 — why: factory_qa_copy 的 pricing_off_contract 明确按 $2.80/$27.80 判定契约；run_371e863b 的 ¥ 印象与后端实现不符，2026-12-10 已把全部显示价改回 USD 契约值。 (from run_78c855a8-00a)
 - 2026-12-10 · 全站价格一律按契约显示价渲染：¥0、¥20/月、¥199/年（年付折合 ¥16.6/月），不出现 $2.80/$27.80/$2.32 美元计价——content/pricing.json、lib/ui-strings.ts、Product schema（priceCurrency CNY）三处都要一致。 — why: 契约 mon-impl-3/mon-accept-3 明确「结账金额为 ¥20/¥199 人民币」；QA run_371e863b 判 $2.80 与契约冲突为阻断；2026-12-10 一轮误把价格改回 USD 已全部回退。 (from run_78c855a8-00a)
 - 2026-12-10 · check_design 的 dataset-query 绑定 params 必须用 {"source":"<节id>"}（如 "index-table"），不能用自造的 "dataset" 键——绑定被注册表拒收时 tool 节点会报「places no tool」，与树内容矛盾，误判为组合问题。 — why: run 本站设计阶段烧了 7 次 check 才定位：/indices/ 树里明明有 tool 节点仍报错，改 params.source 后一次通过。 (from run_e51c71bd-40e-design)

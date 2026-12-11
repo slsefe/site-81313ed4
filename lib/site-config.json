@@ -391,6 +391,17 @@
       "navLabel": "恒生指数",
       "lastModified": "2026-12-11",
       "canonical": "/indices/hang-seng/"
+    },
+    {
+      "path": "/indices/csi1000/",
+      "contentKey": "indices-csi1000",
+      "role": "detail",
+      "title": "宽基指数基金数据网站：中证1000市盈率与历史百分位查询",
+      "description": "免登录免费查询中证1000指数当前的市盈率与市净率，并看它处于近10年历史估值的什么百分位。数据日期、计算口径与样本范围印在页面首屏，可自行核对；页内还讲清PE怎么算、小盘宽基估值为何波动更大，以及与沪深300、中证500的定位差异。",
+      "index": true,
+      "navLabel": "中证1000估值",
+      "lastModified": "2026-12-11",
+      "canonical": "/indices/csi1000/"
     }
   ],
   "nav": [
@@ -2151,6 +2162,10 @@
         {
           "label": "恒生指数",
           "href": "/indices/hang-seng/"
+        },
+        {
+          "label": "中证1000",
+          "href": "/indices/csi1000/"
         },
         {
           "label": "价格",

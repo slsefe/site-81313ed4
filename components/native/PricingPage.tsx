@@ -38,7 +38,10 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
       badge: null,
       billing: "both",
       features: FREE_FEATURES,
-      ctaLabel: ctas[0]?.label ?? t.quietCtaTable,
+      // 免费卡不卖：按钮走「先看免费估值表」静默链接（ctas[1]），不再是
+      // 付费按钮（orq_r8pugiu9tq：付费按钮才给入门价，免费按钮不冒充付费）。
+      ctaLabel: ctas[1]?.label ?? t.quietCtaTable,
+      ctaHref: ctas[1]?.href ?? "/indices/",
       checkout: false,
     },
     {
@@ -52,7 +55,8 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
       badge: t.planBadge,
       billing: "month",
       features: PRO_FEATURES,
-      ctaLabel: ctas[1]?.label ?? "",
+      // 每个付费按钮先给入门价（orq_r8pugiu9tq）：月付 $2.80/月。
+      ctaLabel: t.paywallResultCta,
       checkout: true,
     },
     {
@@ -68,7 +72,8 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
       // 年付卡不再逐条重复月付权益（内容查重）：对照表与月付卡已逐项列出，
       // 这里只保留「与月付内容相同」的一句话说明。
       features: [],
-      ctaLabel: ctas[2]?.label ?? "",
+      // 年付卡同样先给入门价（orq_r8pugiu9tq）：$27.80/年。
+      ctaLabel: t.paywallYearlyCta,
       checkout: true,
     },
   ];
