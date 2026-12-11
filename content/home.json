@@ -19,7 +19,7 @@
     {
       "id": "valuation-table",
       "title": "核心宽基指数估值快照",
-      "body": "下表是核心宽基指数的最新估值快照：市盈率、市净率及其近 10 年历史百分位，数据日期 2026-11-27。百分位回答的问题是「现价对应估值在历史上比多少时间贵」，越低代表相对自身历史越便宜。",
+      "body": "下表是核心宽基指数的最新估值快照：市盈率、市净率及其近 10 年历史百分位，数据日期 2026-12-11。百分位回答的问题是「现价对应估值在历史上比多少时间贵」，越低代表相对自身历史越便宜。",
       "items": [
         {
           "title": "同一周为什么不同网站的数字不一样",
@@ -31,7 +31,7 @@
         }
       ],
       "table": {
-        "caption": "核心宽基指数市盈率与近 10 年百分位（数据日 2026-11-27）",
+        "caption": "核心宽基指数市盈率与近 10 年百分位（数据日 2026-12-11）",
         "columns": [
           "指数",
           "代码",
@@ -45,106 +45,106 @@
             "cells": [
               "沪深300",
               "000300",
-              "13.64",
-              "69.0%",
-              "1.35",
-              "24.3%"
+              "13.37",
+              "63.6%",
+              "1.33",
+              "18.5%"
             ],
             "status": "working",
             "recordKey": "idx-hs300",
             "evidenceRefs": [
               "ev_035"
             ],
-            "observedAt": "2026-11-28",
+            "observedAt": "2026-12-11",
             "sourceUrl": "https://baifenwei.com/"
           },
           {
             "cells": [
               "中证500",
               "000905",
-              "26.92",
-              "57.7%",
-              "1.97",
-              "54.1%"
+              "27.63",
+              "60.6%",
+              "2.02",
+              "58.8%"
             ],
             "status": "working",
             "recordKey": "idx-csi500",
             "evidenceRefs": [
               "ev_035"
             ],
-            "observedAt": "2026-11-28",
+            "observedAt": "2026-12-11",
             "sourceUrl": "https://baifenwei.com/"
           },
           {
             "cells": [
               "上证50",
               "000016",
-              "12.05",
-              "92.1%",
-              "1.27",
-              "62.0%"
+              "11.79",
+              "85.5%",
+              "1.24",
+              "51.0%"
             ],
             "status": "working",
             "recordKey": "idx-sse50",
             "evidenceRefs": [
               "ev_035"
             ],
-            "observedAt": "2026-11-28",
+            "observedAt": "2026-12-11",
             "sourceUrl": "https://baifenwei.com/"
           },
           {
             "cells": [
               "中证800",
               "000906",
-              "15.06",
-              "65.3%",
-              "1.44",
-              "29.4%"
+              "14.89",
+              "62.9%",
+              "1.42",
+              "25.5%"
             ],
             "status": "working",
             "recordKey": "idx-csi800",
             "evidenceRefs": [
               "ev_035"
             ],
-            "observedAt": "2026-11-28",
+            "observedAt": "2026-12-11",
             "sourceUrl": "https://baifenwei.com/"
           },
           {
             "cells": [
               "中证1000",
               "000852",
-              "35.71",
-              "35.6%",
-              "1.87",
-              "8.1%"
+              "36.71",
+              "44.2%",
+              "1.93",
+              "11.0%"
             ],
             "status": "working",
             "recordKey": "idx-csi1000",
             "evidenceRefs": [
               "ev_035"
             ],
-            "observedAt": "2026-11-28",
+            "observedAt": "2026-12-11",
             "sourceUrl": "https://baifenwei.com/"
           },
           {
             "cells": [
               "创业板指",
               "399006",
-              "27.45",
-              "6.8%",
-              "3.86",
-              "17.2%"
+              "26.17",
+              "4.4%",
+              "3.68",
+              "13.5%"
             ],
             "status": "working",
             "recordKey": "idx-chinext",
             "evidenceRefs": [
               "ev_035"
             ],
-            "observedAt": "2026-11-28",
+            "observedAt": "2026-12-11",
             "sourceUrl": "https://baifenwei.com/"
           }
         ],
-        "lastCheckedAt": "2026-11-28"
+        "lastCheckedAt": "2026-12-12"
       }
     },
     {

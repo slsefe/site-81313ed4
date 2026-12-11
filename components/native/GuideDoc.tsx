@@ -44,6 +44,12 @@ function DocTable({ table }: { table: PageTable }) {
           ))}
         </tbody>
       </table>
+      {table.lastCheckedAt ? (
+        <p className="tablenote">
+          最后更新：
+          <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt.slice(0, 10)}</time>
+        </p>
+      ) : null}
     </>
   );
 }
