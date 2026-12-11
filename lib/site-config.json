@@ -2192,6 +2192,7 @@
     }
   ],
   "footerNote": "本站为独立运营的数据查询工具，与任何指数编制机构或基金公司无关；全部估值数据仅供学习参考，不构成投资建议。数据每周人工核验一次，以页面标注的数据日期为准。",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -2199,7 +2200,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-9TWCV8T32S"
   }

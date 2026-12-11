@@ -1,6 +1,8 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { trackEvent } from "@/lib/track";
+import RealStatsLine from "@/components/site/RealStatsLine";
 
 export type PlanCard = {
   key: string; // "free" | "pro" | "proYearly"
@@ -27,6 +29,11 @@ export default function PricingCards({
   defaultBilling: "month" | "year";
 }) {
   const [billing, setBilling] = useState<"month" | "year">(defaultBilling);
+  // Funnel step「看到付费卡」(orq_ra3sgzp1p1): the pricing offer was rendered
+  // for this visitor — measured, not assumed.
+  useEffect(() => {
+    trackEvent("pricing-card-seen", { billing: defaultBilling });
+  }, [defaultBilling]);
   return (
     <div>
       <div className="billing" role="group" aria-label={t.billingLabel}>
@@ -96,6 +103,7 @@ export default function PricingCards({
           {t.refundLinkText}
         </a>
       </p>
+      <RealStatsLine strings={t} />
     </div>
   );
 }

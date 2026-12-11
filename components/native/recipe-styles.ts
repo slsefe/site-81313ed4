@@ -240,6 +240,9 @@ table.compare-tbl td:first-child{color:var(--muted);white-space:nowrap}
 .faq dt{font-weight:700;font-size:16px;margin-top:var(--sp3)}
 .faq dd{margin:4px 0 0;font-size:16px;color:var(--text)}
 .paynote{font-size:13px;color:var(--muted);margin-top:var(--sp3)}
+.stats-line{font-size:13px;color:var(--muted);margin-top:var(--sp2)}
+.stats-line strong{color:var(--text);font-weight:600}
+.stats-line .stats-note{margin-left:var(--sp2)}
 /* contact */
 .contact-hero{padding-top:var(--sp5)}
 .contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--sp5);margin-top:var(--sp4)}

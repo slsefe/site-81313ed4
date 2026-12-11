@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { isPreviewDeployment } from "@/lib/site-config";
+import { buildEnvironment } from "@/lib/site-config";
 
 // Site-wide first-party analytics beacon.
 //
@@ -45,8 +45,10 @@ export function PageViewBeacon() {
   }
 
   useEffect(() => {
-    // Preview deployments (and dev, where the build env is unset) stay dark.
-    if (isPreviewDeployment()) return;
+    // Every build records, labelled with the compile it came from: the
+    // production build beacons environment "production", the preview and dev
+    // builds "preview", so QA traffic never reads as a visit while the
+    // "visit" funnel step is still proven by the checker on any build.
     if (reportedPaths.has(location.pathname)) return;
     reportedPaths.add(location.pathname);
     try {
@@ -55,7 +57,7 @@ export function PageViewBeacon() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           name: "page_view",
-          environment: "production",
+          environment: buildEnvironment(),
           path: location.pathname,
           props: {},
         }),

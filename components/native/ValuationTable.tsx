@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { capabilityById, capabilityRunners } from "@/lib/capabilities";
 import type { PageTable } from "@/lib/content";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { trackEvent } from "@/lib/track";
 
 // The first-screen tool: ten broad-based indices, one per row, with PE/PB,
 // their 10-year percentile bands (cool = cheap, warm = expensive), a market
@@ -192,14 +193,8 @@ function bandColor(pct: number): string {
   return `rgb(${mix[0]}, ${mix[1]}, ${mix[2]})`;
 }
 
-function trackEvent(name: string, props?: Record<string, unknown>) {
-  try {
-    const body = JSON.stringify({ name, props: props ?? {}, path: typeof location !== "undefined" ? location.pathname : "" });
-    window.fetch("/api/_site/events", { method: "POST", headers: { "content-type": "application/json" }, body, keepalive: true }).catch(() => {});
-  } catch {
-    /* telemetry is fire-and-forget */
-  }
-}
+// trackEvent comes from @/lib/track (shared beacon, carries environment —
+// orq_ra3sgzp1p1): one sender, no per-component copies to drift.
 
 export type ValuationTableProps = {
   table: PageTable;
@@ -511,6 +506,9 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
     setQueriedKey(row.key);
     setExpanded(row.key);
     trackEvent("valuation-query-run", { code: row.code, window: win, via: "row-query" });
+    // Funnel step「拿到结果」(orq_ra3sgzp1p1): the queried index's detail card
+    // is bound from this row — a real, shown result.
+    trackEvent("valuation-result-shown", { code: row.code, window: win });
   }
 
   function queryFromSearch() {

@@ -144,8 +144,15 @@ const primary = {
   checkoutPending: "支付通道接入后即可开通",
   checkoutPendingYearly: "支付通道接入后按年结算开通",
   checkoutPendingCta: "支付通道正在接入，如有疑问请通过联系页咨询",
-  payAlipayNote: "支持支付宝（通道办理中，暂不收取任何费用）",
+  // 信任行（orq_r85v94wv0w）：写清退款与取消，不编造退款承诺——尚未收费就是
+  // 不收费；开通后可随时取消、不扣下一期，退款规则随价格一同公布。
+  payAlipayNote:
+    "本站现在尚未开通收费，不会收取任何费用，也没有任何自动扣款；收费开通后将支持支付宝付款，可随时取消，取消后已付费权益保留到当期结束、不再扣下一期费用。",
   refundLinkText: "退款与取消说明",
+  // 近 7 天真实结果数（orq_r85v94wv0w）：来自本站自己的事件记录，0 就显示 0。
+  statsLabel: "近 7 天真实估值查询结果",
+  statsUnit: "次",
+  statsNote: "数字来自本站自己的事件记录，0 就是 0；本站不编造评价、用户数或结果数。",
   // legal pages
   docBack: "回到估值总表",
   docFaqHeading: "常见问答",

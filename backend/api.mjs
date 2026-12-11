@@ -300,12 +300,26 @@ async function handleEvents(request, env) {
   if (!body || typeof body !== "object") return new Response(null, { status: 204 });
   const name = typeof body.name === "string" ? body.name.slice(0, 80) : null;
   const path = typeof body.path === "string" ? body.path.slice(0, 200) : null;
+  // P26: the environment the beacon says it came from is stored, never
+  // dropped — it is how production visits stay separable from preview/QA rows.
+  const environment = body.environment === "production" || body.environment === "preview" ? body.environment : null;
   const payload = JSON.stringify(body.props ?? {}).slice(0, 2000);
   await env.DB
-    .prepare("INSERT INTO site_events (created_at, path, name, payload) VALUES (?1, ?2, ?3, ?4)")
-    .bind(new Date().toISOString(), path, name, payload)
+    .prepare("INSERT INTO site_events (created_at, path, name, payload, environment) VALUES (?1, ?2, ?3, ?4, ?5)")
+    .bind(new Date().toISOString(), path, name, payload, environment)
     .run();
   return new Response(null, { status: 204 });
+}
+
+// Real usage counts for the past 7 days, read straight from site_events: the
+// pricing page shows them beside the offer, so the trust line is the site's
+// own measured number — 0 stays 0, nothing is invented.
+async function handleStats(env) {
+  const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const count = async (name) =>
+    (await env.DB.prepare("SELECT COUNT(*) AS n FROM site_events WHERE name = ?1 AND created_at >= ?2").bind(name, weekAgo).first())?.n ?? 0;
+  const [results7d, visits7d] = await Promise.all([count("valuation-result-shown"), count("page_view")]);
+  return { ok: true, window: "7d", results7d, visits7d };
 }
 
 async function handleLogout(request, env) {
@@ -686,6 +700,7 @@ async function handleApi(request, env) {
   try {
     if (route === "POST /api/_site/contact") return send(await handleContact(request, env));
     if (route === "POST /api/_site/events") return send(await handleEvents(request, env));
+    if (route === "GET /api/_site/stats") return send(json(await handleStats(env)));
     if (route === "GET /api/auth/me") return send(await handleMe(request, env));
     if (route === "GET /api/auth/google/start") return send(await handleGoogleStart(request, env));
     if (route === "GET /api/auth/google/callback") return send(await handleGoogleCallback(request, env));
@@ -710,8 +725,9 @@ async function handleApi(request, env) {
     if (route === "POST /api/pay/webhook") return send(json({ ok: false, error: "payments_not_connected", message: "支付通道尚未接入" }, 503));
     return send(json({ ok: false, error: "not_found" }, 404));
   } catch (error) {
+    // No silent swallow, not even for beacons: a dropped event is traffic the
+    // funnel never counted (P26). Failures surface as 500 so they are visible.
     console.error(`api-error ${route}: ${error?.message ?? error}`);
-    if (url.pathname.startsWith("/api/_site/events")) return new Response(null, { status: 204 });
     return send(json({ ok: false, error: "server_error" }, 500));
   }
 }

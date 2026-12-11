@@ -239,6 +239,15 @@ export function isPreviewDeployment(): boolean {
   return process.env.NEXT_PUBLIC_BUILD_ENV !== "production";
 }
 
+/** The funnel's environment label: the explicit production compile is
+ *  "production", every other build (preview workers.dev, dev) is "preview".
+ *  Every first-party beacon (PageViewBeacon, lib/track) sends it and the
+ *  Worker stores it on each site_events row, so QA traffic never reads as a
+ *  visit and no send path drops the field. No identifier or key is read here. */
+export function buildEnvironment(): "production" | "preview" {
+  return process.env.NEXT_PUBLIC_BUILD_ENV === "production" ? "production" : "preview";
+}
+
 export function absoluteSiteUrl(path: string): string {
   let pathname = path || "/";
   try {
