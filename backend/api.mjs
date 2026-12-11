@@ -304,10 +304,17 @@ async function handleEvents(request, env) {
   // dropped — it is how production visits stay separable from preview/QA rows.
   const environment = body.environment === "production" || body.environment === "preview" ? body.environment : null;
   const payload = JSON.stringify(body.props ?? {}).slice(0, 2000);
-  await env.DB
-    .prepare("INSERT INTO site_events (created_at, path, name, payload, environment) VALUES (?1, ?2, ?3, ?4, ?5)")
-    .bind(new Date().toISOString(), path, name, payload, environment)
-    .run();
+  // Analytics is fire-and-forget: a write that fails (the store not migrated
+  // yet, a transient D1 error) must never answer 500 and break the page or a
+  // tool press — the event is lost, the request still succeeds.
+  try {
+    await env.DB
+      .prepare("INSERT INTO site_events (created_at, path, name, payload, environment) VALUES (?1, ?2, ?3, ?4, ?5)")
+      .bind(new Date().toISOString(), path, name, payload, environment)
+      .run();
+  } catch (err) {
+    console.error("api-error POST /api/_site/events (write skipped):", err?.message ?? err);
+  }
   return new Response(null, { status: 204 });
 }
 
@@ -315,11 +322,18 @@ async function handleEvents(request, env) {
 // pricing page shows them beside the offer, so the trust line is the site's
 // own measured number — 0 stays 0, nothing is invented.
 async function handleStats(env) {
-  const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-  const count = async (name) =>
-    (await env.DB.prepare("SELECT COUNT(*) AS n FROM site_events WHERE name = ?1 AND created_at >= ?2").bind(name, weekAgo).first())?.n ?? 0;
-  const [results7d, visits7d] = await Promise.all([count("valuation-result-shown"), count("page_view")]);
-  return { ok: true, window: "7d", results7d, visits7d };
+  // When the event store is unreachable, answer ok:false — the pricing page
+  // then shows no number at all. It never shows a 0 that was not measured.
+  try {
+    const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const count = async (name) =>
+      (await env.DB.prepare("SELECT COUNT(*) AS n FROM site_events WHERE name = ?1 AND created_at >= ?2").bind(name, weekAgo).first())?.n ?? 0;
+    const [results7d, visits7d] = await Promise.all([count("valuation-result-shown"), count("page_view")]);
+    return { ok: true, window: "7d", results7d, visits7d };
+  } catch (err) {
+    console.error("api-error GET /api/_site/stats:", err?.message ?? err);
+    return { ok: false, window: "7d" };
+  }
 }
 
 async function handleLogout(request, env) {
