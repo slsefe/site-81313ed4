@@ -149,6 +149,13 @@ const primary = {
   payAlipayNote:
     "本站现在尚未开通收费，不会收取任何费用，也没有任何自动扣款；收费开通后将支持支付宝付款，可随时取消，取消后已付费权益保留到当期结束、不再扣下一期费用。",
   refundLinkText: "退款与取消说明",
+  // 结果后强付费卡（orq_r9jt9lriag）：估值详情出结果后紧接一张入门价卡；
+  // 权益只写契约内的三项，不编造评价、用户数、倒计时或退款承诺。
+  paywallResultTitle: "看完估值，把判断管起来",
+  paywallResultBulletFavs: "自选收藏 5 → 50 只",
+  paywallResultBulletCompare: "多指数同屏对比 3 → 5 只",
+  paywallResultBulletExport: "历史数据导出 每月 30 次",
+  paywallResultCta: "开通专业版 — $2.80/月",
   // 近 7 天真实结果数（orq_r85v94wv0w）：来自本站自己的事件记录，0 就显示 0。
   statsLabel: "近 7 天真实估值查询结果",
   statsUnit: "次",

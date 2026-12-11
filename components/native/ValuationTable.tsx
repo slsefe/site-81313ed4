@@ -5,6 +5,7 @@ import { capabilityById, capabilityRunners } from "@/lib/capabilities";
 import type { PageTable } from "@/lib/content";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { trackEvent } from "@/lib/track";
+import { OfferCard, PaywallMoments } from "@/components/Paywall";
 
 // The first-screen tool: ten broad-based indices, one per row, with PE/PB,
 // their 10-year percentile bands (cool = cheap, warm = expensive), a market
@@ -916,6 +917,18 @@ function FragmentRow(props: {
                 <p className="trend-note">{t.trendNote}</p>
                 <p className="trend-source">{t.trendSource}</p>
               </div>
+              {/* 结果后强付费卡（orq_r9jt9lriag，实验 result-offercard-v1）：用户刚感到价值的时刻
+                  紧接一张入门价卡；标准 OfferCard（moment="result"），权益只写契约内三项，放在
+                  PaywallMoments 注册表里（一刻一卡：同一时间只有一条详情展开，不会出现第二张）。
+                  卡紧接结果内容之下，在详情行内展开，不遮挡、不推动上方工具与查询主按钮。 */}
+              <PaywallMoments>
+                <OfferCard
+                  moment="result"
+                  offer={{ id: "pro", tierId: "pro", button: t.paywallResultCta, terms: null, href: "/api/pay/checkout?plan=pro" }}
+                  title={t.paywallResultTitle}
+                  bullets={[t.paywallResultBulletFavs, t.paywallResultBulletCompare, t.paywallResultBulletExport]}
+                />
+              </PaywallMoments>
             </div>
           </td>
         </tr>
