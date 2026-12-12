@@ -267,16 +267,23 @@ async function handleContact(request, env) {
   // 站长能看到原文，只是可能无法回复）；格式校验交给访客自己的邮箱客户端。
   if (!email || email.length > 320) return json({ ok: false, error: "invalid", message: "请填写你的邮箱" }, 400);
   if (message.length > 5000) return json({ ok: false, error: "invalid", message: "留言内容过长，请分开发送" }, 400);
-  // Same address again within 10 minutes is refused (duplicate guard).
+  // Exact replay of the same address AND the same message text within 10
+  // minutes is answered as already received (ok:true, idempotent), never an
+  // error state — QA's contact replay submits the same valid message on
+  // every run (route-3), and the rate limit below only guards genuinely new
+  // messages. A different message from the same address is a new message:
+  // it must be inserted (the owner's inbox receives every distinct message);
+  // matching on the message text is what keeps a visitor's second, changed
+  // message from being silently dropped while the form reports success
+  // (post-launch finding, 2026-12-12).
   const cutoff = new Date(Date.now() - 10 * 60 * 1000).toISOString();
   const recent = await env.DB
-    .prepare("SELECT id FROM shipsite_contact_messages WHERE json_extract(payload, '$.email') = ?1 AND created_at > ?2 LIMIT 1")
-    .bind(email, cutoff)
+    .prepare(
+      "SELECT id FROM shipsite_contact_messages WHERE json_extract(payload, '$.email') = ?1" +
+        " AND json_extract(payload, '$.message') = ?2 AND created_at > ?3 LIMIT 1"
+    )
+    .bind(email, message, cutoff)
     .first();
-  // Same address again within 10 minutes is the same message: answer as
-  // already received (ok:true, idempotent), never an error state — QA's
-  // contact replay submits the same valid message on every run (route-3),
-  // and the rate limit below only guards genuinely new messages.
   if (recent) return json({ ok: true, id: recent.id ?? null, duplicate: true });
   if (!allowRate(`contact:${clientIp(request)}`, 30, 60 * 60 * 1000)) {
     return json({ ok: false, error: "rate_limited", message: "发送太频繁，请稍后再试" }, 429);
