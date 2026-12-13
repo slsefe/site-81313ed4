@@ -74,9 +74,6 @@ export default function PricingCards({
               </div>
               {c.sub ? <div className="price-sub">{c.sub}</div> : null}
               {c.save ? <div className="price-save">{c.save}</div> : null}
-              <p className="plan-desc">
-                <Md text={c.body} />
-              </p>
               {c.features && c.features.length > 0 ? (
                 <ul className="plan-features">
                   {c.features.map((feature) => (
@@ -101,6 +98,22 @@ export default function PricingCards({
           );
         })}
       </div>
+      {/* 契约说明文字（每档一句）不放回 1/3 宽的卡片列：说明是阅读文字，
+          全宽排才有 45–90 字的行长（post-launch finding 2）。 */}
+      {cards.some((c) => c.body) ? (
+        <div className="plan-descs">
+          {cards.map((c) =>
+            c.body ? (
+              <div key={c.key}>
+                <div className="plan-name">{c.name}</div>
+                <p className="plan-desc">
+                  <Md text={c.body} />
+                </p>
+              </div>
+            ) : null
+          )}
+        </div>
+      ) : null}
       <p className="paynote">
         {t.payAlipayNote}{" "}
         <a className="qlink" href="#faq">

@@ -27,7 +27,7 @@ type IndexRow = {
   temp: string;
 };
 
-type SortKey = "index" | "pe" | "pePct" | "pb" | "pbPct" | "temp";
+type SortKey = "index" | "pe" | "pePct" | "pb" | "pbPct";
 
 // Only the 10-year window is verified against the frozen weekly snapshot so
 // far; the other windows stay disabled and labelled 核验中 instead of being
@@ -47,7 +47,6 @@ const MARKETS = [
   { value: "hk", labelKey: "marketHK" },
 ] as const;
 
-const TEMP_RANK: Record<string, number> = { 极冷: 0, 偏冷: 1, 正常: 2, 偏热: 3, 极热: 4 };
 
 // 预注水兜底：静态页在 React 水合完成前就可点（预览冷启动时 JS 还在路上，
 // 访客的头几次点击会落在没有任何处理器的 HTML 上而丢失）。水合前，本模块
@@ -110,7 +109,34 @@ function toNumber(raw?: string): number | null {
 
 function deriveRow(row: PageTable["rows"][number]): IndexRow {
   const cells = row.cells;
+  // Two row shapes exist in the snapshots:
+  // 6 cells [名称, 代码, PE, PE分位, PB, PB分位] (current content/home.json),
+  // 5 cells [名称（代码）, PE, PE分位, PB, PB分位, 温度] (legacy). Detect the
+  // shape from cell 1 being a bare index code so name, code, market and every
+  // stat land in the right column (post-launch finding: a 6-cell row read as
+  // the legacy shape rendered 沪深300 as its own code and every number one
+  // cell left, with "—" and 港股 where real values belong).
   const head = cells[0] ?? "";
+  if (/^\d{4,6}$/.test(cells[1] ?? "")) {
+    const code = (cells[1] ?? "").trim();
+    return {
+      key: row.recordKey ?? code,
+      name: head.trim(),
+      code,
+      market: /^[0-9]/.test(code) ? "cn" : "hk",
+      dataDate: row.recordKey?.match(/(\d{4}-\d{2}-\d{2})$/)?.[1] ?? row.observedAt ?? "",
+      // Normalize the 6-cell shape to the internal cells layout every renderer
+      // reads ([名称（代码）, PE, PE分位, PB, PB分位]): leaving the raw cells
+      // here put the bare code in the PE column and shifted every number one
+      // cell left (post-launch finding 6).
+      cells: [`${head.trim()}（${code}）`, cells[2] ?? "", cells[3] ?? "", cells[4] ?? "", cells[5] ?? "", ""],
+      pe: toNumber(cells[2]),
+      pePct: toNumber(cells[3]),
+      pb: toNumber(cells[4]),
+      pbPct: toNumber(cells[5]),
+      temp: "",
+    };
+  }
   const parsed = /^([^（]+)（([^）]+)）$/.exec(head);
   const name = parsed ? parsed[1].trim() : head;
   const code = parsed ? parsed[2].trim() : head;
@@ -138,7 +164,8 @@ function localFilter(rows: PageTable["rows"], query: string): PageTable["rows"] 
   if (!q) return rows;
   return rows.filter((row) => {
     const head = (row.cells?.[0] ?? "").toLowerCase();
-    return head.includes(q) || (row.recordKey ?? "").toLowerCase().includes(q);
+    const code = (row.cells?.[1] ?? "").toLowerCase();
+    return head.includes(q) || code.includes(q) || (row.recordKey ?? "").toLowerCase().includes(q);
   });
 }
 
@@ -208,6 +235,9 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
   const [query, setQuery] = useState("");
   const [win, setWin] = useState("10y");
   const [market, setMarket] = useState("all");
+  // 时间窗与市场筛选折叠在「更多选项」后（P5：首屏只留输入、主按钮与最常用
+  // 设置），默认收起（post-launch finding 4）。
+  const [moreOpen, setMoreOpen] = useState(false);
   const [sort, setSort] = useState<{ key: SortKey; dir: "asc" | "desc" } | null>(null);
   // Filter state only: what the capability-runner effect is doing (idle /
   // working / empty). The tool's success state is never stored here — it is
@@ -244,7 +274,6 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
           case "pePct": return r.pePct ?? Number.POSITIVE_INFINITY;
           case "pb": return r.pb ?? Number.POSITIVE_INFINITY;
           case "pbPct": return r.pbPct ?? Number.POSITIVE_INFINITY;
-          case "temp": return TEMP_RANK[r.temp] ?? 2;
           case "index": return 0;
         }
       };
@@ -254,9 +283,9 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
   }, [rawDerived, market, sort]);
 
   const summary = useMemo(() => {
-    const rank = (temp: string) => TEMP_RANK[temp] ?? 2;
-    const low = allRows.filter((r) => rank(r.temp) <= 1).length;
-    const high = allRows.filter((r) => rank(r.temp) >= 3).length;
+    // 低估/高估按 PE 分位带统计（<30% / ≥70%），与表格里每行的分位徽章同一口径（D05）。
+    const low = allRows.filter((r) => r.pePct != null && r.pePct < 30).length;
+    const high = allRows.filter((r) => r.pePct != null && r.pePct >= 70).length;
     const pcts = allRows.map((r) => r.pePct).filter((v): v is number => v != null).sort((a, b) => a - b);
     const mid = pcts.length % 2 === 1 ? pcts[(pcts.length - 1) / 2] : pcts.length ? (pcts[pcts.length / 2 - 1] + pcts[pcts.length / 2]) / 2 : 0;
     // 每个百分位输出都带 % 号（D05）：汇总里的分位中位数也不例外。
@@ -470,21 +499,17 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
 
   // chipFor(temp) was removed: each percentile's chip is generated from that
   // percentile's own value (pctChip above), never from the row temperature.
-  const tempCls = (temp: string): string => {
-    const rank = TEMP_RANK[temp] ?? 2;
-    if (rank <= 1) return "cool";
-    if (rank >= 3) return "warm";
-    return "norm";
-  };
-
-  const columns: Array<{ key: SortKey | "ps"; label: string; sub: string | null; sortable: boolean }> = [
+  // Header labels read the content column names by their real position
+  // ([指数, 代码, 市盈率, PE 10 年分位, 市净率, PB 10 年分位]): the code lives
+  // in the index cell and the snapshots carry no PS or temperature column, so
+  // those two columns are gone — a column that can only render "—" or an
+  // empty readout reads as a broken part (post-launch finding 6).
+  const columns: Array<{ key: SortKey; label: string; sub: string | null; sortable: boolean }> = [
     { key: "index", label: table.columns[0] ?? t.colIndex, sub: null, sortable: true },
-    { key: "pe", label: table.columns[1] ?? t.colPe, sub: t.caliberPe, sortable: true },
-    { key: "pePct", label: table.columns[2] ?? t.colPePct, sub: win === "10y" ? t.caliberPct10y : t.psMissingShort, sortable: true },
-    { key: "pb", label: table.columns[3] ?? t.colPb, sub: t.caliberPe, sortable: true },
-    { key: "pbPct", label: table.columns[4] ?? t.colPbPct, sub: win === "10y" ? t.caliberPct10y : t.psMissingShort, sortable: true },
-    { key: "ps", label: t.colPs, sub: t.psMissingShort, sortable: false },
-    { key: "temp", label: table.columns[5] ?? t.colTemp, sub: null, sortable: true },
+    { key: "pe", label: table.columns[2] ?? t.colPe, sub: t.caliberPe, sortable: true },
+    { key: "pePct", label: table.columns[3] ?? t.colPePct, sub: win === "10y" ? t.caliberPct10y : t.psMissingShort, sortable: true },
+    { key: "pb", label: table.columns[4] ?? t.colPb, sub: t.caliberPe, sortable: true },
+    { key: "pbPct", label: table.columns[5] ?? t.colPbPct, sub: win === "10y" ? t.caliberPct10y : t.psMissingShort, sortable: true },
   ];
 
   const favRows = useMemo(
@@ -558,31 +583,40 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
         <button type="button" className="btn query-cta" data-jtbd-action="query" onClick={queryFromSearch}>
           {t.queryCta}
         </button>
-        <div className="wins" role="group" aria-label={t.windowLabel}>
-          {WINDOWS.map((w) => (
-            <button
-              key={w.value}
-              type="button"
-              className="win"
-              data-window={w.value}
-              aria-pressed={win === w.value}
-              disabled={!w.ready}
-              title={w.ready ? undefined : "该时间窗分位仍在核验中，暂未开放"}
-              onClick={() => setWin(w.value)}
-            >
-              {t[w.labelKey]}
-              {!w.ready ? <span className="win-pending">核验中</span> : null}
-            </button>
-          ))}
-        </div>
-        <div className="wins" role="group" aria-label={t.marketLabel}>
-          {MARKETS.map((m) => (
-            <button key={m.value} type="button" className="win" data-market={m.value} aria-pressed={market === m.value} onClick={() => setMarket(m.value)}>
-              {t[m.labelKey]}
-            </button>
-          ))}
-        </div>
+        {/* 更多选项：时间窗与市场筛选折叠在首屏之外的一个明确开关后（P5；
+            post-launch finding 4），默认收起。 */}
+        <button type="button" className="win more-toggle" aria-expanded={moreOpen} onClick={() => setMoreOpen((v) => !v)}>
+          更多选项{moreOpen ? " ▲" : " ▼"}
+        </button>
       </div>
+      {moreOpen && (
+        <div className="tool-more">
+          <div className="wins" role="group" aria-label={t.windowLabel}>
+            {WINDOWS.map((w) => (
+              <button
+                key={w.value}
+                type="button"
+                className="win"
+                data-window={w.value}
+                aria-pressed={win === w.value}
+                disabled={!w.ready}
+                title={w.ready ? undefined : "该时间窗分位仍在核验中，暂未开放"}
+                onClick={() => setWin(w.value)}
+              >
+                {t[w.labelKey]}
+                {!w.ready ? <span className="win-pending">核验中</span> : null}
+              </button>
+            ))}
+          </div>
+          <div className="wins" role="group" aria-label={t.marketLabel}>
+            {MARKETS.map((m) => (
+              <button key={m.value} type="button" className="win" data-market={m.value} aria-pressed={market === m.value} onClick={() => setMarket(m.value)}>
+                {t[m.labelKey]}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       {win !== "10y" && <p className="toolnote" role="status">{t.windowNote}</p>}
       {favNotice && (
@@ -667,7 +701,6 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
           </thead>
           <tbody>
             {displayed.map((row) => {
-              const tcls = tempCls(row.temp);
               const isFav = favs.includes(row.code);
               const isOpen = expanded === row.key;
               const pctOk = win === "10y" && row.pePct != null;
@@ -679,7 +712,6 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
                   t={t}
                   peChip={pctChip(row.pePct)}
                   pbChip={pctChip(row.pbPct)}
-                  tcls={tcls}
                   isFav={isFav}
                   isOpen={isOpen}
                   isQueried={queriedRow?.key === row.key}
@@ -748,7 +780,6 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
                   <th scope="col">{t.colPePct}</th>
                   <th scope="col">{t.colPb}</th>
                   <th scope="col">{t.colPbPct}</th>
-                  <th scope="col">{t.colTemp}</th>
                 </tr>
               </thead>
               <tbody>
@@ -762,7 +793,6 @@ export default function ValuationTable({ table, title, strings: t }: ValuationTa
                       <td className="num" data-label={t.colPePct}>{row.cells[2]} <span className={`chip ${peChip.cls}`}>{peChip.label}</span></td>
                       <td className="num" data-label={t.colPb}>{row.cells[3]}</td>
                       <td className="num" data-label={t.colPbPct}>{row.cells[4]} <span className={`chip ${pbChip.cls}`}>{pbChip.label}</span></td>
-                      <td data-label={t.colTemp}><span className={`temp temp-${tempCls(row.temp)}`}>{row.temp}</span></td>
                     </tr>
                   );
                 })}
@@ -783,7 +813,6 @@ function FragmentRow(props: {
   t: UiStrings;
   peChip: { cls: string; label: string };
   pbChip: { cls: string; label: string };
-  tcls: string;
   isFav: boolean;
   isOpen: boolean;
   isQueried: boolean;
@@ -795,7 +824,7 @@ function FragmentRow(props: {
   onAlert: () => void;
   bandColor: (pct: number) => string;
 }) {
-  const { row, t, peChip, pbChip, tcls, isFav, isOpen, isQueried, pctOk, pbPctOk, alertBusy, onFav, onQuery, onAlert, bandColor } = props;
+  const { row, t, peChip, pbChip, isFav, isOpen, isQueried, pctOk, pbPctOk, alertBusy, onFav, onQuery, onAlert, bandColor } = props;
   const pePct = row.pePct ?? 0;
   // 分位 = 更便宜交易日的占比，文案直接引用分位值本身（创业板指 6.8% →
   // 「过去约 6.8% 的交易日比这个数字便宜」）。原 100−分位 的反向计算把
@@ -854,14 +883,10 @@ function FragmentRow(props: {
             <span className="miss" title={t.windowNote}>—</span>
           )}
         </td>
-        <td className="num miss" data-label={t.colPs} title={t.psMissingShort}>—</td>
-        <td data-label={t.colTemp}>
-          <span className={`temp temp-${tcls}`}>{row.temp}</span>
-        </td>
       </tr>
       {isOpen && (
         <tr className="detail-row">
-          <td colSpan={7}>
+          <td colSpan={5}>
             <div className="detail" data-output="valuation-query-result" data-tool-output="valuation-query-result" data-query-code={row.code}>
               <div className="detail-head">
                 <h3 className="detail-title">
@@ -885,7 +910,7 @@ function FragmentRow(props: {
                   <div className="statvalue">{row.cells[2] || "—"}</div>
                   <div className="statmeta">
                     {pctOk ? (
-                      <><span className={`chip ${peChip.cls}`}>{peChip.label}</span>，{t.colTemp} {row.temp}，{t.detailCaliber}，{formatMessage(t.detailDataDateFmt, { date: row.dataDate })}</>
+                      <><span className={`chip ${peChip.cls}`}>{peChip.label}</span>，{t.detailCaliber}，{formatMessage(t.detailDataDateFmt, { date: row.dataDate })}</>
                     ) : (
                       <>核验中，暂无数据（{t.detailCaliber}，{formatMessage(t.detailDataDateFmt, { date: row.dataDate })}）</>
                     )}

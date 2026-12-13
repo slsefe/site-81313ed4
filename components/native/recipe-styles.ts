@@ -160,7 +160,7 @@ table.val tbody tr.data-row:hover td{background:var(--row-hover)}
 /* sections below the tool: one spacing token, items as quiet surface cards */
 .below{display:grid;gap:var(--space-section);margin-top:var(--space-section)}
 .below>.below-col{margin-top:0}
-.items-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp3);margin-top:var(--sp3)}
+.items-grid{display:grid;grid-template-columns:1fr;gap:var(--sp3);margin-top:var(--sp3)}
 .items-grid .item{background:var(--surface);border-radius:var(--radius-card);padding:var(--sp3)}
 .items-grid .item h3{font-size:16px}
 .items-grid .item p{font-size:14.5px;color:var(--muted);margin-top:4px}
@@ -168,7 +168,7 @@ table.val tbody tr.data-row:hover td{background:var(--row-hover)}
 .home-faq{margin-top:var(--space-section);max-width:46em}
 .home-faq h2{font-size:24px;margin-bottom:var(--sp2)}
 figure{margin:var(--space-section) 0 0}
-figure img{display:block;width:100%;height:auto;border-radius:var(--radius-card)}
+figure img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;border-radius:var(--radius-card)}
 figcaption{font-size:13px;color:var(--muted);margin-top:6px}
 figcaption .credit{margin-left:8px;opacity:.85}
 figure.tone img{filter:sepia(.12) saturate(.88)}
@@ -191,7 +191,9 @@ tr.detail-row>td{padding:0;border-bottom:1px solid var(--line)}
 .compare th:first-child,.compare td:first-child{text-align:left}
 .compare th{color:var(--muted);font-size:13px;font-weight:500}
 /* sections below */
-.below{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-section);margin-top:var(--space-section)}
+/* post-launch finding 1/2: the two sections stack full width so reading text
+   keeps a 45-90字 measure instead of a narrow side column, and the page loses
+   the depth a guide page carries. */
 .below h2{font-size:24px;margin-bottom:var(--sp2)}
 .proseblock p{margin-bottom:var(--sp2)}
 .note{color:var(--muted);font-size:14px;margin-top:var(--sp2)}
@@ -225,7 +227,9 @@ tr.detail-row>td{padding:0;border-bottom:1px solid var(--line)}
 .price-unit{font-size:14px;color:var(--muted)}
 .price-sub{font-size:13px;color:var(--muted)}
 .price-save{font-size:13px;font-weight:500;color:var(--accent)}
-.plan-desc{font-size:15px;margin-top:6px}
+.plan-desc{font-size:15px}
+.plan-descs{display:grid;gap:var(--sp2);margin-top:var(--sp4)}
+.plan-descs .plan-name{font-size:14px;font-weight:600;margin-bottom:2px}
 .plan-cta{margin-top:auto;padding-top:var(--sp3)}
 .plan-status{font-size:13px;color:var(--muted);margin-top:auto;padding-top:var(--sp3);display:flex;flex-direction:column;gap:4px}
 .compare-block{margin-top:var(--space-section)}
@@ -345,7 +349,7 @@ table.compare-table td:first-child,table.comparetable td:first-child{color:var(-
 .detail-actions .btn{height:38px;padding:0 14px;font-size:14px}
 .detail-actions-note{font-size:13px;color:var(--muted)}
 .export-bar{margin-top:var(--sp2)}
-.export-btn{height:40px;padding:0 16px;font-size:14px}
+.export-btn{height:44px;padding:0 16px;font-size:14px}
 .export-note{font-size:13px;color:var(--muted)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .win:disabled{opacity:.5;cursor:not-allowed;color:var(--muted);background:var(--background);border-color:var(--line-strong)}
@@ -363,4 +367,14 @@ table.val tbody tr.data-row.hit .idx-btn b{color:var(--accent)}
 .detail-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:var(--sp2)}
 .detail-title{font-size:18px}
 .detail-date{font-size:13px;color:var(--muted)}
+/* 首屏一主路径（P19）与主控放大（finding 5）：查询是工具面板的主按钮，
+   撑满与输入框同行的主要空间；时间窗/市场折叠在其后的一个开关里（finding 4） */
+.query-cta{flex:1 1 200px;height:48px;font-size:16px;font-weight:600;letter-spacing:.08em}
+.more-toggle{margin-left:0}
+.tool-more{display:flex;gap:var(--sp3) var(--sp4);flex-wrap:wrap;align-items:center;padding-bottom:var(--sp2)}
+.tool-more .wins{margin-left:0}
+@media (max-width:600px){
+  .query-cta{flex:0 0 auto;width:100%;height:48px;font-size:16px}
+  .export-btn{flex:1 0 auto;min-height:48px;font-size:15px}
+}
 `;
