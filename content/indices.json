@@ -1,8 +1,8 @@
 {
-  "title": "宽基指数基金数据网站的指数估值表：市盈率与历史百分位",
-  "description": "宽基指数基金数据网站的指数估值表：免费查询沪深300、中证500、中证1000等宽基指数的市盈率、市净率与估值百分位，数据每日更新，并附历史百分位的读法与使用提醒。",
+  "title": "指数估值表：11 只宽基指数市盈率与历史百分位",
+  "description": "一张表查沪深300、中证500、中证1000等11只宽基指数的市盈率、市净率与历史百分位；数据每周六人工核验后发布，每行注明数据日期与口径，可自行核对。",
   "h1": "指数估值表：全部宽基指数市盈率与历史百分位",
-  "heroText": "这张指数估值表覆盖沪深300、中证500、中证1000、国证2000等主要宽基指数，每条给出市盈率、市净率及其历史百分位。估值百分位回答一个问题：这个指数现在的价格，处在它自己历史的什么位置。数字只是坐标，不是买入信号；怎么把坐标用起来，[查询指南](/fangfa/)里有完整步骤，[关于本站](/about/)写明数据来源与计算口径。",
+  "heroText": "这一页是本站的指数估值总入口：一张指数估值表把沪深300、中证500、中证1000等11条宽基指数放进同一屏，往下是每一列怎么读、怎么用历史百分位判断贵还是便宜，以及数据日期与更新节奏。",
   "ctas": [
     {
       "label": "查看沪深300估值详情",
@@ -10,24 +10,18 @@
       "primary": true
     },
     {
-      "label": "先学怎么读百分位",
-      "href": "/fangfa/",
+      "label": "看中证500估值",
+      "href": "/indices/csi500/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "index-table",
-      "title": "宽基指数估值表",
-      "body": "下表列出本站收录的 11 条宽基指数，以及每条指数可查的估值数据：市盈率（PE）看价格相对盈利的贵贱，市净率（PB）看价格相对净资产的贵贱，两者都带历史百分位。风险溢价、破净股统计等是部分指数才有的进阶数据，逐条如实标注。点击指数名称可进入它的估值百分位详情页，数据每日更新，更新情况见[数据更新日志](/updates/)。",
-      "items": [
-        {
-          "title": "表格排序与百分位含义速览",
-          "body": "表内指数按收录顺序排列，用浏览器内搜索（Ctrl+F / Cmd+F）可快速定位某一条。估值百分位的含义速记：估值百分位 20%，意思是当前估值比这个指数历史上 80% 的时间都便宜；0–30% 算低估区间，30–70% 算正常区间，70–100% 算偏高区间，分位越低越接近便宜带。"
-        }
-      ],
+      "title": "11 只指数一张表读完",
+      "body": "下表是本站的指数估值总表：11 条宽基指数放在同一张表里，每行给出市盈率、市净率是否可查，以及该指数独有的进阶数据。点「有」进入对应单指数详情页看具体读数和历史百分位；点指数名称直达它的估值百分位详情。\n\n整张表共用一个数据日期，由站长每周六人工核验后发布，不搞无人复核的自动更新；更新节奏见下文[数据日期与更新节奏](#update-cadence)。",
       "table": {
-        "caption": "11 条宽基指数可查的估值数据一览",
+        "caption": "11 条宽基指数可查的估值数据一览（数据日期 2026-12-12）",
         "columns": [
           "指数",
           "市盈率",
@@ -41,216 +35,13 @@
               "沪深300",
               "有",
               "有",
-              "有（含剔除金融口径）",
-              "破净股统计、回撤超五成统计、区间分析、与中证500和国证2000对比"
-            ],
-            "status": "working",
-            "recordKey": "hs300",
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://legulegu.com/"
-          },
-          {
-            "cells": [
-              "上证50",
-              "有",
-              "有",
               "有",
               "破净股统计"
             ],
             "status": "working",
-            "recordKey": "sz50",
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://legulegu.com/"
-          },
-          {
-            "cells": [
-              "中证500",
-              "有",
-              "有",
-              "—",
-              "破净股统计、与沪深300对比、席勒市盈率"
-            ],
-            "status": "working",
-            "recordKey": "csi500",
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://legulegu.com/"
-          },
-          {
-            "cells": [
-              "中证1000",
-              "有",
-              "有",
-              "—",
-              "回撤超五成统计"
-            ],
-            "status": "working",
-            "recordKey": "csi1000",
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://legulegu.com/"
-          },
-          {
-            "cells": [
-              "国证2000",
-              "有",
-              "有",
-              "—",
-              "与沪深300对比"
-            ],
-            "status": "working",
-            "recordKey": "gz2000",
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://legulegu.com/"
-          },
-          {
-            "cells": [
-              "上证180",
-              "有",
-              "有",
-              "—",
-              "—"
-            ],
-            "status": "working",
-            "recordKey": "sz180",
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://legulegu.com/"
-          },
-          {
-            "cells": [
-              "中证800",
-              "有",
-              "有",
-              "—",
-              "—"
-            ],
-            "status": "working",
-            "recordKey": "csi800",
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://legulegu.com/"
-          },
-          {
-            "cells": [
-              "中证100",
-              "有",
-              "有",
-              "—",
-              "—"
-            ],
-            "status": "working",
-            "recordKey": "csi100",
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://legulegu.com/"
-          },
-          {
-            "cells": [
-              "上证380",
-              "有",
-              "有",
-              "—",
-              "—"
-            ],
-            "status": "working",
-            "recordKey": "sz380",
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://legulegu.com/"
-          },
-          {
-            "cells": [
-              "中证A50",
-              "有",
-              "有",
-              "—",
-              "—"
-            ],
-            "status": "working",
-            "recordKey": "csiA50",
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://legulegu.com/"
-          },
-          {
-            "cells": [
-              "中证A500",
-              "有",
-              "有",
-              "—",
-              "—"
-            ],
-            "status": "working",
-            "recordKey": "csiA500",
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://legulegu.com/"
-          }
-        ],
-        "lastCheckedAt": "2026-11-28"
-      }
-    },
-    {
-      "id": "reading-guide",
-      "title": "怎么用本表：三步读出某指数贵不贵",
-      "body": "用本站这个指数估值工具判断某一条指数贵不贵，三步就够：先在指数估值表里锁定指数，再读它的估值百分位，最后把位置记下来。读这张表，先看 PE 分位，再看 PB 分位，两条互相印证。常见分法是把 0–30% 算低估区间，30–70% 算正常区间，70–100% 算偏高区间。",
-      "items": [
-        {
-          "title": "市盈率与市净率各看什么",
-          "body": "盈利稳定的宽基指数，市盈率更可靠；盈利波动大的指数（如创业板指）或资产重的指数，市净率更稳。两条分位都低，便宜的证据更扎实；一条低一条高，先查原因再看结论。"
-        }
-      ],
-      "steps": [
-        {
-          "title": "第一步：锁定指数",
-          "body": "先选要跟踪的宽基指数，比如沪深300或中证500，在表中找到它的行，点击进入详情页。"
-        },
-        {
-          "title": "第二步：看两条分位",
-          "body": "在详情页读 PE 分位与 PB 分位，确认它们落在低估、正常还是偏高区间，再看历史百分位曲线里当前点的位置。"
-        },
-        {
-          "title": "第三步：记下位置",
-          "body": "把日期和百分位记进自选或笔记，隔周再看。百分位是慢变量，日常波动不必天天盯着。"
-        }
-      ]
-    },
-    {
-      "id": "update-cadence",
-      "title": "数据多久更新",
-      "body": "指数估值数据每个交易日收盘后入库、每周六站长人工核验后正式发布；具体节奏与近30天记录见[指数估值数据更新](/updates/)。"
-    },
-    {
-      "id": "closing",
-      "title": "单指数详情入口：从沪深300到恒生",
-      "body": "想看某一条指数的完整读数，从这些入口进入：大盘看[沪深300市盈率与历史百分位](/indices/hs300/)，中盘看[中证500估值详情](/indices/csi500/)，小盘看[中证1000市盈率](/indices/csi1000/)，跨市场港股看[恒生指数估值详情](/indices/hang-seng/)。每页都给出市盈率、市净率与估值百分位的当场读数。",
-      "items": [
-        {
-          "title": "回到指数估值表",
-          "body": "从任何单指数页读完，都能回到这张指数估值表横向对比；[本站首页](/)也提供整体市场的估值概览。数据有出入或想加一条指数，写在[联系页](/contact/)的留言表单里，请附上指数名称和您看到的日期。"
-        }
-      ]
-    },
-    {
-      "id": "indices-directory",
-      "title": "估值表",
-      "body": "",
-      "table": {
-        "columns": [
-          "名称",
-          "has-pe",
-          "has-pb",
-          "net-breaking-stocks-stat",
-          "style-rotation-comparison"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "沪深300",
-              "有",
-              "有",
-              "有",
-              "与中证500、国证2000对比"
-            ],
-            "recordKey": "rec_300",
-            "evidenceRefs": [
-              "ev_011"
-            ],
-            "sourceUrl": "https://legulegu.com/",
-            "observedAt": "2026-11-29T03:59:50.263Z"
+            "recordKey": "hs300-capabilities",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://www.etf.run/index/SSE/000300"
           },
           {
             "cells": [
@@ -258,14 +49,12 @@
               "有",
               "有",
               "有",
-              ""
+              "风格轮动对比"
             ],
-            "recordKey": "rec_50",
-            "evidenceRefs": [
-              "ev_011"
-            ],
-            "sourceUrl": "https://legulegu.com/",
-            "observedAt": "2026-11-29T03:59:50.263Z"
+            "status": "working",
+            "recordKey": "sz50-capabilities",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://www.etf.run/index/SSE/000016"
           },
           {
             "cells": [
@@ -273,14 +62,12 @@
               "有",
               "有",
               "有",
-              "与沪深300对比"
+              "席勒市盈率"
             ],
-            "recordKey": "rec_500",
-            "evidenceRefs": [
-              "ev_011"
-            ],
-            "sourceUrl": "https://legulegu.com/",
-            "observedAt": "2026-11-29T03:59:50.263Z"
+            "status": "working",
+            "recordKey": "csi500-capabilities",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://www.etf.run/index/SSE/000905"
           },
           {
             "cells": [
@@ -288,89 +75,12 @@
               "有",
               "有",
               "",
-              ""
+              "风格轮动对比"
             ],
-            "recordKey": "rec_1000",
-            "evidenceRefs": [
-              "ev_011"
-            ],
-            "sourceUrl": "https://legulegu.com/",
-            "observedAt": "2026-11-29T03:59:50.263Z"
-          },
-          {
-            "cells": [
-              "国证2000",
-              "有",
-              "有",
-              "",
-              "与沪深300对比"
-            ],
-            "recordKey": "rec_2000",
-            "evidenceRefs": [
-              "ev_011"
-            ],
-            "sourceUrl": "https://legulegu.com/",
-            "observedAt": "2026-11-29T03:59:50.263Z"
-          },
-          {
-            "cells": [
-              "上证180",
-              "有",
-              "有",
-              "",
-              ""
-            ],
-            "recordKey": "rec_180",
-            "evidenceRefs": [
-              "ev_011"
-            ],
-            "sourceUrl": "https://legulegu.com/",
-            "observedAt": "2026-11-29T03:59:50.263Z"
-          },
-          {
-            "cells": [
-              "中证800",
-              "有",
-              "有",
-              "",
-              ""
-            ],
-            "recordKey": "rec_800",
-            "evidenceRefs": [
-              "ev_011"
-            ],
-            "sourceUrl": "https://legulegu.com/",
-            "observedAt": "2026-11-29T03:59:50.263Z"
-          },
-          {
-            "cells": [
-              "中证100",
-              "有",
-              "有",
-              "",
-              ""
-            ],
-            "recordKey": "rec_100",
-            "evidenceRefs": [
-              "ev_011"
-            ],
-            "sourceUrl": "https://legulegu.com/",
-            "observedAt": "2026-11-29T03:59:50.263Z"
-          },
-          {
-            "cells": [
-              "上证380",
-              "有",
-              "有",
-              "",
-              ""
-            ],
-            "recordKey": "rec_380",
-            "evidenceRefs": [
-              "ev_011"
-            ],
-            "sourceUrl": "https://legulegu.com/",
-            "observedAt": "2026-11-29T03:59:50.263Z"
+            "status": "working",
+            "recordKey": "csi1000-capabilities",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://www.etf.run/index/SSE/000852"
           },
           {
             "cells": [
@@ -380,12 +90,10 @@
               "",
               ""
             ],
-            "recordKey": "rec_a50",
-            "evidenceRefs": [
-              "ev_011"
-            ],
-            "sourceUrl": "https://legulegu.com/",
-            "observedAt": "2026-11-29T03:59:50.263Z"
+            "status": "working",
+            "recordKey": "csia50-capabilities",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://www.etf.run/index/SSE/930050"
           },
           {
             "cells": [
@@ -395,47 +103,233 @@
               "",
               ""
             ],
-            "recordKey": "rec_a500",
-            "evidenceRefs": [
-              "ev_011"
+            "status": "working",
+            "recordKey": "csia500-capabilities",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://www.etf.run/index/SSE/000510"
+          },
+          {
+            "cells": [
+              "创业板指",
+              "有",
+              "有",
+              "",
+              ""
             ],
-            "sourceUrl": "https://legulegu.com/",
-            "observedAt": "2026-11-29T03:59:50.263Z"
+            "status": "working",
+            "recordKey": "cyb-capabilities",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://www.etf.run/index/SZSE/399006"
+          },
+          {
+            "cells": [
+              "科创50",
+              "有",
+              "有",
+              "",
+              ""
+            ],
+            "status": "working",
+            "recordKey": "kc50-capabilities",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://www.etf.run/index/SSE/000688"
+          },
+          {
+            "cells": [
+              "国证2000",
+              "有",
+              "有",
+              "",
+              ""
+            ],
+            "status": "working",
+            "recordKey": "gz2000-capabilities",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://www.etf.run/index/SZSE/399303"
+          },
+          {
+            "cells": [
+              "中证全指",
+              "有",
+              "有",
+              "",
+              ""
+            ],
+            "status": "working",
+            "recordKey": "csi-all-capabilities",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://www.etf.run/index/SSE/000985"
+          },
+          {
+            "cells": [
+              "恒生指数",
+              "有",
+              "有",
+              "",
+              ""
+            ],
+            "status": "working",
+            "recordKey": "hsi-capabilities",
+            "observedAt": "2026-12-12",
+            "sourceUrl": "https://www.etf.run/index/HSI"
           }
         ],
-        "lastCheckedAt": "2026-11-29"
-      }
+        "lastCheckedAt": "2026-12-12"
+      },
+      "items": [
+        {
+          "id": "sorting-note",
+          "title": "表格排序与百分位含义速览",
+          "body": "表内按指数代码顺序排列，不做估值高低排序，避免暗示「便宜的排前面就是买入信号」。每条指数的市盈率分位、市净率分位在它的详情页给出，百分位=更便宜交易日占比：越低越接近自身历史底部，越高越接近顶部。"
+        }
+      ]
+    },
+    {
+      "id": "columns",
+      "title": "表里每一列是什么",
+      "body": "这张指数估值表只回答一个问题的第一步：这只指数有哪些估值数据可查。各列的含义如下，具体数字都在单指数详情页。",
+      "items": [
+        {
+          "title": "市盈率（PE）",
+          "body": "当前市盈率与历史百分位，是判断宽基指数贵不贵的主要读数。本站口径下百分位=更便宜交易日占比，默认取近10年窗口。"
+        },
+        {
+          "title": "市净率（PB）",
+          "body": "市净率及其历史百分位，用于盈利波动大的年份交叉核对市盈率读法，见[三步读出贵还是便宜](#reading-guide)。"
+        },
+        {
+          "title": "风险溢价",
+          "body": "指数市盈率倒数与十年期国债收益率的差，衡量持股相对持债的补偿，只有部分宽基指数有足够长的国债数据可配。"
+        },
+        {
+          "title": "其他分析",
+          "body": "按指数特点维护的进阶维度：沪深300配破净股统计，上证50配风格轮动对比，中证500配席勒市盈率，见各指数详情页。"
+        }
+      ]
+    },
+    {
+      "id": "reading-guide",
+      "title": "三步读出贵还是便宜",
+      "body": "拿到一条指数的估值数据后，按这三步读完，不需要任何付费功能：",
+      "items": [
+        {
+          "title": "第一步：先看 PE 分位落在哪个区间",
+          "body": "打开指数详情页，先看市盈率分位。低于30%偏便宜，高于70%偏贵，中间属正常区间。这只回答「它和自己比」的位置。"
+        },
+        {
+          "title": "第二步：用 PB 和股息率交叉核对",
+          "body": "盈利波动大的年份，市盈率可能失真，再看市净率分位是否给出同样的方向；股息率升高通常与低估同时出现。"
+        },
+        {
+          "title": "第三步：把结论落到自己的计划上",
+          "body": "分位只描述位置不预测涨跌，落到定投计划的方法见[怎么把分位用到定投里](#dingtou-use)。"
+        }
+      ]
+    },
+    {
+      "id": "caliber",
+      "title": "同一指数各家数字为何不同：口径对照",
+      "body": "同一天查同一条指数，不同网站给出的市盈率与历史百分位常常不一样，这不是谁算错了。原因主要有三个：\n\n一是历史窗口不同——本站默认取近10年，有的站用上市以来全历史，窗口不同分位必然不同；二是指数版本与盈利口径不同——指数公司会修订历史数据，盈利有的用 TTM 有的用静态年报；三是分位算法不同——本站用「更便宜交易日占比」，有的站用日均值、有的用月末采样。\n\n自查方法有三步：先确认两家的数据日期是同一天；再查各自说明里写的历史窗口；最后对齐口径后再比较。分位算法的完整定义见[估值口径与分位计算方法](/fangfa/)。"
+    },
+    {
+      "id": "dingtou-use",
+      "title": "怎么把分位用到定投里",
+      "body": "最常见的用法是三档：市盈率或市净率分位低于30%时按正常或加大金额定投，30%到70%之间按正常金额，高于70%时减少金额或暂停买入、继续持有。把档位规则写进计划、按日执行，比盯盘改主意更可靠，完整示例与真实数据演算见[宽基指数定投指南](/dingtou-zhinan/)。"
+    },
+    {
+      "id": "layers",
+      "title": "大小盘分层怎么读",
+      "body": "11 只指数覆盖不同市值层，绝对估值水平天然不同：大盘（沪深300、上证50）盈利稳定，市盈率中枢低；中盘（中证500）与小盘（中证1000、国证2000）成长预期高，市盈率中枢高、波动大；跨市场的恒生指数与A股宽基不能直接比数字。正确的读法是只拿每只指数和它自己的历史分位比，再用分层决定组合里大小盘的配比，而不是拿中证500的市盈率去和沪深300比大小。",
+      "items": [
+        {
+          "title": "大盘层",
+          "body": "沪深300、上证50、中证A50、中证A500：先看市盈率分位，再用沪深300独有的破净股统计观察市场悲观程度。"
+        },
+        {
+          "title": "中小盘层",
+          "body": "中证500、中证1000、国证2000、创业板指、科创50：盈利波动大，市盈率失真时改看市净率分位，两条互证再下结论。"
+        },
+        {
+          "title": "全市场与跨市场层",
+          "body": "中证全指看整体水位；恒生指数估值受汇率与港股流动性影响，详情页单独解释它和A股宽基的差异。"
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "口径与分位算法说明",
+      "body": "本站所有指数估值数字遵循同一套口径：历史百分位默认取近10年交易日窗口，百分位=过去窗口里比当前值更便宜的交易日占比，低分位即低估、高分位即高估，每个百分位都带 %。市盈率用 TTM 口径，市净率用最新财报。完整定义与边界情况见[估值口径与分位计算方法](/fangfa/)。"
+    },
+    {
+      "id": "update-cadence",
+      "title": "数据日期与更新节奏",
+      "body": "指数估值数据在交易日收盘后入库，每周六由站长人工核验后发布；每张表、每行数字都注明数据日期与来源，可直接点开来源核对。节假日顺延，口径调整会记录在[指数估值数据更新日志](/updates/)。本站不做「每日更新」的承诺，只承诺你看到的每个数字都经过核验、写明日期。"
+    },
+    {
+      "id": "closing",
+      "title": "进单指数详情复查",
+      "body": "总表之后，进对应详情页看具体读数：大盘看[沪深300市盈率与历史百分位](/indices/hs300/)，中盘看[中证500估值详情](/indices/csi500/)，小盘看[中证1000市盈率](/indices/csi1000/)，跨市场港股看[恒生指数估值详情](/indices/hang-seng/)。查口径细节回[估值口径与分位计算方法](/fangfa/)，安排买入节奏回[宽基指数定投指南](/dingtou-zhinan/)。",
+      "items": [
+        {
+          "title": "联系站长",
+          "body": "发现某个数字对不上或有口径疑问，通过[联系页面](/contact/)留言，站长会在核验后回复并记录到更新日志。"
+        }
+      ]
     }
   ],
   "faq": [
     {
       "question": "这些估值数据从哪里来，口径是什么？",
-      "answer": "本站汇总公开行情接口披露的指数市盈率与市净率，并据此计算历史百分位。[关于本站](/about/)逐项写明数据来源、计算口径与已知的局限，例如分位窗口长度不同会让数字略有出入。"
+      "answer": "行情数据来自公开数据站（表中各行标注了来源），本站在其上按统一口径计算历史百分位：近10年窗口、更便宜交易日占比。完整说明见[估值口径与分位计算方法](/fangfa/)。"
     },
     {
-      "question": "免费版和专业版有什么区别？",
-      "answer": "本表全部宽基指数的当前估值与估值百分位免费开放查询，无需账号；更长区间的历史百分位窗口与自选收藏属于后续规划，进展记录在[数据更新日志](/updates/)。"
+      "question": "免费查指数估值有什么限制？",
+      "answer": "查询本身免费且不需要注册：11 条宽基指数的市盈率、市净率与历史百分位都能看到。收藏对比、到价提醒等辅助功能在[价格页](/pricing/)说明。"
     },
     {
       "question": "估值百分位很低，是不是就该买入？",
-      "answer": "低百分位说明相对历史便宜，但便宜不等于马上涨，也不等于该重仓。更稳妥的用法是把百分位作为定投节奏的参考，而非一次性买卖的信号。相关风险在[免责声明](/disclaimer/)里有完整说明，本站不提供投资建议。"
+      "answer": "低分位说明它比自己历史上便宜，不是买入保证。把它当作定投节奏的参考档位即可，具体用法见[怎么把分位用到定投里](#dingtou-use)。"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "宽基指数基金数据网站",
-        "item": "https://site.example/"
+        "@type": "WebPage",
+        "name": "指数估值表：全部宽基指数市盈率与历史百分位",
+        "publisher": {
+          "@type": "Organization",
+          "name": "宽基指数基金数据网站"
+        }
       },
       {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "指数估值表",
-        "item": "https://site.example/indices/"
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "这些估值数据从哪里来，口径是什么？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "行情数据来自公开数据站，本站在其上按统一口径计算历史百分位：近10年窗口、更便宜交易日占比。完整说明见估值口径与分位计算方法页。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "免费查指数估值有什么限制？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "查询本身免费且不需要注册：11 条宽基指数的市盈率、市净率与历史百分位都能看到。收藏对比、到价提醒等辅助功能在价格页说明。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "估值百分位很低，是不是就该买入？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "低分位说明它比自己历史上便宜，不是买入保证。把它当作定投节奏的参考档位即可。"
+            }
+          }
+        ]
       }
     ]
   }
