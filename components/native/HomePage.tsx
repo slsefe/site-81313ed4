@@ -149,6 +149,16 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             </div>
           </section>
         ) : null}
+        {content.closing ? (
+          <section className="closing">
+            <p>
+              <Md text={content.closing.body} />
+            </p>
+            <a className="qlink" href={content.closing.ctaHref}>
+              {content.closing.ctaLabel}
+            </a>
+          </section>
+        ) : null}
 
       </main>
       <SiteFooter config={config} />
