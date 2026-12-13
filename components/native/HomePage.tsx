@@ -79,7 +79,6 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           </p>
         ) : null}
         <div className="strip" role="list">
-          <span role="listitem">{t.stripWeekly}</span>
           <span role="listitem"><b>{t.stripMethodology}</b> {t.stripMethodValue}</span>
           <span role="listitem">{t.stripDualSource}</span>
           <span role="listitem">{t.psMissingNote}</span>
@@ -151,13 +150,6 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           </section>
         ) : null}
 
-        <figure className="wide">
-          <img src="/images/archive-notebook.jpg" alt="书架上一册册排列整齐的笔记本，更新记录按周归档" loading="lazy" />
-          <figcaption>
-            {t.captionArchive}
-            <span className="credit">{t.creditArchive}</span>
-          </figcaption>
-        </figure>
       </main>
       <SiteFooter config={config} />
     </>
