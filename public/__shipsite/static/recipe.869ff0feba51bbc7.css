@@ -162,6 +162,8 @@ table.val tbody tr.data-row:hover td{background:var(--row-hover)}
 .items-grid .item:only-child{grid-column:1/-1}
 .home-faq{margin-top:var(--space-section);max-width:46em}
 .home-faq h2{font-size:24px;margin-bottom:var(--sp2)}
+.closing{margin-top:var(--space-section);max-width:46em}
+.closing .qlink{font-size:15px;font-weight:600}
 figure{margin:var(--space-section) 0 0}
 figure img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;border-radius:var(--radius-card)}
 figcaption{font-size:13px;color:var(--muted);margin-top:6px}
@@ -365,7 +367,7 @@ table.val tbody tr.data-row.hit .idx-btn b{color:var(--accent)}
 /* 首屏一主路径（P19）与主控放大（finding 5）：查询是工具面板的主按钮，
    撑满与输入框同行的主要空间；时间窗/市场折叠在其后的一个开关里（finding 4） */
 .query-cta{flex:1 1 200px;height:48px;font-size:16px;font-weight:600;letter-spacing:.08em}
-.more-toggle{margin-left:0}
+.more-toggle{margin-left:0;height:48px}
 .tool-more{display:flex;gap:var(--sp3) var(--sp4);flex-wrap:wrap;align-items:center;padding-bottom:var(--sp2)}
 .tool-more .wins{margin-left:0}
 @media (max-width:600px){
